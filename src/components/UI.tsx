@@ -195,7 +195,7 @@ export function ServiceForm({ compact = false, defaultService = '', equipment = 
         discovery_source: discoverySource,
         lead_source: leadSource,
       });
-      const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+      const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-18373298705';
       const leadLabel = process.env.NEXT_PUBLIC_GOOGLE_ADS_LEAD_LABEL;
       const analyticsId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
       const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag;
