@@ -71,7 +71,7 @@ export default function VentilationServicePage({ content }: { content: Ventilati
               {content.quickLinks && <div className="mt-5 flex flex-wrap gap-3" aria-label="Choose your ventilation problem">
                 {content.quickLinks.map((link) => <Link key={link.href} href={link.href} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm text-amber-400 hover:border-amber-500/40">{link.label}<ArrowRight className="w-4 h-4" /></Link>)}
               </div>}
-              <p className="mt-5 text-xs text-slate-500">Commercial kitchen ventilation repair across NYC and North Jersey • Emergency after-hours response</p>
+              <p className="mt-5 text-xs text-slate-500">Commercial kitchen ventilation repair across NYC and New Jersey • Emergency after-hours response</p>
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10">
               <Image src={content.image} alt={content.imageAlt} fill priority className="object-cover" />

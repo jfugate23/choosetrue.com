@@ -6,7 +6,7 @@ import { Phone, Clock, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Request Commercial Service | NYC & NJ',
-  description: 'Request commercial cooking equipment, HVAC, exhaust fan, makeup air, or kitchen ventilation service in NYC and North Jersey. Send equipment details to TCS.',
+  description: 'Request commercial cooking equipment, HVAC, exhaust fan, makeup air, or kitchen ventilation service in NYC and New Jersey. Send equipment details to TCS.',
   alternates: { canonical: '/schedule-service' },
 });
 

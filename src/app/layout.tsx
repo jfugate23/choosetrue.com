@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     default: 'Kitchen Exhaust Fan & Ventilation Repair NYC & NJ | TCS',
     template: '%s | TCS',
   },
-  description: 'Restaurant exhaust fans, make-up air units, hood controls, cooking equipment, and light commercial HVAC repaired across NYC and North Jersey. Emergency after-hours response.',
+  description: 'Restaurant exhaust fans, make-up air units, hood controls, cooking equipment, and light commercial HVAC repaired across NYC and New Jersey. Emergency after-hours response.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'True Commercial Service | Kitchen Ventilation Repair NYC & NJ',
-    description: 'Restaurant exhaust fans, make-up air, hood controls, cooking equipment, and light commercial HVAC repaired across NYC and North Jersey.',
+    description: 'Restaurant exhaust fans, make-up air, hood controls, cooking equipment, and light commercial HVAC repaired across NYC and New Jersey.',
     url: 'https://choosetrue.com',
     siteName: 'True Commercial Service',
     type: 'website',
@@ -44,7 +44,7 @@ const organizationSchema = {
   '@id': ORGANIZATION_ID,
   name: 'True Commercial Service LLC',
   legalName: 'True Commercial Service LLC',
-  description: 'Veteran-owned commercial kitchen ventilation, cooking equipment, and light commercial HVAC repair company serving New York City and North Jersey.',
+  description: 'Veteran-owned commercial kitchen ventilation, cooking equipment, and light commercial HVAC repair company serving New York City and New Jersey.',
   url: 'https://choosetrue.com',
   logo: 'https://choosetrue.com/images/logo.png',
   image: 'https://choosetrue.com/images/logo.png',
@@ -55,7 +55,7 @@ const organizationSchema = {
       '@id': MARKET_NJ.schemaId,
       name: MARKET_NJ.name,
       legalName: MARKET_NJ.legal,
-      description: 'Commercial kitchen ventilation repair (exhaust fans, make-up air units, hood controls, VFDs, airflow balancing), commercial cooking equipment repair, and light commercial HVAC across NYC and North Jersey. Veteran-owned. Emergency after-hours response.',
+      description: 'Commercial kitchen ventilation repair (exhaust fans, make-up air units, hood controls, VFDs, airflow balancing), commercial cooking equipment repair, and light commercial HVAC across NYC and New Jersey. Veteran-owned. Emergency after-hours response.',
       email: MARKET_NJ.email,
       parentOrganization: { '@id': ORGANIZATION_ID },
       telephone: MARKET_NJ.phone,

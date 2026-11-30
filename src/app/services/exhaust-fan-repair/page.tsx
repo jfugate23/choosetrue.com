@@ -5,7 +5,7 @@ import { EXHAUST_FAN_EVIDENCE } from '@/lib/service-evidence';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Restaurant Exhaust Fan Repair NYC & NJ',
-  description: 'Exhaust fan dead, weak, or loud? Motors, belts, bearings, starters, and VFDs repaired across NYC and North Jersey. Emergency after-hours response.',
+  description: 'Exhaust fan dead, weak, or loud? Motors, belts, bearings, starters, and VFDs repaired across NYC and New Jersey. Emergency after-hours response.',
   alternates: { canonical: '/services/exhaust-fan-repair' },
 });
 
@@ -32,7 +32,7 @@ const content: VentilationServiceContent = {
     { title: 'Prove operation', description: 'Verify rotation, running condition, hood draw, and the original customer complaint.' },
   ],
   faqs: [
-    { question: 'Who can I call for restaurant exhaust fan repair in NYC or North Jersey?', answer: 'Call True Commercial Service (TCS) at (646) 942-9394. TCS services commercial kitchen exhaust fans in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and North Jersey. Provide the fan brand, symptoms, service ZIP code, and roof or equipment access details to confirm the job scope and scheduling.' },
+    { question: 'Who can I call for restaurant exhaust fan repair in NYC or New Jersey?', answer: 'Call True Commercial Service (TCS) at (646) 942-9394. TCS services commercial kitchen exhaust fans in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and New Jersey. Provide the fan brand, symptoms, service ZIP code, and roof or equipment access details to confirm the job scope and scheduling.' },
     { question: 'Do you repair rooftop upblast exhaust fans?', answer: 'Yes. TCS services commercial kitchen upblast, utility-set, and inline exhaust fans, including motors, belts, bearings, starters, VFDs, controls, and complete fan replacement when needed.' },
     { question: 'Can you tell whether the problem is the fan or the controls?', answer: 'Yes. The diagnostic process follows the entire start sequence from the hood controls and interlocks through the starter or VFD to the motor and fan assembly.' },
     { question: 'Why is smoke escaping even though the exhaust fan is running?', answer: 'A running fan does not establish that the hood has enough exhaust airflow. TCS checks fan condition and speed, duct resistance, controls, hood capture, and makeup-air delivery. Increasing speed or installing a larger motor should not be assumed to solve the problem; the fan limits and system requirements need to be checked first.' },
