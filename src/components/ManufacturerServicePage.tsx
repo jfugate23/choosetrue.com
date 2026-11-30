@@ -16,7 +16,7 @@ export default function ManufacturerServicePage({ manufacturer }: { manufacturer
     '@type': 'Service',
     name: `${manufacturer.name} Commercial Kitchen Ventilation Service`,
     provider: { '@type': 'LocalBusiness', '@id': 'https://choosetrue.com/#localbusiness', name: 'True Commercial Service LLC' },
-    areaServed: ['New York City', 'Northern New Jersey', 'Central New Jersey'],
+    areaServed: ['New York City', 'New Jersey'],
     serviceType: [`${manufacturer.name} hood service`, `${manufacturer.name} exhaust fan service`, `${manufacturer.name} makeup air service`, `${manufacturer.name} ventilation controls service`],
     brand: { '@type': 'Brand', name: manufacturer.name },
     description: manufacturer.description,

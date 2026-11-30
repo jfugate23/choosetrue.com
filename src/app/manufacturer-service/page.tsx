@@ -19,7 +19,7 @@ export default function ManufacturerServiceHub() {
     '@type': 'Service',
     name: 'Commercial Kitchen Ventilation Manufacturer Service',
     provider: { '@type': 'LocalBusiness', '@id': 'https://choosetrue.com/#localbusiness', name: 'True Commercial Service LLC' },
-    areaServed: ['New York City', 'Northern New Jersey', 'Central New Jersey'],
+    areaServed: ['New York City', 'New Jersey'],
     serviceType: ['Manufacturer Equipment Service', 'Equipment Startup', 'Warranty Assignment Service', 'Kitchen Ventilation Troubleshooting'],
   };
 
@@ -118,7 +118,7 @@ export default function ManufacturerServiceHub() {
           <div>
             <SectionHeading eyebrow="Send an Assignment" title="Give TCS the field details." description="Include the manufacturer, model, serial, work-order number, site contact, requested completion date, and known symptoms." center={false} />
             <div className="space-y-3 text-sm text-slate-400">
-              {['NYC, Northern NJ, and Central NJ coverage', 'Clear readings, settings, faults, and closeout notes', 'Commercial kitchen systems only'].map((item) => <p key={item} className="flex items-start gap-3"><CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5" />{item}</p>)}
+              {['NYC and New Jersey coverage', 'Clear readings, settings, faults, and closeout notes', 'Commercial kitchen systems only'].map((item) => <p key={item} className="flex items-start gap-3"><CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5" />{item}</p>)}
             </div>
           </div>
           <div className="glass-card rounded-2xl p-6 lg:p-8"><ServiceForm defaultService="manufacturer" /></div>

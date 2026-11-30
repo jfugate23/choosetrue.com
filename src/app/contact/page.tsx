@@ -6,7 +6,7 @@ import { Phone, Mail, MapPin, Clock } from 'lucide-react';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Contact',
-  description: 'Contact True Commercial Service for commercial kitchen ventilation diagnostics and repair across NYC and North Jersey.',
+  description: 'Contact True Commercial Service for commercial kitchen ventilation diagnostics and repair across NYC and New Jersey.',
   alternates: { canonical: '/contact' },
 });
 

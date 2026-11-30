@@ -4,7 +4,7 @@ import VentilationServicePage, { VentilationServiceContent } from '@/components/
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Make-Up Air Unit Repair NYC & NJ',
-  description: 'Make-up air blowing cold, locked out, or not starting with the exhaust fan? Burner, controls, belts, and interlocks repaired across NYC and North Jersey.',
+  description: 'Make-up air blowing cold, locked out, or not starting with the exhaust fan? Burner, controls, belts, and interlocks repaired across NYC and New Jersey.',
   alternates: { canonical: '/services/makeup-air-unit-repair' },
 });
 
@@ -32,7 +32,7 @@ const content: VentilationServiceContent = {
   ],
   faqs: [
     { question: 'Why is the makeup air unit blowing cold air with the heat on?', answer: 'The fan can run while the heating sequence is disabled or locked out. TCS checks the operating mode, temperature controls, airflow proving, safety circuit, and heat-enable sequence before recommending a repair. The cause must be diagnosed on the specific unit; a cold-air complaint alone does not identify a failed burner.' },
-    { question: 'Do you handle restaurant makeup air no-heat calls in winter?', answer: 'Yes. TCS accepts commercial makeup air no-heat and cold-supply-air service requests across NYC and North Jersey. Send the brand, model, displayed fault, service ZIP code, and roof-access details so the service scope and scheduling can be confirmed.' },
+    { question: 'Do you handle restaurant makeup air no-heat calls in winter?', answer: 'Yes. TCS accepts commercial makeup air no-heat and cold-supply-air service requests across NYC and New Jersey. Send the brand, model, displayed fault, service ZIP code, and roof-access details so the service scope and scheduling can be confirmed.' },
     { question: 'Can I turn off the makeup air unit to stop the cold draft?', answer: 'Makeup air and exhaust operate as a system. Turning off replacement air while exhaust continues can worsen negative pressure and hood performance. Follow the equipment operating instructions and arrange diagnosis rather than bypassing interlocks or safety controls.' },
     { question: 'Why are the restaurant doors hard to open?', answer: 'The kitchen may be under excessive negative pressure because exhaust airflow is greater than the replacement air reaching the building. A failed MAU, closed damper, slipping belt, wrong fan speed, or other air-distribution problem can cause it.' },
     { question: 'Can a makeup air problem make the kitchen hot?', answer: 'Yes. A failed MAU can starve the hood system, disrupt capture, pull conditioned air from the dining room, or leave cooking heat in the kitchen. The complete exhaust and supply relationship needs to be checked.' },

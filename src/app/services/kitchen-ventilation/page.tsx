@@ -4,14 +4,14 @@ import VentilationServicePage, { VentilationServiceContent } from '@/components/
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Commercial Kitchen Ventilation Repair NYC & NJ',
-  description: "Exhaust fan, make-up air, hood control, and airflow repair for restaurants and institutional kitchens in NYC and North Jersey. We repair, we don't clean.",
+  description: "Exhaust fan, make-up air, hood control, and airflow repair for restaurants and institutional kitchens in NYC and New Jersey. We repair, we don't clean.",
   alternates: { canonical: '/services/kitchen-ventilation' },
 });
 
 const content: VentilationServiceContent = {
   eyebrow: 'Commercial Kitchen Ventilation',
   title: 'Commercial Hood & Exhaust Fan Repair',
-  description: 'Hood airflow, exhaust fans, makeup air units, VFDs, demand-control ventilation, and pollution-control systems diagnosed and repaired across NYC and North Jersey.',
+  description: 'Hood airflow, exhaust fans, makeup air units, VFDs, demand-control ventilation, and pollution-control systems diagnosed and repaired across NYC and New Jersey.',
   serviceType: 'Commercial Kitchen Ventilation Diagnostics and Repair',
   showHeroPhoneNumber: true,
   quickLinks: [

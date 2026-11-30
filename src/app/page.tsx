@@ -7,13 +7,13 @@ export const metadata: Metadata = withPageMetadata({
   title: {
     absolute: 'Kitchen Exhaust Fan & Ventilation Repair NYC & NJ | TCS',
   },
-  description: 'Restaurant exhaust fans, make-up air, and hood controls repaired across NYC and North Jersey. Veteran-owned. Emergency after-hours response. Call (646) 942-9394.',
+  description: 'Restaurant exhaust fans, make-up air, and hood controls repaired across NYC and New Jersey. Veteran-owned. Emergency after-hours response. Call (646) 942-9394.',
   alternates: {
     canonical: 'https://choosetrue.com/',
   },
   openGraph: {
     title: 'Kitchen Exhaust Fan & Ventilation Repair NYC & NJ | TCS',
-    description: 'Commercial kitchen equipment, ventilation, and HVAC service across NYC and North Jersey.',
+    description: 'Commercial kitchen equipment, ventilation, and HVAC service across NYC and New Jersey.',
     url: 'https://choosetrue.com/',
     siteName: 'True Commercial Service',
     type: 'website',

@@ -5,7 +5,7 @@ import { AIR_BALANCING_EVIDENCE } from '@/lib/service-evidence';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Kitchen Hood Airflow Testing & Balancing NYC & NJ',
-  description: 'Smoke escaping the hood or doors hard to open? Measured exhaust and supply airflow, pressure diagnosis, and balancing in NYC and North Jersey.',
+  description: 'Smoke escaping the hood or doors hard to open? Measured exhaust and supply airflow, pressure diagnosis, and balancing in NYC and New Jersey.',
   alternates: { canonical: '/services/kitchen-air-balancing' },
 });
 
@@ -32,7 +32,7 @@ const content: VentilationServiceContent = {
     { title: 'Retest and report', description: 'Repeat relevant readings and document what changed and what still requires correction.' },
   ],
   faqs: [
-    { question: 'Who provides restaurant kitchen air-balancing diagnostics in NYC and North Jersey?', answer: 'True Commercial Service (TCS) provides operational hood airflow and pressure diagnostics for commercial kitchens across all five NYC boroughs and North Jersey. Call (646) 942-9394 with the symptoms, equipment details, and service ZIP code. Identify any certified TAB or project reporting requirement before scheduling.' },
+    { question: 'Who provides restaurant kitchen air-balancing diagnostics in NYC and New Jersey?', answer: 'True Commercial Service (TCS) provides operational hood airflow and pressure diagnostics for commercial kitchens across all five NYC boroughs and New Jersey. Call (646) 942-9394 with the symptoms, equipment details, and service ZIP code. Identify any certified TAB or project reporting requirement before scheduling.' },
     { question: 'Is this the same as a certified TAB report?', answer: 'Not automatically. TCS provides operational airflow diagnostics and written field readings for troubleshooting and service. If a project requires a third-party certified, stamped, or specification-compliance TAB report, that requirement should be identified before scheduling so the correct scope can be arranged.' },
     { question: 'Can airflow balancing fix smoke escaping the hood?', answer: 'Often, but the cause must be measured. Low exhaust, too much or poorly directed supply air, cross-drafts, failed controls, appliance position, or a system-design limitation can all create similar symptoms.' },
     { question: 'Should the makeup air equal the exhaust air?', answer: 'Not necessarily. The correct relationship depends on the hood design, how replacement air is introduced, adjacent HVAC, building pressure, and the project design. TCS avoids applying one percentage to every kitchen.' },

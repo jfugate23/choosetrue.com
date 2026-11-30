@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <div className="mt-12 p-6 bg-amber-500/5 border border-amber-500/20 rounded-2xl">
         <h3 className="text-lg font-semibold text-white mb-2">{growth ? 'Request commercial service' : 'Have a kitchen ventilation problem?'}</h3>
-        <p className="text-gray-400 text-sm mb-4">{growth?.availability || 'TCS provides specialized hood airflow diagnostics, exhaust fan repair, makeup air service, and ventilation-controls troubleshooting across NYC and North Jersey.'}</p>
+        <p className="text-gray-400 text-sm mb-4">{growth?.availability || 'TCS provides specialized hood airflow diagnostics, exhaust fan repair, makeup air service, and ventilation-controls troubleshooting across NYC and New Jersey.'}</p>
         <div className="flex flex-wrap gap-3">
           <Link href={relatedService.href} className="inline-block px-5 py-2.5 border border-amber-500/30 hover:border-amber-400 text-amber-300 font-semibold rounded-lg text-sm transition-colors">
             {relatedService.label}
