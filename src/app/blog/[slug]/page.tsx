@@ -6,6 +6,7 @@ import { getPostBySlug, getAllPosts, isIndexablePost } from '@/lib/blog-data';
 import { GROWTH_SERVICES, type GrowthService } from '@/lib/growth-services';
 
 const seoTitles: Record<string, string> = {
+  'manhattan-commercial-hvac-maintenance-proposal': 'Manhattan Commercial HVAC Maintenance Proposals',
   'brooklyn-kitchen-hood-performance-test-report': 'Brooklyn Hood Performance Test Reports',
   'kitchen-ventilation-commissioning-maintenance-handoff': 'Kitchen Ventilation Handoff Checklist',
   'commercial-oven-not-heating-evenly': 'Commercial Oven Heating Problems',
@@ -187,6 +188,7 @@ function getGrowthService(slug: string): GrowthService | undefined {
   const categories: Record<string, string> = {
     'commercial-oven-not-heating-evenly': 'cooking-equipment',
     'restaurant-hvac-or-makeup-air-problem': 'hvac',
+    'manhattan-commercial-hvac-maintenance-proposal': 'hvac',
     'walk-in-cooler-not-cooling-troubleshooting-guide': 'refrigeration',
     'commercial-ice-machine-not-making-ice': 'ice-machines',
   };

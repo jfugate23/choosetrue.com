@@ -43,6 +43,7 @@ export default function ManhattanFanServiceGuide() {
           </Link>
         </div>
       </div>
+      <p className="mt-8 text-base text-slate-300 leading-relaxed max-w-4xl mx-auto">Planning recurring service for the dining-room HVAC as well as the kitchen ventilation? <Link href="/blog/manhattan-commercial-hvac-maintenance-proposal" className="text-amber-400 underline underline-offset-4">Compare a Manhattan commercial HVAC maintenance proposal</Link> by equipment, tasks, building access, and repair coverage.</p>
       <div className="mt-12">
         <SectionHeading title="Other equipment in your Manhattan kitchen" description="Use the service that matches the equipment involved. TCS reviews scope and availability before a visit." />
         <div className="grid md:grid-cols-2 gap-6">
