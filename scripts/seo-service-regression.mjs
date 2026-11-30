@@ -31,6 +31,22 @@ const ventilation = await page('/services/kitchen-ventilation');
 assert.match(ventilation, /Choose your ventilation problem/);
 assert.ok(ventilation.indexOf('Exhaust fan not working? Fan repair') < ventilation.indexOf('Warning Signs'), 'Fan repair shortcut is in the hero, before symptoms');
 const mau = await page('/services/makeup-air-unit-repair');
+const maintenanceGuidePath = '/blog/manhattan-commercial-hvac-maintenance-proposal';
+const maintenanceGuide = await page(maintenanceGuidePath);
+for (const entryPath of ['/services/hvac', '/services/kitchen-ventilation/manhattan-ny', '/blog']) {
+  assert.ok((await page(entryPath)).includes(`href="${maintenanceGuidePath}"`), `${entryPath}: discovers HVAC proposal guide`);
+}
+assert.ok(maintenanceGuide.includes('href="/services/hvac#availability"'), 'Proposal guide routes inquiries to the HVAC form');
+const hvac = await page('/services/hvac');
+assert.match(hvac, /id="availability"/);
+assert.match(hvac, /value="hvac-repair"[^>]*selected=""/, 'HVAC inquiry category retained');
+assert.ok(/<input(?=[^>]*name="commercial")(?=[^>]*required)[^>]*>/.test(hvac), 'HVAC commercial qualification retained');
+const guideSchemas = [...maintenanceGuide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+const guideFaq = guideSchemas.find(s => s['@type'] === 'FAQPage');
+assert.ok(guideFaq?.mainEntity.length === 2, 'Proposal guide FAQ markup present');
+for (const faq of guideFaq.mainEntity) {
+  assert.ok(maintenanceGuide.includes(faq.name) && maintenanceGuide.includes(faq.acceptedAnswer.text), 'Proposal guide visible FAQs agree with markup');
+}
 assert.match(mau, /Makeup air blowing cold or not running\?/);
 assert.match(mau, /<option[^>]*value="makeup-air"[^>]*selected=""/);
 const structuredData = [...mau.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));

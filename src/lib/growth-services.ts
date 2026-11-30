@@ -100,6 +100,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { title: 'Plan access and responsibility before the visit', text: 'Tell us who controls the equipment, whether the landlord has a service contractor, and whether roof access requires management approval. Share recent repair reports and any known warranty coverage. TCS confirms which work can be accepted and identifies scope that needs a separate appropriately qualified contractor before dispatch.' },
     ],
     related: [
+      { href: '/blog/manhattan-commercial-hvac-maintenance-proposal', label: 'Compare a Manhattan HVAC maintenance proposal' },
       { href: '/blog/restaurant-hvac-or-makeup-air-problem', label: 'Restaurant too hot: HVAC or makeup air?' },
       { href: '/services/makeup-air-unit-repair', label: 'Makeup air unit repair' },
       { href: '/services/kitchen-air-balancing', label: 'Kitchen airflow and pressure diagnosis' },

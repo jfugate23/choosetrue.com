@@ -190,3 +190,23 @@ The Brooklyn draft passed the production build, all 65 sitemap checks, and servi
 - Next, consider a Queens makeup air no-heat service upgrade after checking for overlap with the existing HVAC and makeup air guidance.
 
 Validation completed November 16. The production build, sitemap audit of all 65 draft URLs, and service, borough, and search discovery checks passed. At 390px and 1440px, the Brooklyn guide led to the service page and its request form. Two simulated inquiries retained the commercial qualification, performance testing category, and originating page. The live baseline separately passed the 64-URL audit and borough and search discovery checks.
+
+
+## November 30, 2026: Manhattan HVAC maintenance proposal guide (draft)
+
+Manhattan, Brooklyn, and Queens remain the primary content markets, with New Jersey secondary. Rotate from the pending Queens service-page upgrade to a Manhattan guide for restaurant operators and facilities teams comparing recurring HVAC proposals.
+
+- Reviewed current main, README, existing guides and service hubs, recent PRs, and prior run documentation. Main now includes attribution and metadata changes (#27/#28), Google website call tracking (#30), and centered icons (#31). Preserve those changes. The current live sitemap has 64 URLs after the legitimate Union County redirect and sitemap removal in #28.
+- PR #29 remains an unmerged Queens draft. Its cold-air service guidance is separate from this proposal-comparison article; do not replace it or create a competing Queens change. That branch's November 23 run notes remain available in the PR. Neither draft is approved for automatic merge.
+- Add `/blog/manhattan-commercial-hvac-maintenance-proposal`, explaining how to compare equipment responsibility, tasks versus visit counts, building access, consumables, diagnosis/repair exclusions, and visit reporting. This is procurement and service-planning guidance, distinct from the existing hot-room diagnostic guide and kitchen-maintenance hub. No customer story, measured result, blanket service interval, guaranteed response, or savings claim is invented.
+- Link from the existing Manhattan ventilation section and commercial HVAC hub. Route article inquiries to the existing HVAC form, retaining HVAC category preselection, qualified commercial intake, and current attribution. Preserve all three borough canonicals, ventilation intent, project photos, and contextual routes to cooking, HVAC, refrigeration, and ice machines. Repair inquiries for the latter services remain welcome for individual review.
+- Technical context checked November 30 against ASHRAE's public [Standard 180 overview](https://www.ashrae.org/technical-resources/bookstore/standards-180-and-211) and [maintenance-management chapter](https://handbook.ashrae.org/Handbooks/A15/IP/A15_CH39/a15_ch39_ip.aspx). Link the overview for context without claiming standard compliance or reproducing a technical maintenance procedure.
+- One article adds one sitemap URL; the draft has 65. Update the modification dates for Manhattan, the HVAC hub, and blog index where links change.
+
+### Measurement and next steps
+
+Windsor lists `sc-domain:choosetrue.com` as inactive with `sign_in_again`; field and option discovery fail. Fresh finalized 28-day query/page comparisons, clicks, impressions, CTR, and position are unavailable. Do not present older figures as current or infer booked jobs from search activity. Reconnect and select the property before the next measurement review. Borough query/URL words identify content relevance, not searcher location. Google indexing and booked-job quality were not verified.
+
+After review and approval, verify production and indexing separately. Next prioritize a Brooklyn existing-page improvement using verified service inquiries or permission-appropriate field findings. Avoid another generic location guide. Review both outstanding drafts before accumulating more unapproved work.
+
+Validation completed November 30: production build including lint/type checks passed. The 65 generated draft pages passed sitemap audit (zero errors/warnings), service, borough, and discovery checks through a scratch-only file transport. Service regression now verifies article discovery from Manhattan/HVAC/blog, the HVAC inquiry route and preselected category, commercial qualification, and visible/schema FAQ agreement. Live production separately passed the 64-URL HTTP audit and borough/discovery checks. Browser and deployed-preview checks are recorded separately when available; no real inquiry was sent.

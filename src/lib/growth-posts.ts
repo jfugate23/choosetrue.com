@@ -1,8 +1,10 @@
+import { MANHATTAN_HVAC_MAINTENANCE_POST } from '@/lib/manhattan-hvac-maintenance-post';
 import { BROOKLYN_HOOD_REPORT_POST } from '@/lib/brooklyn-hood-report-post';
 import { COMMISSIONING_HANDOFF_POST } from '@/lib/commissioning-handoff-post';
 import type { BlogPost } from '@/lib/blog-data';
 
 export const GROWTH_POSTS: BlogPost[] = [
+  MANHATTAN_HVAC_MAINTENANCE_POST,
   BROOKLYN_HOOD_REPORT_POST,
   COMMISSIONING_HANDOFF_POST,
   {

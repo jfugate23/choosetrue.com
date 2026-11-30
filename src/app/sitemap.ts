@@ -34,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/schedule-service`, lastModified: growthUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/tools/energy-calculator`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.65 },
     { url: `${base}/resources`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.5 },
-    { url: `${base}/blog`, lastModified: growthUpdated, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${base}/blog`, lastModified: new Date('2026-11-30'), changeFrequency: 'weekly' as const, priority: 0.7 },
   ];
 
   const ventilationCitySlugs = new Set(VENTILATION_CITIES.map((city) => city.slug));
@@ -67,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const ventilationCityUpdates: Record<string, Date> = {
-    'manhattan-ny': new Date('2026-11-09'),
+    'manhattan-ny': new Date('2026-11-30'),
     'brooklyn-ny': hoodReportUpdated,
     'queens-ny': new Date('2026-11-02'),
   };
@@ -81,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const growthPages = Object.values(GROWTH_SERVICES).map(service => ({
     url: `${base}/services/${service.slug}`,
-    lastModified: growthUpdated,
+    lastModified: service.slug === 'hvac' ? new Date('2026-11-30') : growthUpdated,
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
