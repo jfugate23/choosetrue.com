@@ -186,6 +186,7 @@ function getRelatedService(slug: string): { href: string; label: string } {
 function getGrowthService(slug: string): GrowthService | undefined {
   const categories: Record<string, string> = {
     'commercial-oven-not-heating-evenly': 'cooking-equipment',
+    'cuppone-pizzaform-and-donatello-repairs-queens-brooklyn': 'cooking-equipment',
     'restaurant-hvac-or-makeup-air-problem': 'hvac',
     'walk-in-cooler-not-cooling-troubleshooting-guide': 'refrigeration',
     'commercial-ice-machine-not-making-ice': 'ice-machines',
