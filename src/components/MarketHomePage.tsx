@@ -55,14 +55,14 @@ const fieldPhotos = [
     caption: 'Checking fan speed at the sheave',
   },
   {
-    src: '/images/projects/jfk-terminal-1/gaylord-control-cabinet.jpg',
-    alt: 'Open Gaylord hood control cabinet photographed during the JFK Terminal 1 commissioning visit',
-    caption: 'Gaylord control cabinet, JFK Terminal 1',
+    src: '/images/projects/jfk-airport/gaylord-control-cabinet.jpg',
+    alt: 'Open Gaylord hood control cabinet photographed during the JFK Airport commissioning visit',
+    caption: 'Gaylord control cabinet, JFK Airport',
   },
   {
     src: '/images/rooftop-exhaust-fan-city.jpg',
-    alt: 'Weathered utility set exhaust fan on a city rooftop with apartment buildings behind it',
-    caption: 'Exhaust fan on a city rooftop',
+    alt: 'Weathered utility set exhaust fan on a Harlem rooftop with apartment buildings behind it',
+    caption: 'Exhaust fan on a Harlem rooftop',
   },
   {
     src: '/images/projects/cuppone-brooklyn-queens/cuppone-pizzaform-base-wiring.jpg',
@@ -103,8 +103,8 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
             <figure className="order-first lg:order-last -mx-4 lg:mx-0">
               <div className="relative h-44 sm:h-64 lg:h-auto lg:aspect-[5/6] overflow-hidden lg:rounded-xl">
                 <Image
-                  src="/images/projects/jfk-terminal-1/gaylord-eliminator-hoods.jpg"
-                  alt="Gaylord Eliminator commercial kitchen hoods at JFK Airport New Terminal 1 in Queens"
+                  src="/images/projects/jfk-airport/gaylord-eliminator-hoods.jpg"
+                  alt="Gaylord Eliminator commercial kitchen hoods at JFK Airport in Queens"
                   fill
                   priority
                   sizes="(min-width: 1024px) 42vw, 100vw"
@@ -112,7 +112,7 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-300 lg:hidden" aria-hidden="true" />
               </div>
-              <figcaption className="px-4 lg:px-0 mt-2 lg:mt-3 text-xs lg:text-sm text-slate-400">Gaylord hood commissioning at JFK Terminal 1</figcaption>
+              <figcaption className="px-4 lg:px-0 mt-2 lg:mt-3 text-xs lg:text-sm text-slate-400">Gaylord hood commissioning at JFK Airport</figcaption>
             </figure>
 
             <div>
