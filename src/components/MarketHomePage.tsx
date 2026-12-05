@@ -51,8 +51,8 @@ const approach = [
 const fieldPhotos = [
   {
     src: '/images/fan-speed-tachometer-reading.jpg',
-    alt: 'Laser tachometer reading 1,267 RPM on a belt-driven fan sheave',
-    caption: 'Checking fan speed at the sheave',
+    alt: 'Laser tachometer reading 1,267 RPM on a makeup air unit fan sheave during an air balance in Jersey City',
+    caption: 'Fan speed check during an air balance, Jersey City',
   },
   {
     src: '/images/projects/jfk-airport/gaylord-control-cabinet.jpg',
