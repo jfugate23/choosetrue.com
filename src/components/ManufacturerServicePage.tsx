@@ -7,6 +7,7 @@ import type { ManufacturerServiceData } from '@/lib/manufacturer-data';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
 import ServiceEvidence from '@/components/ServiceEvidence';
 import JfkProjectFeature from '@/components/JfkProjectFeature';
+import FieldNotes from '@/components/FieldNotes';
 
 const systemIcons = [Wind, Settings2, Gauge, Wrench];
 
@@ -67,6 +68,7 @@ export default function ManufacturerServicePage({ manufacturer }: { manufacturer
 
       {manufacturer.evidence && <ServiceEvidence evidence={manufacturer.evidence} />}
       {manufacturer.slug === 'gaylord' && <JfkProjectFeature />}
+      {manufacturer.slug === 'gaylord' && <FieldNotes page="gaylord" />}
 
       <Section className="bg-white/[0.02]">
         <SectionHeading eyebrow="System Scope" title={`One service path for the complete ${manufacturer.name} system.`} description="TCS traces the complaint across airflow, equipment, electrical components, and controls before recommending the repair." />
