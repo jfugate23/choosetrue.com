@@ -31,7 +31,7 @@ export default function AboutPage() {
               <ul className="space-y-3 text-sm text-slate-300">
                 {['Commercial kitchen ventilation diagnostics', 'Exhaust fan and makeup air repair', 'VFD, DCV, sensor, and control troubleshooting', 'Operational airflow readings and capture testing', 'Manufacturer-assigned startup, warranty, and field service'].map((item) => <li key={item} className="flex items-start gap-3"><span className="w-1.5 h-1.5 bg-amber-400 rounded-full mt-2 flex-shrink-0" />{item}</li>)}
               </ul>
-              <p className="text-xs text-slate-500 mt-6 pt-5 border-t border-white/10">No hood/duct cleaning, fire-suppression service, or residential range hoods.</p>
+              <p className="text-xs text-slate-400 mt-6 pt-5 border-t border-white/10">No hood/duct cleaning, fire-suppression service, or residential range hoods.</p>
             </div>
           </Reveal>
         </div>

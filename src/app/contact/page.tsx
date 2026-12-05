@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Talk directly with the technician."
+        title="Talk directly with TCS."
         description="Call TCS or send the equipment brand, symptoms, ZIP code, and fault code through the service form."
         showCTA={false}
       />
@@ -31,11 +31,11 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5 text-red-400" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wide">System Down? Call Directly</p>
+                    <p className="text-xs text-slate-400 uppercase tracking-wide">System Down? Call Directly</p>
                     <a href={COMPANY.emergencyPhoneHref} className="text-xl font-bold hover:text-amber-400 transition-colors">{COMPANY.emergencyPhone}</a>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 ml-[60px]">Leave the site address, system condition, and callback number if needed.</p>
+                <p className="text-xs text-slate-400 ml-[60px]">Leave the site address, system condition, and callback number if needed.</p>
               </div>
             </Reveal>
 
@@ -46,7 +46,7 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5 text-amber-400" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wide">Main Line</p>
+                    <p className="text-xs text-slate-400 uppercase tracking-wide">Main Line</p>
                     <a href={COMPANY.phoneHref} className="text-xl font-bold hover:text-amber-400 transition-colors">{COMPANY.phone}</a>
                   </div>
                 </div>
@@ -60,7 +60,7 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5 text-amber-400" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wide">Email</p>
+                    <p className="text-xs text-slate-400 uppercase tracking-wide">Email</p>
                     <a href={`mailto:${COMPANY.email}`} className="text-lg font-semibold hover:text-amber-400 transition-colors">{COMPANY.email}</a>
                   </div>
                 </div>
@@ -74,7 +74,7 @@ export default function ContactPage() {
                     <MapPin className="w-5 h-5 text-amber-400" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase tracking-wide">Service Locations</p>
+                    <p className="text-xs text-slate-400 uppercase tracking-wide">Service Locations</p>
                   </div>
                 </div>
                 <div className="ml-[60px] space-y-2">

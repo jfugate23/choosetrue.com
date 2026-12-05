@@ -87,7 +87,7 @@ function LocationGrid({ locations }: { locations: typeof LOCATIONS }) {
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
                 <h3 className="text-xl font-semibold group-hover:text-amber-400 transition-colors">{location.city}</h3>
-                <p className="text-xs text-slate-500 mt-1">{location.tagline}</p>
+                <p className="text-xs text-slate-400 mt-1">{location.tagline}</p>
               </div>
               <MapPin className="w-5 h-5 text-amber-400 flex-shrink-0" />
             </div>

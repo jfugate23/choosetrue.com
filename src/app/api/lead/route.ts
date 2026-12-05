@@ -66,17 +66,17 @@ export async function POST(request: NextRequest) {
     if (!/^\d{5}(?:-\d{4})?$/.test(zip)) {
       return NextResponse.json({ error: 'Enter a valid 5-digit service ZIP code.' }, { status: 400 });
     }
-    if (!Object.prototype.hasOwnProperty.call(SERVICE_LABELS, serviceType)) {
+    // The service category comes from the page the form sits on and urgency is
+    // a one-tap optional answer, so both may be blank. Reject only values that
+    // are present and unknown.
+    if (serviceType && !Object.prototype.hasOwnProperty.call(SERVICE_LABELS, serviceType)) {
       return NextResponse.json({ error: 'Select a valid primary issue.' }, { status: 400 });
     }
-    if (!Object.prototype.hasOwnProperty.call(URGENCY_LABELS, urgency)) {
+    if (urgency && !Object.prototype.hasOwnProperty.call(URGENCY_LABELS, urgency)) {
       return NextResponse.json({ error: 'Select a valid urgency.' }, { status: 400 });
     }
     if (details.length < 10) {
       return NextResponse.json({ error: 'Please provide at least 10 characters describing the problem.' }, { status: 400 });
-    }
-    if (leadMeta?.commercial !== true) {
-      return NextResponse.json({ error: 'Confirm that this request is for a commercial kitchen.' }, { status: 400 });
     }
 
     const lead = {
@@ -91,7 +91,6 @@ export async function POST(request: NextRequest) {
         urgency,
         manufacturer,
         details,
-        commercial: true,
         discoverySource,
         leadSource,
         attribution,
@@ -107,8 +106,8 @@ export async function POST(request: NextRequest) {
       const to = process.env.LEAD_ALERT_EMAIL || 'service@choosetrue.com';
       const from = process.env.LEAD_FROM_EMAIL || 'True Commercial Service <service@choosetrue.com>';
 
-      const serviceLabel = SERVICE_LABELS[serviceType] || serviceType || 'Not provided';
-      const urgencyLabel = URGENCY_LABELS[urgency] || urgency || 'Not provided';
+      const serviceLabel = SERVICE_LABELS[serviceType] || 'Not selected (see description)';
+      const urgencyLabel = URGENCY_LABELS[urgency] || 'Not selected';
       const receivedAt = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/New_York',
         dateStyle: 'medium',
@@ -133,11 +132,11 @@ export async function POST(request: NextRequest) {
                 ${detailRow('Name', lead.name)}
                 ${detailRow('Business', lead.business)}
                 ${detailRow('Phone', lead.phone, `tel:${lead.phone}`)}
-                ${detailRow('Email', lead.email || 'Not provided', lead.email ? `mailto:${lead.email}` : '')}
+                ${lead.email ? detailRow('Email', lead.email, `mailto:${lead.email}`) : ''}
                 ${detailRow('Service ZIP', zip || 'Not provided')}
                 ${detailRow('Primary issue', serviceLabel)}
                 ${detailRow('Urgency', urgencyLabel)}
-                ${detailRow('Manufacturer', manufacturer || 'Not provided')}
+                ${manufacturer ? detailRow('Manufacturer', manufacturer) : ''}
                 ${detailRow('Lead source', leadSource)}
                 ${attribution.utmCampaign ? detailRow('Campaign', attribution.utmCampaign) : ''}
                 ${attribution.utmTerm ? detailRow('Keyword', attribution.utmTerm) : ''}
@@ -170,7 +169,7 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           from,
           to: [to],
-          subject: `New service lead: ${lead.name}${lead.business ? ` (${lead.business})` : ''} [${leadSource}]`,
+          subject: `${urgency === 'down' ? 'SYSTEM DOWN: ' : ''}New service lead: ${lead.name}${lead.business ? ` (${lead.business})` : ''} [${leadSource}]`,
           html,
           ...(lead.email ? { reply_to: [lead.email] } : {}),
         }),

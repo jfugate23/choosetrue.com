@@ -126,12 +126,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
 
-      <Link href="/blog" className="text-gray-500 text-sm hover:text-amber-400 transition-colors">&larr; All Articles</Link>
+      <Link href="/blog" className="text-gray-400 text-sm hover:text-amber-400 transition-colors">&larr; All Articles</Link>
 
       <div className="flex items-center gap-3 mt-6 mb-4">
         <span className="px-2 py-1 bg-amber-500/10 text-amber-400 rounded text-xs font-medium">{post.category}</span>
-        <span className="text-xs text-gray-500">{post.readTime} read</span>
-        <span className="text-xs text-gray-500">{post.updated ? 'Updated ' : ''}{new Date(post.updated || post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
+        <span className="text-xs text-gray-400">{post.readTime} read</span>
+        <span className="text-xs text-gray-400">{post.updated ? 'Updated ' : ''}{new Date(post.updated || post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
       </div>
 
       <h1 className="text-3xl font-bold text-white leading-tight mb-8">{post.title}</h1>
