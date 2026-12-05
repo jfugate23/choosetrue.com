@@ -60,9 +60,9 @@ const fieldPhotos = [
     caption: 'Gaylord control cabinet, JFK Terminal 1',
   },
   {
-    src: '/images/rooftop-makeup-air-unit-exhaust-fans.jpg',
-    alt: 'Rooftop makeup air unit with upblast exhaust fans behind it',
-    caption: 'Rooftop makeup air unit and exhaust fans',
+    src: '/images/rooftop-exhaust-fan-city.jpg',
+    alt: 'Weathered utility set exhaust fan on a city rooftop with apartment buildings behind it',
+    caption: 'Exhaust fan on a city rooftop',
   },
   {
     src: '/images/projects/cuppone-brooklyn-queens/cuppone-pizzaform-base-wiring.jpg',
