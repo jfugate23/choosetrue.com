@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronDown, ClipboardCheck, Fan, FileCheck2, Gauge, MapPin, Menu, Phone, Settings2, Wind, Wrench, X } from 'lucide-react';
-import { BUSINESS_HOURS, MARKET_NJ } from '@/lib/data';
+import { MARKET_NJ } from '@/lib/data';
 
 const primaryServices = [
   { href: '/services/cooking-equipment', label: 'Cooking Equipment Repair', icon: <Wrench className="w-4 h-4" /> },
@@ -34,7 +34,6 @@ export default function Header() {
               <MapPin className="w-3.5 h-3.5 text-amber-400/70" />
               <span>Commercial kitchen equipment, ventilation & HVAC • NYC and New Jersey</span>
             </div>
-            <p className="text-slate-400">{BUSINESS_HOURS.short}. {BUSINESS_HOURS.emergency}.</p>
           </div>
         </div>
 
