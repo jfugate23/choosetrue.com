@@ -29,7 +29,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
-            <Link href="/" className="relative block h-14 w-[190px] overflow-hidden mb-4" aria-label="True Commercial Service home"><Image src="/images/logo.png" alt="True Commercial Service" fill sizes="190px" className="object-cover object-center mix-blend-lighten" /></Link>
+            <Link href="/" className="inline-block mb-4" aria-label="True Commercial Service home"><Image src="/images/logo-mark.png" alt="True Commercial Service" width={406} height={161} className="h-14 w-auto" /></Link>
             <p className="text-sm text-slate-400 leading-relaxed mb-5">Commercial kitchen equipment, ventilation, and HVAC service across NYC and New Jersey.</p>
             <p className="flex items-center gap-2 text-sm text-slate-400 mb-2"><MapPin className="w-4 h-4 text-amber-500/60" /> Based in {MARKET_NJ.address.city}, {MARKET_NJ.address.region}</p>
             <a href={MARKET_NJ.phoneHref} className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors mb-2"><Phone className="w-4 h-4 text-amber-500/60" />{MARKET_NJ.phone}</a>
