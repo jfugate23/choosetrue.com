@@ -13,6 +13,7 @@ const content: VentilationServiceContent = {
   eyebrow: 'Kitchen Hood Airflow Diagnostics',
   title: 'Smoke escaping? Doors fighting you? Measure the air.',
   description: 'TCS measures exhaust, makeup air, hood capture, and building-pressure conditions to identify why the kitchen is not behaving correctly.',
+  fieldNotes: 'air-balancing',
   serviceType: 'Commercial Kitchen Hood Airflow Diagnostics and Operational Air Balancing',
   evidence: AIR_BALANCING_EVIDENCE,
   defaultService: 'hood-airflow',

@@ -12,6 +12,7 @@ const content: VentilationServiceContent = {
   eyebrow: 'ESP & Pollution-Control Systems',
   title: 'Pollution-control fault, shutdown, or poor performance?',
   description: 'TCS troubleshoots the electrical, controls, fan, pressure, and airflow side of commercial kitchen ESP and ecology systems. Routine hood and duct cleaning is outside the service scope.',
+  fieldNotes: 'pollution-control',
   serviceType: 'Commercial Kitchen Exhaust Pollution-Control System Diagnostics',
   image: '/images/commercial-kitchen-full-view.jpg',
   imageAlt: 'Commercial kitchen ventilation and pollution-control system',
