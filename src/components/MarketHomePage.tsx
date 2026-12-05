@@ -122,7 +122,7 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                We repair exhaust fans, make-up air units, hood control panels, belts, motors, and VFDs across NYC and New Jersey. Owner-operated. {BUSINESS_HOURS.emergency}.
+                We repair exhaust fans, make-up air units, hood control panels, belts, motors, and VFDs across NYC and New Jersey. {BUSINESS_HOURS.emergency}.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
@@ -171,13 +171,10 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
               </ul>
             </div>
             <div>
-              <h3 className="text-xl font-semibold">Veteran-owned and owner-operated</h3>
-              <p className="mt-3 text-slate-300 leading-relaxed">
-                The owner is a USAF veteran with 20 years running multi-site commercial HVAC/R service, including about 3,000 service calls a year across a 24-store supermarket account. When you call, you talk to the person who diagnoses your system.
-              </p>
-              <p className="mt-4 text-sm text-slate-400 leading-relaxed">
-                EPA 608 Universal, OSHA 30, TAB certified. Insured, COI on request.{' '}
-                <Link href="/manufacturer-service/gaylord" className="text-slate-200 hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">Gaylord factory-authorized service</Link>.
+              <h3 className="text-xl font-semibold">Veteran-owned</h3>
+              <p className="mt-3 text-slate-300 leading-relaxed">EPA 608 Universal, OSHA 30, TAB certified. Insured, COI on request. Gaylord factory-authorized service.</p>
+              <p className="mt-4">
+                <Link href="/about" className="text-slate-200 hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">About TCS</Link>
               </p>
             </div>
           </div>
@@ -207,7 +204,7 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
           <div className="grid lg:grid-cols-[.85fr_1.15fr] gap-10 lg:gap-16 items-start">
             <div>
               <h2 className="text-3xl lg:text-4xl font-bold leading-tight">Tell us what the equipment is doing.</h2>
-              <p className="mt-3 text-lg text-slate-300 leading-relaxed">You will hear directly from the technician doing the work. If the system is down, call.</p>
+              <p className="mt-3 text-lg text-slate-300 leading-relaxed">A technician reviews every request and calls you back. If the system is down, call.</p>
               <a href={market.phoneHref} data-call-placement="homepage-request" className="mt-6 inline-flex items-center gap-3 text-2xl lg:text-3xl font-bold text-amber-400 hover:text-amber-300 transition-colors">
                 <Phone className="w-6 h-6 shrink-0" aria-hidden="true" />
                 <span>{market.phone}</span>

@@ -60,7 +60,7 @@ export default function ScheduleServicePage() {
               <div className="space-y-3">
                 <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wide">What to expect</h3>
                 {[
-                  { icon: <Clock className="w-4 h-4" />, text: 'Owner reviews scope and service area' },
+                  { icon: <Clock className="w-4 h-4" />, text: 'A technician reviews scope and service area' },
                   { icon: <CheckCircle2 className="w-4 h-4" />, text: 'Brand, symptoms, and access confirmed before dispatch' },
                   { icon: <ShieldCheck className="w-4 h-4" />, text: 'Commercial kitchens and facilities' },
                 ].map((item, i) => (

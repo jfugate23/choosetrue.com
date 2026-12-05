@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact"
-        title="Talk directly with the technician."
+        title="Talk directly with TCS."
         description="Call TCS or send the equipment brand, symptoms, ZIP code, and fault code through the service form."
         showCTA={false}
       />
