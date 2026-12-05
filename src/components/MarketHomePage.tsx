@@ -47,23 +47,22 @@ const approach = [
   'Written findings: measured condition, work performed, and next steps.',
 ];
 
-// Job photos already published elsewhere on the site, captioned with where
-// the work was done when that is known.
+// Job photos, captioned with where the work was done only when that is known.
 const fieldPhotos = [
+  {
+    src: '/images/fan-speed-tachometer-reading.jpg',
+    alt: 'Laser tachometer reading 1,267 RPM on a belt-driven fan sheave',
+    caption: 'Checking fan speed at the sheave',
+  },
   {
     src: '/images/projects/jfk-terminal-1/gaylord-control-cabinet.jpg',
     alt: 'Open Gaylord hood control cabinet photographed during the JFK Terminal 1 commissioning visit',
     caption: 'Gaylord control cabinet, JFK Terminal 1',
   },
   {
-    src: '/images/captiveaire-ec-motor-fan.jpg',
-    alt: 'Direct-drive EC motor fan in a commercial ventilation unit',
-    caption: 'Direct-drive EC motor fan',
-  },
-  {
-    src: '/images/vfd-drives-kitchen-ventilation-controls.jpg',
-    alt: 'Variable frequency drives for kitchen ventilation controls',
-    caption: 'Variable frequency drives for hood fans',
+    src: '/images/rooftop-makeup-air-unit-exhaust-fans.jpg',
+    alt: 'Rooftop makeup air unit with upblast exhaust fans behind it',
+    caption: 'Rooftop makeup air unit and exhaust fans',
   },
   {
     src: '/images/projects/cuppone-brooklyn-queens/cuppone-pizzaform-base-wiring.jpg',
