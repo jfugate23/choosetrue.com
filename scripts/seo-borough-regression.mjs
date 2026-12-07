@@ -27,7 +27,9 @@ for (const borough of boroughs) {
     for (const service of ['makeup-air-unit-repair', 'kitchen-air-balancing', 'hvac']) {
       assert.ok(guide.includes(`href="/services/${service}"`), `Queens: complaint-specific ${service} route`);
     }
-    assert.ok(guide.includes('href="#queens-service-request"'), 'Queens: inquiry anchor');
+    assert.ok(guide.includes('href="#queens-service-request"'), 'Queens: general inquiry anchor');
+    assert.ok(guide.includes('href="/services/makeup-air-unit-repair#makeup-air-request"'), 'Queens: categorized makeup air inquiry route');
+    assert.ok(!guide.includes('select “Makeup air unit issue”'), 'Queens: no obsolete selector instruction');
     assert.equal((html.match(/id="queens-service-request"/g) || []).length, 1, 'Queens: one inquiry target');
     assert.ok(html.includes('id="queens-commissioning-handoff"'), 'Queens: preserves existing handoff guide');
   } else {
@@ -48,10 +50,10 @@ for (const borough of boroughs) {
       assert.ok(html.includes(item.name), 'Brooklyn: visible FAQ question agrees with schema');
       assert.ok(html.includes(item.acceptedAnswer.text), 'Brooklyn: visible FAQ answer agrees with schema');
     }
-    for (const id of ['garland-upper-west-side', 'jfk-terminal-1']) assert.ok(!html.includes(`id="${id}"`), 'Brooklyn: does not acquire another borough’s job');
+    for (const id of ['garland-upper-west-side', 'jfk-airport']) assert.ok(!html.includes(`id="${id}"`), 'Brooklyn: does not acquire another borough’s job');
   } else {
     assert.ok(!html.includes('id="brooklyn-service-guide"'), `${borough}: no Brooklyn guide`);
-    const projectId = borough === 'manhattan' ? 'garland-upper-west-side' : 'jfk-terminal-1';
+    const projectId = borough === 'manhattan' ? 'garland-upper-west-side' : 'jfk-airport';
     assert.ok(html.includes(`id="${projectId}"`), `${borough}: retains existing project`);
   }
 }

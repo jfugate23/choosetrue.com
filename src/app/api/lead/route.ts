@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SERVICE_LABELS } from '@/lib/service-requests';
+import { sourceLabel } from '@/lib/attribution';
 
 // Lead capture endpoint.
 // Sends an instant email alert via Resend (https://resend.com).
@@ -36,6 +37,22 @@ export async function POST(request: NextRequest) {
     const manufacturer = safeText(leadMeta?.manufacturer, 100);
     const details = safeText(leadMeta?.details, 2000);
     const discoverySource = leadMeta?.discoverySource === 'chatgpt' ? 'chatgpt' : 'unattributed';
+    const rawAttribution = leadMeta?.attribution && typeof leadMeta.attribution === 'object' && !Array.isArray(leadMeta.attribution)
+      ? leadMeta.attribution as Record<string, unknown>
+      : {};
+    const attribution = {
+      gclid: safeId(rawAttribution.gclid),
+      gbraid: safeId(rawAttribution.gbraid),
+      wbraid: safeId(rawAttribution.wbraid),
+      utmSource: safeText(rawAttribution.utmSource, 100),
+      utmMedium: safeText(rawAttribution.utmMedium, 100),
+      utmCampaign: safeText(rawAttribution.utmCampaign, 150),
+      utmTerm: safeText(rawAttribution.utmTerm, 150),
+      landingPage: safeText(rawAttribution.landingPage, 200),
+      referrerHost: safeText(rawAttribution.referrerHost, 100),
+      capturedAt: safeText(rawAttribution.capturedAt, 40),
+    };
+    const leadSource = sourceLabel(attribution);
 
     if (name.length < 2 || business.length < 2 || !phoneInput) {
       return NextResponse.json({ error: 'Name, business, and phone are required.' }, { status: 400 });
@@ -49,17 +66,17 @@ export async function POST(request: NextRequest) {
     if (!/^\d{5}(?:-\d{4})?$/.test(zip)) {
       return NextResponse.json({ error: 'Enter a valid 5-digit service ZIP code.' }, { status: 400 });
     }
-    if (!Object.prototype.hasOwnProperty.call(SERVICE_LABELS, serviceType)) {
+    // The service category comes from the page the form sits on and urgency is
+    // a one-tap optional answer, so both may be blank. Reject only values that
+    // are present and unknown.
+    if (serviceType && !Object.prototype.hasOwnProperty.call(SERVICE_LABELS, serviceType)) {
       return NextResponse.json({ error: 'Select a valid primary issue.' }, { status: 400 });
     }
-    if (!Object.prototype.hasOwnProperty.call(URGENCY_LABELS, urgency)) {
+    if (urgency && !Object.prototype.hasOwnProperty.call(URGENCY_LABELS, urgency)) {
       return NextResponse.json({ error: 'Select a valid urgency.' }, { status: 400 });
     }
     if (details.length < 10) {
       return NextResponse.json({ error: 'Please provide at least 10 characters describing the problem.' }, { status: 400 });
-    }
-    if (leadMeta?.commercial !== true) {
-      return NextResponse.json({ error: 'Confirm that this request is for a commercial kitchen.' }, { status: 400 });
     }
 
     const lead = {
@@ -74,8 +91,9 @@ export async function POST(request: NextRequest) {
         urgency,
         manufacturer,
         details,
-        commercial: true,
         discoverySource,
+        leadSource,
+        attribution,
       },
       timestamp: new Date().toISOString(),
     };
@@ -88,8 +106,8 @@ export async function POST(request: NextRequest) {
       const to = process.env.LEAD_ALERT_EMAIL || 'service@choosetrue.com';
       const from = process.env.LEAD_FROM_EMAIL || 'True Commercial Service <service@choosetrue.com>';
 
-      const serviceLabel = SERVICE_LABELS[serviceType] || serviceType || 'Not provided';
-      const urgencyLabel = URGENCY_LABELS[urgency] || urgency || 'Not provided';
+      const serviceLabel = SERVICE_LABELS[serviceType] || 'Not selected (see description)';
+      const urgencyLabel = URGENCY_LABELS[urgency] || 'Not selected';
       const receivedAt = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/New_York',
         dateStyle: 'medium',
@@ -114,11 +132,18 @@ export async function POST(request: NextRequest) {
                 ${detailRow('Name', lead.name)}
                 ${detailRow('Business', lead.business)}
                 ${detailRow('Phone', lead.phone, `tel:${lead.phone}`)}
-                ${detailRow('Email', lead.email || 'Not provided', lead.email ? `mailto:${lead.email}` : '')}
+                ${lead.email ? detailRow('Email', lead.email, `mailto:${lead.email}`) : ''}
                 ${detailRow('Service ZIP', zip || 'Not provided')}
                 ${detailRow('Primary issue', serviceLabel)}
                 ${detailRow('Urgency', urgencyLabel)}
-                ${detailRow('Manufacturer', manufacturer || 'Not provided')}
+                ${manufacturer ? detailRow('Manufacturer', manufacturer) : ''}
+                ${detailRow('Lead source', leadSource)}
+                ${attribution.utmCampaign ? detailRow('Campaign', attribution.utmCampaign) : ''}
+                ${attribution.utmTerm ? detailRow('Keyword', attribution.utmTerm) : ''}
+                ${attribution.landingPage ? detailRow('Landing page', attribution.landingPage) : ''}
+                ${attribution.gclid ? detailRow('Google click ID (gclid)', attribution.gclid) : ''}
+                ${attribution.gbraid ? detailRow('Google click ID (gbraid)', attribution.gbraid) : ''}
+                ${attribution.wbraid ? detailRow('Google click ID (wbraid)', attribution.wbraid) : ''}
                 ${discoverySource === 'chatgpt' ? detailRow('Referral signal', 'ChatGPT — detected from referral or campaign link') : ''}
               </table>
 
@@ -144,7 +169,7 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           from,
           to: [to],
-          subject: `New service lead: ${lead.name}${lead.business ? ` (${lead.business})` : ''}`,
+          subject: `${urgency === 'down' ? 'SYSTEM DOWN: ' : ''}New service lead: ${lead.name}${lead.business ? ` (${lead.business})` : ''} [${leadSource}]`,
           html,
           ...(lead.email ? { reply_to: [lead.email] } : {}),
         }),
@@ -170,6 +195,12 @@ export async function POST(request: NextRequest) {
     const message = err instanceof Error ? err.message : 'Internal server error';
     return NextResponse.json({ error: message }, { status: 500 });
   }
+}
+
+// Click IDs are URL-safe tokens; anything else is dropped rather than stored.
+function safeId(value: unknown): string {
+  const text = safeText(value, 200);
+  return /^[A-Za-z0-9_-]+$/.test(text) ? text : '';
 }
 
 function safeText(value: unknown, maxLength: number): string {

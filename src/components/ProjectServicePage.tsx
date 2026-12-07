@@ -31,7 +31,7 @@ export default function ProjectServicePage({ content, projectFeature }: { conten
     '@type': 'Service',
     name: content.serviceType,
     provider: { '@type': 'LocalBusiness', '@id': 'https://choosetrue.com/#localbusiness', name: 'True Commercial Service LLC' },
-    areaServed: ['New York City', 'Northern New Jersey', 'Central New Jersey'],
+    areaServed: ['New York City', 'New Jersey'],
     serviceType: content.serviceType,
     description: content.description,
   };

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Phone, Settings2, Thermometer, Wrench } from 'lucide-react';
 import { COMPANY } from '@/lib/data';
 import { Section, ServiceForm } from '@/components/UI';
+import CupponeProjectFeature from '@/components/CupponeProjectFeature';
 
 export const OVEN_BRANDS = {
   cuppone: {
@@ -72,6 +73,7 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
       })}</div>
       <p className="text-sm text-slate-400 mt-5 max-w-4xl">{oven.note}</p>
     </Section>
+    {brand === 'cuppone' && <CupponeProjectFeature />}
     <Section id="request-service" className="!py-12 lg:!py-16">
       <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-8 lg:gap-12">
         <div>
@@ -79,7 +81,7 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
           <h2 className="text-3xl font-bold leading-tight">Send the model and the problem.</h2>
           <p className="text-slate-400 mt-4 leading-relaxed">Include the serial number, error code and service ZIP code. TCS reviews the request, confirms the scope and discusses scheduling with you.</p>
           <a href={COMPANY.phoneHref} className="inline-flex items-center gap-2 text-amber-400 font-semibold mt-6"><Phone className="w-4 h-4" />{COMPANY.phone}</a>
-          <p className="text-xs text-slate-500 leading-relaxed mt-6">Manufacturer names identify equipment serviced. This page does not claim {oven.name} factory authorization. Warranty coverage and assignments must be confirmed before work begins.</p>
+          <p className="text-xs text-slate-400 leading-relaxed mt-6">Manufacturer names identify equipment serviced. This page does not claim {oven.name} factory authorization. Warranty coverage and assignments must be confirmed before work begins.</p>
           <Link href={`/manufacturer-service/${brand === 'cuppone' ? 'lainox' : 'cuppone'}`} className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">{brand === 'cuppone' ? 'Lainox combi oven service' : 'Cuppone pizza oven service'} <ArrowRight className="w-4 h-4" /></Link>
         </div>
         <div className="glass-card rounded-2xl p-5 lg:p-8"><ServiceForm equipment="oven" defaultManufacturer={oven.name} defaultService="cooking-repair" /></div>

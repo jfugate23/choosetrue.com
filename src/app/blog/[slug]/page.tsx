@@ -126,12 +126,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
 
-      <Link href="/blog" className="text-gray-500 text-sm hover:text-amber-400 transition-colors">&larr; All Articles</Link>
+      <Link href="/blog" className="text-gray-400 text-sm hover:text-amber-400 transition-colors">&larr; All Articles</Link>
 
       <div className="flex items-center gap-3 mt-6 mb-4">
         <span className="px-2 py-1 bg-amber-500/10 text-amber-400 rounded text-xs font-medium">{post.category}</span>
-        <span className="text-xs text-gray-500">{post.readTime} read</span>
-        <span className="text-xs text-gray-500">{post.updated ? 'Updated ' : ''}{new Date(post.updated || post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
+        <span className="text-xs text-gray-400">{post.readTime} read</span>
+        <span className="text-xs text-gray-400">{post.updated ? 'Updated ' : ''}{new Date(post.updated || post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
       </div>
 
       <h1 className="text-3xl font-bold text-white leading-tight mb-8">{post.title}</h1>
@@ -154,7 +154,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <div className="mt-12 p-6 bg-amber-500/5 border border-amber-500/20 rounded-2xl">
         <h3 className="text-lg font-semibold text-white mb-2">{growth ? 'Request commercial service' : 'Have a kitchen ventilation problem?'}</h3>
-        <p className="text-gray-400 text-sm mb-4">{growth?.availability || 'TCS provides specialized hood airflow diagnostics, exhaust fan repair, makeup air service, and ventilation-controls troubleshooting across NYC and North Jersey.'}</p>
+        <p className="text-gray-400 text-sm mb-4">{growth?.availability || 'TCS provides specialized hood airflow diagnostics, exhaust fan repair, makeup air service, and ventilation-controls troubleshooting across NYC and New Jersey.'}</p>
         <div className="flex flex-wrap gap-3">
           <Link href={relatedService.href} className="inline-block px-5 py-2.5 border border-amber-500/30 hover:border-amber-400 text-amber-300 font-semibold rounded-lg text-sm transition-colors">
             {relatedService.label}
@@ -186,6 +186,7 @@ function getRelatedService(slug: string): { href: string; label: string } {
 function getGrowthService(slug: string): GrowthService | undefined {
   const categories: Record<string, string> = {
     'commercial-oven-not-heating-evenly': 'cooking-equipment',
+    'cuppone-pizzaform-and-donatello-repairs-queens-brooklyn': 'cooking-equipment',
     'restaurant-hvac-or-makeup-air-problem': 'hvac',
     'walk-in-cooler-not-cooling-troubleshooting-guide': 'refrigeration',
     'commercial-ice-machine-not-making-ice': 'ice-machines',

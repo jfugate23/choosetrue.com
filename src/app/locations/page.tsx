@@ -7,7 +7,7 @@ import { PageHero, Reveal, Section, SectionHeading } from '@/components/UI';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Kitchen Ventilation Areas — NYC & NJ',
-  description: 'Commercial kitchen ventilation service in all five NYC boroughs and across Union, Essex, Hudson, Passaic, and Middlesex counties in New Jersey.',
+  description: 'Commercial kitchen ventilation service in all five NYC boroughs and across Union, Essex, Hudson, Passaic, Morris, Middlesex, Monmouth, and Ocean counties in New Jersey.',
   alternates: { canonical: '/locations' },
 });
 
@@ -22,7 +22,7 @@ export default function LocationsPage() {
       <PageHero
         eyebrow="Service Area"
         title="All five NYC boroughs and key New Jersey markets."
-        description="TCS serves commercial kitchens across New York City and from Union County through Essex, Hudson, Passaic, and Middlesex counties. Coverage depends on job scope, access, scheduling, and travel conditions."
+        description="TCS serves commercial kitchens across New York City and from Union County through Essex, Hudson, Passaic, Morris, Middlesex, Monmouth, and Ocean counties. Coverage depends on job scope, access, scheduling, and travel conditions."
       />
 
       <Section className="bg-white/[0.02]">
@@ -37,7 +37,7 @@ export default function LocationsPage() {
             icon={<MapPin className="w-6 h-6" />}
             title="New Jersey"
             description="Coverage from an Elizabeth base across the major restaurant and institutional markets of North and Central Jersey."
-            areas={['Union County', 'Essex County', 'Hudson County', 'Passaic County', 'Middlesex County']}
+            areas={['Union County', 'Essex County', 'Hudson County', 'Passaic County', 'Morris County', 'Middlesex County']}
           />
         </div>
       </Section>
@@ -87,7 +87,7 @@ function LocationGrid({ locations }: { locations: typeof LOCATIONS }) {
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
                 <h3 className="text-xl font-semibold group-hover:text-amber-400 transition-colors">{location.city}</h3>
-                <p className="text-xs text-slate-500 mt-1">{location.tagline}</p>
+                <p className="text-xs text-slate-400 mt-1">{location.tagline}</p>
               </div>
               <MapPin className="w-5 h-5 text-amber-400 flex-shrink-0" />
             </div>

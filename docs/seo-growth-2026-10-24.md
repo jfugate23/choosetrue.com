@@ -222,3 +222,30 @@ Review this draft before merging. After approval and deployment, verify the Quee
 - The managed preview launcher failed because it passed unsupported `--host` arguments to Next.js. Responsive browser checks and a simulated form submission could not yet be completed in that preview. The added layout uses one column on small screens, three columns only at the large breakpoint, and 16px body text. Record any subsequent PR preview checks separately; static markup checks are not browser verification or evidence of lead delivery.
 
 Subsequent PR preview verification: draft [PR #29](https://github.com/jfugate23/choosetrue.com/pull/29) received a successful Vercel preview deployment. All four checks also passed over HTTP against that preview, including the 65-URL sitemap audit with zero errors and warnings. Desktop browser review at a 1363px viewport verified the new section, absence of horizontal overflow, the inquiry anchor, the selectable makeup-air category, and required service/commercial qualification. Mobile viewport testing and a simulated submission remain unverified; no real inquiry was sent. The live three-borough pages returned HTTP 200, retained their self canonicals without X-Robots-Tag exclusions, and did not contain the proposed Queens section. This remains a draft rather than a production release or confirmed Google indexing.
+
+
+## December 7, 2026: makeup air inquiry preparation and draft refresh
+
+Manhattan, Brooklyn, and Queens remain the primary content markets; New Jersey remains secondary for this work. Reuse Queens draft PR #29 after reviewing main, README, applicable instructions, this backlog, recent PRs, and prior runs. The shorter form in merged PR #35 no longer has a service selector, so the pending draft's selector instruction must change before publication.
+
+### Improvement prepared
+
+- Add practical cold-air/no-heat visit preparation to the existing makeup air repair page: distinguish airflow from heating, identify the installed model and options, label existing temperature observations by location and time, and coordinate equipment access. Do not ask operators to obtain internal measurements or diagnose a failed part.
+- Route the Queens guide's makeup air request directly to the dedicated service form with its hidden `makeup-air` category. Retain the general Queens inquiry anchor for other complaints. Remove the obsolete instruction to select a category. Other ventilation pages retain their existing form behavior.
+- Refresh #29 on main through #35, preserving the December Cuppone writeup, newer NJ coverage, shorter form, business-name qualification and commercial notice, attribution, call tracking, home page and photos. PR #32 (Manhattan HVAC proposals) and #36 (field-photo sections) remain separate pending reviews. Do not create competing articles or reuse their unmerged findings as published evidence.
+- Rechecked manufacturer context December 7: [Accurex makeup air configurations](https://www.accurex.com/products/make-up-air-units) and [XDGX direct-gas operating manual](https://content.accurex.com/accurex-cms-prod/docs/default-source/ioms/482887-direct-gas-r7-5-2023_acx.pdf). These support distinguishing fan/heating operation and checking the installed configuration; no job-specific readings or outcome are claimed.
+- Retain all three borough canonicals, ventilation intent, project evidence, and contextual equipment hub links. Refrigeration, walk-in and ice-machine repair inquiries remain welcome with scope and schedule confirmed individually. No hood or duct cleaning. This refresh adds no new sitemap URL.
+
+### November scorecard and current measurement limits
+
+- Published growth work: Queens commissioning-to-maintenance guide (#19, merged November 4); Manhattan fan-service page upgrade (#21, November 9); Brooklyn hood report guide plus hood-testing page upgrade (#22, November 16). This delivered two guides and two meaningful existing-page upgrades across those three PRs.
+- November drafts still awaiting approval: Queens cold-air page work (#29, prepared November 23) and Manhattan HVAC proposal guide (#32, November 30). A tested draft is not a published change.
+- Other November releases included metadata, attribution, call tracking, icons and service-area wording. Preserve these legitimate subsequent changes.
+- No complete November query/page or borough visibility scorecard is available. Windsor currently lists the property as inactive with `sign_in_again`; field/options discovery fails. Fresh finalized 28-day impressions, clicks, CTR and position comparisons cannot be produced. No private analytics figures are included here. Query/URL borough words indicate content relevance, not searcher location.
+- No verified booked-job or lead-quality dataset was available for this run. Search clicks and call-click events are not booked work. Google indexing has not been verified by URL Inspection.
+
+### Next work
+
+Review the refreshed #29 and pending #32 before adding more unapproved articles. After approval, verify the deployed routes separately and check Google indexing with restored account access. Next borough content priority is Brooklyn; coordinate with pending #36 so any useful field evidence is reviewed once and no customer details or unapproved outcomes are copied into new content.
+
+December 7 validation: production build including lint/types passed. All 65 generated pages passed sitemap, service, borough and search-discovery checks using a scratch-only file transport. Zero errors; two pre-existing length warnings match production (locations description and Cuppone article title). Live production independently passed its 65-URL HTTP audit and main-branch service/borough checks. The regression covers the Queens-to-makeup-air inquiry route, one matching form anchor, preparation before intake, and existing hidden service categorization. Browser/deployed-preview checks are recorded in the PR separately; no real inquiry was sent. This remains a draft, not a production release or confirmed Google indexing.

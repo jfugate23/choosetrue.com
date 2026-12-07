@@ -5,17 +5,17 @@ import { Section } from '@/components/UI';
 
 const photos = [
   {
-    src: '/images/projects/jfk-terminal-1/gaylord-eliminator-hoods.jpg',
-    alt: 'Gaylord Eliminator commercial kitchen hoods at JFK Airport New Terminal 1 in Queens',
-    caption: 'Gaylord Eliminator hood installation at JFK’s new Terminal 1.',
+    src: '/images/projects/jfk-airport/gaylord-eliminator-hoods.jpg',
+    alt: 'Gaylord Eliminator commercial kitchen hoods at JFK Airport in Queens',
+    caption: 'Gaylord Eliminator hood installation at JFK’s JFK Airport.',
   },
   {
-    src: '/images/projects/jfk-terminal-1/gaylord-control-cabinet.jpg',
-    alt: 'Open Gaylord hood control cabinet photographed during the JFK Terminal 1 commissioning visit',
+    src: '/images/projects/jfk-airport/gaylord-control-cabinet.jpg',
+    alt: 'Open Gaylord hood control cabinet photographed during the JFK Airport commissioning visit',
     caption: 'Gaylord control cabinet during the commissioning visit.',
   },
   {
-    src: '/images/projects/jfk-terminal-1/gaylord-internal-components.jpg',
+    src: '/images/projects/jfk-airport/gaylord-internal-components.jpg',
     alt: 'Internal Gaylord Eliminator hood components photographed during commissioning at JFK in Queens',
     caption: 'Internal hood equipment documented during the project.',
   },
@@ -25,17 +25,17 @@ const photos = [
 // Do not infer test readings, approval by an authority, or airport contracts.
 export default function JfkProjectFeature({ compact = false }: { compact?: boolean }) {
   return (
-    <Section id="jfk-terminal-1" className="bg-white/[0.02] scroll-mt-28">
+    <Section id="jfk-airport" className="bg-white/[0.02] scroll-mt-28">
       <div className={compact ? 'grid lg:grid-cols-2 gap-8 lg:gap-12 items-center' : 'max-w-5xl mx-auto'}>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-3">Completed project · Queens, New York</p>
-          <h2 className="text-2xl lg:text-3xl font-bold leading-tight">Gaylord Eliminator Hood Commissioning at JFK’s New Terminal 1</h2>
-          <p className="mt-5 text-slate-300 leading-relaxed">True Commercial Service completed startup and commissioning of Gaylord Eliminator commercial kitchen hoods with Accurex exhaust fans at the new Terminal 1 at JFK Airport in Queens, New York.</p>
+          <h2 className="text-2xl lg:text-3xl font-bold leading-tight">Gaylord Eliminator Hood Commissioning at JFK’s JFK Airport</h2>
+          <p className="mt-5 text-slate-300 leading-relaxed">True Commercial Service completed startup and commissioning of Gaylord Eliminator commercial kitchen hoods with Accurex exhaust fans at the JFK Airport at JFK Airport in Queens, New York.</p>
           {!compact && <>
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">The project photos show the installed hoods, control cabinet, and internal equipment during the commissioning work.</p>
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">TCS provides commercial kitchen ventilation startup, commissioning, diagnostics, and repair throughout Queens, Manhattan, and Brooklyn.</p>
           </>}
-          {compact && <Link href="/manufacturer-service/gaylord#jfk-terminal-1" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-amber-400 hover:text-amber-300">View the Gaylord project photos <ArrowRight className="w-4 h-4" /></Link>}
+          {compact && <Link href="/manufacturer-service/gaylord#jfk-airport" className="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-amber-400 hover:text-amber-300">View the Gaylord project photos <ArrowRight className="w-4 h-4" /></Link>}
         </div>
         <div className={compact ? '' : 'grid md:grid-cols-2 gap-6 mt-8'}>
           {(compact ? photos.slice(0, 1) : photos).map((photo, index) => (

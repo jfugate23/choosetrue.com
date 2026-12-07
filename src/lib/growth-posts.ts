@@ -1,8 +1,10 @@
 import { BROOKLYN_HOOD_REPORT_POST } from '@/lib/brooklyn-hood-report-post';
+import { CUPPONE_JOBS_POST } from '@/lib/cuppone-jobs-post';
 import { COMMISSIONING_HANDOFF_POST } from '@/lib/commissioning-handoff-post';
 import type { BlogPost } from '@/lib/blog-data';
 
 export const GROWTH_POSTS: BlogPost[] = [
+  CUPPONE_JOBS_POST,
   BROOKLYN_HOOD_REPORT_POST,
   COMMISSIONING_HANDOFF_POST,
   {
@@ -44,7 +46,7 @@ Mention smoke-capture problems, unusual drafts, or kitchen pressure changes if t
 - Recent service, cleaning, or utility changes
 - Access restrictions and times the equipment is available
 
-TCS accepts [commercial cooking-equipment repair requests](/services/cooking-equipment) across its NYC and North Jersey service area after confirming the scope. Use the dedicated [Lainox combi oven](/manufacturer-service/lainox) or [Cuppone pizza oven](/manufacturer-service/cuppone) page when applicable. A detailed request helps confirm fit and prepare for the visit; it does not guarantee a diagnosis or parts availability before testing.`,
+TCS accepts [commercial cooking-equipment repair requests](/services/cooking-equipment) across its NYC and New Jersey service area after confirming the scope. Use the dedicated [Lainox combi oven](/manufacturer-service/lainox) or [Cuppone pizza oven](/manufacturer-service/cuppone) page when applicable. A detailed request helps confirm fit and prepare for the visit; it does not guarantee a diagnosis or parts availability before testing.`,
     faqs: [
       { question: 'Does uneven cooking mean the oven thermostat has failed?', answer: 'The cooking result alone does not identify a failed component. Record the cooking mode, loading pattern, rack positions, fault codes, and when the problem began so a technician can investigate the equipment and operating conditions.' },
       { question: 'What should I send with a commercial oven repair request?', answer: 'Send the business address, manufacturer, model, serial number, operating symptoms, displayed fault information, photos, and equipment-access requirements.' },

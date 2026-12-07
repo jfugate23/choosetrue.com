@@ -29,8 +29,8 @@ export function generateMetadata({ params }: Props): Metadata {
   const city = VENTILATION_CITIES.find((item) => item.slug === params.city);
   if (!city) return {};
   return withPageMetadata({
-    title: `${city.city} Kitchen Ventilation`,
-    description: `Commercial kitchen hood airflow diagnostics, exhaust fan repair, makeup air service, and controls troubleshooting in ${city.city}, ${city.state} and ${city.region}.`,
+    title: `Restaurant Exhaust Fan & Hood Repair ${city.city}, ${city.state}`,
+    description: `Exhaust fan, make-up air, hood control, and airflow repair for ${city.city} restaurants and commercial kitchens in ${city.region}. Emergency after-hours response.`,
     alternates: { canonical: `/services/kitchen-ventilation/${city.slug}` },
   });
 }
@@ -84,12 +84,12 @@ export default function VentilationCityPage({ params }: Props) {
             <SectionHeading eyebrow="Local Coverage" title={`Serving ${city.city} commercial kitchens.`} center={false} />
             <p className="text-sm text-slate-400 leading-relaxed">{city.restaurantScene}</p>
             <div className="flex flex-wrap gap-2 mt-6">{city.neighborhoods.map((area) => <span key={area} className="inline-flex items-center gap-1.5 glass-card rounded-full px-4 py-2 text-xs text-slate-300"><MapPin className="w-3 h-3 text-amber-400" />{area}</span>)}</div>
-            <p className="text-sm text-slate-500 mt-5">Nearby coverage includes {city.nearbyAreas.join(', ')}. Availability depends on scope and schedule.</p>
+            <p className="text-sm text-slate-400 mt-5">Nearby coverage includes {city.nearbyAreas.join(', ')}. Availability depends on scope and schedule.</p>
           </div>
           <div className="glass-card rounded-2xl p-8">
             <h2 className="text-xl font-semibold mb-5">Good reasons to call</h2>
             <ul className="space-y-3 text-sm text-slate-300">{['Smoke or heat escaping the hood', 'Exhaust fan not running, noisy, or weak', 'Kitchen too hot, cold, or under pressure', 'Makeup air, VFD, or controls showing a fault', 'Ventilation problem after a renovation or equipment change'].map((item) => <li key={item} className="flex items-start gap-3"><CheckCircle2 className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />{item}</li>)}</ul>
-            <p className="text-xs text-slate-500 mt-6 pt-5 border-t border-white/10">Commercial kitchens only. No hood/duct cleaning, fire-suppression service, or residential range hoods.</p>
+            <p className="text-xs text-slate-400 mt-6 pt-5 border-t border-white/10">Commercial kitchens only. No hood/duct cleaning, fire-suppression service, or residential range hoods.</p>
           </div>
         </div>
       </Section>

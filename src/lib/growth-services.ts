@@ -19,7 +19,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
   'commercial-kitchen-maintenance': {
     slug: 'commercial-kitchen-maintenance',
     seoTitle: 'Kitchen Maintenance | NYC & NJ',
-    description: 'Commercial kitchen preventive maintenance in Manhattan, Brooklyn, Queens, and North Jersey. Plan oven, ventilation, and equipment maintenance with TCS.',
+    description: 'Commercial kitchen preventive maintenance in Manhattan, Brooklyn, Queens, and New Jersey. Plan oven, ventilation, and equipment maintenance with TCS.',
     title: 'Commercial kitchen preventive maintenance in NYC',
     intro: 'Plan equipment service before the next busy shift. True Commercial Service reviews preventive-maintenance requests for restaurants, bakeries, nonprofit kitchens, and commercial facilities, with a focus on Manhattan, Brooklyn, and Queens.',
     availability: 'Start with your equipment list and service address. TCS confirms the equipment covered, maintenance tasks, access window, visit frequency, and pricing before scheduling. Additional repairs and parts are reviewed separately for approval.',
@@ -32,7 +32,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { title: 'Set a schedule that fits the kitchen', text: 'Visit frequency depends on the manufacturer requirements, operating hours, equipment condition, environment, and service history. A busy restaurant and a kitchen used only a few days a week may need different plans. Share the best access window, building requirements, roof-access arrangements, and when equipment can be released for maintenance. The schedule is confirmed with the scope.' },
       { title: 'Separate maintenance findings from repair approval', text: 'A maintenance visit can reveal worn components or an existing operating problem. Findings and recommended follow-up work should be reviewed before additional parts or repairs are approved. Tell us about known faults when requesting the visit so diagnosis can be included in the agreed assignment. Preventive maintenance supports equipment care but cannot guarantee that breakdowns will never occur.' },
       { title: 'Oven maintenance backed by completed work', text: 'At a nonprofit kitchen on Manhattan’s Upper West Side, TCS performed preventive maintenance and repairs on a Garland convection oven following an internal oven fire. The work included grease cleaning and replacement of the damaged blower wheel and motor, and the oven was returned to operation. The linked project includes field photos. It illustrates an actual assignment, not a standard task list for every maintenance visit.' },
-      { title: 'NYC kitchens and North Jersey facilities', text: 'Manhattan, Brooklyn, and Queens are the primary focus for new kitchen maintenance inquiries. TCS also reviews requests elsewhere in NYC and North Jersey, with travel, access, equipment, and scheduling confirmed before acceptance. Restaurants, bakeries, churches, nonprofit kitchens, and other commercial facilities can send a single-unit or multi-unit equipment list for review.' },
+      { title: 'NYC kitchens and New Jersey facilities', text: 'Manhattan, Brooklyn, and Queens are the primary focus for new kitchen maintenance inquiries. TCS also reviews requests elsewhere in NYC and New Jersey, with travel, access, equipment, and scheduling confirmed before acceptance. Restaurants, bakeries, churches, nonprofit kitchens, and other commercial facilities can send a single-unit or multi-unit equipment list for review.' },
     ],
     related: [
       { href: '/services/cooking-equipment#garland-upper-west-side', label: 'Upper West Side Garland oven maintenance and repair project' },
@@ -53,8 +53,8 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
   'cooking-equipment': {
     slug: 'cooking-equipment',
     seoTitle: 'Cooking Equipment Repair | NYC & NJ',
-    description: 'Commercial oven, fryer, range, and griddle repair requests in NYC and North Jersey. Send TCS the model, symptoms, and location to confirm service.',
-    title: 'Commercial cooking equipment repair in NYC and North Jersey',
+    description: 'Commercial oven, fryer, range, and griddle repair requests in NYC and New Jersey. Send TCS the model, symptoms, and location to confirm service.',
+    title: 'Commercial cooking equipment repair in NYC and New Jersey',
     intro: 'An oven that stops heating or a fryer that will not stay on can interrupt the whole line. TCS reviews commercial cooking-equipment repair requests directly, with the model, symptoms, parts needs, and service location confirmed before dispatch.',
     availability: 'Direct service requests are welcome. Acceptance depends on the equipment, repair scope, parts support, schedule, and location. Manufacturer warranty authorization is confirmed separately for each assignment.',
     requestType: 'cooking-repair',
@@ -73,6 +73,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { href: '/manufacturer-service/lainox', label: 'Lainox combi oven repair' },
       { href: '/manufacturer-service/cuppone', label: 'Cuppone pizza oven repair' },
       { href: '/blog/commercial-oven-not-heating-evenly', label: 'Commercial oven not heating evenly: what to record' },
+      { href: '/blog/cuppone-pizzaform-and-donatello-repairs-queens-brooklyn', label: 'Cuppone repairs in Queens and Brooklyn' },
       { href: '/services/kitchen-ventilation', label: 'Kitchen ventilation diagnostics' },
     ],
     faqs: [
@@ -86,8 +87,8 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
   hvac: {
     slug: 'hvac',
     seoTitle: 'Commercial HVAC Repair | NYC & NJ',
-    description: 'Commercial HVAC repair, troubleshooting, and maintenance requests in NYC and North Jersey. Rooftop units, comfort complaints, filters, and airflow.',
-    title: 'Commercial HVAC service in NYC and North Jersey',
+    description: 'Commercial HVAC repair, troubleshooting, and maintenance requests in NYC and New Jersey. Rooftop units, comfort complaints, filters, and airflow.',
+    title: 'Commercial HVAC service in NYC and New Jersey',
     intro: 'TCS reviews heating, cooling, airflow, and maintenance requests for restaurants and commercial facilities. Describe the occupied-space problem and the equipment involved so the scope can be confirmed before a visit.',
     availability: 'Commercial HVAC assignments are accepted after review of the equipment, location, schedule, and required scope. Refrigerant, gas, installation, and other licensed work must be confirmed before dispatch.',
     requestType: 'hvac-repair',

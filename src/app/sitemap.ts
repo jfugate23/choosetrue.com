@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/services/kitchen-ventilation`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/kitchen-air-balancing`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/exhaust-fan-repair`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
-    { url: `${base}/services/makeup-air-unit-repair`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.95 },
+    { url: `${base}/services/makeup-air-unit-repair`, lastModified: new Date('2026-12-07'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/ventilation-controls`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/services/pollution-control`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/services/kitchen-ventilation-startup-commissioning`, lastModified: jfkProjectUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly' as const,
     priority: manufacturer.slug === 'gaylord' ? 0.95 : 0.85,
   }));
-  const locationPages = LOCATIONS.filter((location) => !ventilationCitySlugs.has(location.slug)).map((l) => ({
+  const locationPages = LOCATIONS.filter((location) => !ventilationCitySlugs.has(location.slug) && location.slug !== 'union-county-nj').map((l) => ({
     url: `${base}/locations/${l.slug}`,
     lastModified: updated,
     changeFrequency: 'monthly' as const,
@@ -69,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const ventilationCityUpdates: Record<string, Date> = {
     'manhattan-ny': new Date('2026-11-09'),
     'brooklyn-ny': hoodReportUpdated,
-    'queens-ny': new Date('2026-11-23'),
+    'queens-ny': new Date('2026-12-07'),
   };
 
   const ventilationCityPages = VENTILATION_CITIES.map((c) => ({

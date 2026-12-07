@@ -1,10 +1,11 @@
+import { Section, SectionHeading } from '@/components/UI';
 import { withPageMetadata } from '@/lib/search-metadata';
 import type { Metadata } from 'next';
 import VentilationServicePage, { VentilationServiceContent } from '@/components/VentilationServicePage';
 
 export const metadata: Metadata = withPageMetadata({
-  title: 'Makeup Air Repair & No Heat — NYC & NJ',
-  description: 'Restaurant makeup air blowing cold or heat not working? TCS diagnoses MAU heating, airflow, controls, and fan faults across NYC and North Jersey.',
+  title: 'Make-Up Air Unit Repair NYC & NJ',
+  description: 'Make-up air blowing cold, locked out, or not starting with the exhaust fan? Burner, controls, belts, and interlocks repaired across NYC and New Jersey.',
   alternates: { canonical: '/services/makeup-air-unit-repair' },
 });
 
@@ -14,6 +15,7 @@ const content: VentilationServiceContent = {
   description: 'No heat from the makeup air unit? Cold air entering the kitchen? TCS diagnoses commercial MAU heating, airflow, fan, and control faults, including how the unit works with the exhaust system.',
   serviceType: 'Commercial Kitchen Makeup Air Unit Repair',
   defaultService: 'makeup-air',
+  requestAnchor: 'makeup-air-request',
   note: 'Do not bypass safety controls or repeatedly reset a unit that locks out. Report the fault code, whether the fan runs, and whether the problem began with colder weather. Regulated gas work requires the appropriate licensed trade.',
   image: '/images/rooftop-makeup-air-unit-install.jpg',
   imageAlt: 'Commercial kitchen rooftop makeup air unit',
@@ -32,7 +34,7 @@ const content: VentilationServiceContent = {
   ],
   faqs: [
     { question: 'Why is the makeup air unit blowing cold air with the heat on?', answer: 'The fan can run while the heating sequence is disabled or locked out. TCS checks the operating mode, temperature controls, airflow proving, safety circuit, and heat-enable sequence before recommending a repair. The cause must be diagnosed on the specific unit; a cold-air complaint alone does not identify a failed burner.' },
-    { question: 'Do you handle restaurant makeup air no-heat calls in winter?', answer: 'Yes. TCS accepts commercial makeup air no-heat and cold-supply-air service requests across NYC and North Jersey. Send the brand, model, displayed fault, service ZIP code, and roof-access details so the service scope and scheduling can be confirmed.' },
+    { question: 'Do you handle restaurant makeup air no-heat calls in winter?', answer: 'Yes. TCS accepts commercial makeup air no-heat and cold-supply-air service requests across NYC and New Jersey. Send the brand, model, displayed fault, service ZIP code, and roof-access details so the service scope and scheduling can be confirmed.' },
     { question: 'Can I turn off the makeup air unit to stop the cold draft?', answer: 'Makeup air and exhaust operate as a system. Turning off replacement air while exhaust continues can worsen negative pressure and hood performance. Follow the equipment operating instructions and arrange diagnosis rather than bypassing interlocks or safety controls.' },
     { question: 'Why are the restaurant doors hard to open?', answer: 'The kitchen may be under excessive negative pressure because exhaust airflow is greater than the replacement air reaching the building. A failed MAU, closed damper, slipping belt, wrong fan speed, or other air-distribution problem can cause it.' },
     { question: 'Can a makeup air problem make the kitchen hot?', answer: 'Yes. A failed MAU can starve the hood system, disrupt capture, pull conditioned air from the dining room, or leave cooking heat in the kitchen. The complete exhaust and supply relationship needs to be checked.' },
@@ -42,5 +44,18 @@ const content: VentilationServiceContent = {
 };
 
 export default function MakeupAirUnitRepairPage() {
-  return <VentilationServicePage content={content} />;
+  return <VentilationServicePage content={content} preparation={
+    <Section id="makeup-air-service-preparation" className="bg-white/[0.02]">
+      <SectionHeading title="Help prepare a cold-air or no-heat visit." description="For Queens, Manhattan, and Brooklyn commercial kitchens, describe the supply-air complaint and the available equipment records before a visit is agreed." />
+      <div className="max-w-3xl mx-auto text-base text-slate-300 leading-relaxed space-y-5">
+        <p>A running fan and a working heater are separate observations. Tell TCS whether air reaches the kitchen, whether it used to arrive warm, and what the normal operator display shows. Some supply units are untempered; the installed model and options determine whether heating is available.</p>
+        <ul className="list-disc pl-5 space-y-3">
+          <li>Include the model, exact displayed fault, when it began, and whether exhaust or room HVAC changed at the same time.</li>
+          <li>Share existing temperature records if available, with the time and where each reading came from. A room thermostat reading is different from a supply-air reading; do not open equipment to obtain one.</li>
+          <li>Identify the roof or mechanical-room access contact and any permitted work window. Mention recent maintenance and previous reports.</li>
+        </ul>
+        <p>The request below already identifies makeup air service. Include the model and observations in the description. TCS reviews scope and availability before scheduling; submitting a form does not confirm a dispatch.</p>
+      </div>
+    </Section>
+  } />;
 }

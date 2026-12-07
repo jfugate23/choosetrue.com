@@ -32,7 +32,9 @@ assert.match(ventilation, /Choose your ventilation problem/);
 assert.ok(ventilation.indexOf('Exhaust fan not working? Fan repair') < ventilation.indexOf('Warning Signs'), 'Fan repair shortcut is in the hero, before symptoms');
 const mau = await page('/services/makeup-air-unit-repair');
 assert.match(mau, /Makeup air blowing cold or not running\?/);
-assert.match(mau, /<option[^>]*value="makeup-air"[^>]*selected=""/);
+assert.equal((mau.match(/id="makeup-air-request"/g) || []).length, 1, 'One makeup air inquiry target');
+assert.ok(mau.indexOf('id="makeup-air-service-preparation"') < mau.indexOf('id="makeup-air-request"'), 'Preparation precedes the request form');
+assert.match(mau, /<input[^>]*name="serviceType"[^>]*value="makeup-air"/);
 const structuredData = [...mau.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 const faq = structuredData.find((data) => data['@type'] === 'FAQPage');
 assert.ok(faq, 'MAU has FAQ schema');
@@ -43,7 +45,7 @@ for (const item of faq.mainEntity) {
 }
 for (const path of ovenPaths) {
   const html = await page(path);
-  assert.match(html, /value="cooking-repair"[^>]*selected=""/, `${path}: oven inquiry preselection retained`);
+  assert.match(html, /<input[^>]*name="serviceType"[^>]*value="cooking-repair"/, `${path}: oven inquiry preselection retained`);
   assert.ok(html.includes('factory authorization'), `${path}: manufacturer authorization caveat retained`);
 }
 console.log('Service SEO regression checks passed: discovery links, exhaust path, MAU FAQs/schema and preselected forms.');

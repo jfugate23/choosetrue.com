@@ -2,6 +2,7 @@ import { withPageMetadata } from '@/lib/search-metadata';
 import type { Metadata } from 'next';
 import { Building2, ClipboardCheck, Gauge, Settings2 } from 'lucide-react';
 import { CTAButton, PageHero, Reveal, Section, SectionHeading } from '@/components/UI';
+import CredentialsBlock from '@/components/CredentialsBlock';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'About True Commercial Service',
@@ -30,10 +31,14 @@ export default function AboutPage() {
               <ul className="space-y-3 text-sm text-slate-300">
                 {['Commercial kitchen ventilation diagnostics', 'Exhaust fan and makeup air repair', 'VFD, DCV, sensor, and control troubleshooting', 'Operational airflow readings and capture testing', 'Manufacturer-assigned startup, warranty, and field service'].map((item) => <li key={item} className="flex items-start gap-3"><span className="w-1.5 h-1.5 bg-amber-400 rounded-full mt-2 flex-shrink-0" />{item}</li>)}
               </ul>
-              <p className="text-xs text-slate-500 mt-6 pt-5 border-t border-white/10">No hood/duct cleaning, fire-suppression service, or residential range hoods.</p>
+              <p className="text-xs text-slate-400 mt-6 pt-5 border-t border-white/10">No hood/duct cleaning, fire-suppression service, or residential range hoods.</p>
             </div>
           </Reveal>
         </div>
+      </Section>
+
+      <Section className="!pt-0">
+        <div className="max-w-3xl mx-auto"><CredentialsBlock /></div>
       </Section>
 
       <Section className="bg-white/[0.02]">

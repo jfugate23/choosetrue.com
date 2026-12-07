@@ -16,7 +16,7 @@ export default function ManufacturerServicePage({ manufacturer }: { manufacturer
     '@type': 'Service',
     name: `${manufacturer.name} Commercial Kitchen Ventilation Service`,
     provider: { '@type': 'LocalBusiness', '@id': 'https://choosetrue.com/#localbusiness', name: 'True Commercial Service LLC' },
-    areaServed: ['New York City', 'Northern New Jersey', 'Central New Jersey'],
+    areaServed: ['New York City', 'New Jersey'],
     serviceType: [`${manufacturer.name} hood service`, `${manufacturer.name} exhaust fan service`, `${manufacturer.name} makeup air service`, `${manufacturer.name} ventilation controls service`],
     brand: { '@type': 'Brand', name: manufacturer.name },
     description: manufacturer.description,
@@ -100,7 +100,7 @@ export default function ManufacturerServicePage({ manufacturer }: { manufacturer
               <div className="flex flex-wrap gap-2">
                 {manufacturer.equipment.map((item) => <span key={item} className="rounded-full border border-white/10 bg-navy-300/70 px-3 py-2 text-xs text-slate-300">{item}</span>)}
               </div>
-              <p className="mt-5 text-xs leading-relaxed text-slate-500">Manufacturer names and trademarks identify equipment serviced. Gaylord factory authorization is expressly stated; authorization by other listed manufacturers is not implied.</p>
+              <p className="mt-5 text-xs leading-relaxed text-slate-400">Manufacturer names and trademarks identify equipment serviced. Gaylord factory authorization is expressly stated; authorization by other listed manufacturers is not implied.</p>
             </div>
           </Reveal>
         </div>

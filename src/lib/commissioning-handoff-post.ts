@@ -43,7 +43,7 @@ Separate operator care, specialist equipment service, hood and duct cleaning, an
 
 ## A confirmed Queens project, with a clear limit on the evidence
 
-TCS completed startup and commissioning of Gaylord Eliminator hoods with Accurex exhaust fans at JFK's new Terminal 1 in Queens. The [JFK project feature and field photos](/manufacturer-service/gaylord#jfk-terminal-1) document the owner-confirmed assignment.
+TCS completed startup and commissioning of Gaylord Eliminator hoods with Accurex exhaust fans at JFK Airport in Queens. The [JFK project feature and field photos](/manufacturer-service/gaylord#jfk-airport) document the owner-confirmed assignment.
 
 That completed project is relevant experience. This checklist does not assert which handoff documents, measurements, inspections, or maintenance agreements were delivered for that specific job, and it does not imply airport endorsement.
 
