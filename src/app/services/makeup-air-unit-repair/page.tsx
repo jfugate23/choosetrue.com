@@ -1,3 +1,4 @@
+import { Section, SectionHeading } from '@/components/UI';
 import { withPageMetadata } from '@/lib/search-metadata';
 import type { Metadata } from 'next';
 import VentilationServicePage, { VentilationServiceContent } from '@/components/VentilationServicePage';
@@ -14,6 +15,7 @@ const content: VentilationServiceContent = {
   description: 'No heat from the makeup air unit? Cold air entering the kitchen? TCS diagnoses commercial MAU heating, airflow, fan, and control faults, including how the unit works with the exhaust system.',
   serviceType: 'Commercial Kitchen Makeup Air Unit Repair',
   defaultService: 'makeup-air',
+  requestAnchor: 'makeup-air-request',
   note: 'Do not bypass safety controls or repeatedly reset a unit that locks out. Report the fault code, whether the fan runs, and whether the problem began with colder weather. Regulated gas work requires the appropriate licensed trade.',
   image: '/images/rooftop-makeup-air-unit-install.jpg',
   imageAlt: 'Commercial kitchen rooftop makeup air unit',
@@ -42,5 +44,18 @@ const content: VentilationServiceContent = {
 };
 
 export default function MakeupAirUnitRepairPage() {
-  return <VentilationServicePage content={content} />;
+  return <VentilationServicePage content={content} preparation={
+    <Section id="makeup-air-service-preparation" className="bg-white/[0.02]">
+      <SectionHeading title="Help prepare a cold-air or no-heat visit." description="For Queens, Manhattan, and Brooklyn commercial kitchens, describe the supply-air complaint and the available equipment records before a visit is agreed." />
+      <div className="max-w-3xl mx-auto text-base text-slate-300 leading-relaxed space-y-5">
+        <p>A running fan and a working heater are separate observations. Tell TCS whether air reaches the kitchen, whether it used to arrive warm, and what the normal operator display shows. Some supply units are untempered; the installed model and options determine whether heating is available.</p>
+        <ul className="list-disc pl-5 space-y-3">
+          <li>Include the model, exact displayed fault, when it began, and whether exhaust or room HVAC changed at the same time.</li>
+          <li>Share existing temperature records if available, with the time and where each reading came from. A room thermostat reading is different from a supply-air reading; do not open equipment to obtain one.</li>
+          <li>Identify the roof or mechanical-room access contact and any permitted work window. Mention recent maintenance and previous reports.</li>
+        </ul>
+        <p>The request below already identifies makeup air service. Include the model and observations in the description. TCS reviews scope and availability before scheduling; submitting a form does not confirm a dispatch.</p>
+      </div>
+    </Section>
+  } />;
 }

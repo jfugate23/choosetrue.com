@@ -32,6 +32,8 @@ assert.match(ventilation, /Choose your ventilation problem/);
 assert.ok(ventilation.indexOf('Exhaust fan not working? Fan repair') < ventilation.indexOf('Warning Signs'), 'Fan repair shortcut is in the hero, before symptoms');
 const mau = await page('/services/makeup-air-unit-repair');
 assert.match(mau, /Makeup air blowing cold or not running\?/);
+assert.equal((mau.match(/id="makeup-air-request"/g) || []).length, 1, 'One makeup air inquiry target');
+assert.ok(mau.indexOf('id="makeup-air-service-preparation"') < mau.indexOf('id="makeup-air-request"'), 'Preparation precedes the request form');
 assert.match(mau, /<input[^>]*name="serviceType"[^>]*value="makeup-air"/);
 const structuredData = [...mau.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 const faq = structuredData.find((data) => data['@type'] === 'FAQPage');
