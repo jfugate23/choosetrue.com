@@ -2,14 +2,14 @@ import { withPageMetadata } from '@/lib/search-metadata';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, CheckCircle2, ClipboardCheck, Gauge, Phone, Settings2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ClipboardCheck, Gauge, Phone, Settings2, ShieldCheck } from 'lucide-react';
 import { COMPANY } from '@/lib/data';
 import { MANUFACTURERS } from '@/lib/manufacturer-data';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Manufacturer Ventilation Service',
-  description: 'Gaylord factory-authorized service plus CaptiveAire, Accurex, Halton, and Greenheck commercial kitchen ventilation support across NYC and New Jersey.',
+  description: 'Gaylord, CaptiveAire, Accurex, Halton, and Greenheck commercial kitchen ventilation service across NYC and New Jersey.',
   alternates: { canonical: '/manufacturer-service' },
 });
 
@@ -34,7 +34,6 @@ export default function ManufacturerServiceHub() {
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <p className="text-amber-400 text-sm font-semibold uppercase tracking-wider">Manufacturer Ventilation Service</p>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-200"><BadgeCheck className="w-3.5 h-3.5" />Gaylord factory authorized</span>
               </div>
               <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-balance">Brand-specific kitchen ventilation service, without the guesswork.</h1>
               <p className="mt-6 text-lg lg:text-xl text-slate-300 max-w-3xl leading-relaxed">TCS services the hood, exhaust, makeup air, controls, and pollution-control equipment as one connected commercial kitchen system.</p>
@@ -64,7 +63,7 @@ export default function ManufacturerServiceHub() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {MANUFACTURERS.map((manufacturer, index) => (
             <Reveal key={manufacturer.slug} delay={index * 55}>
-              <Link href={`/manufacturer-service/${manufacturer.slug}`} className={`group block glass-card rounded-2xl p-6 h-full hover:border-amber-500/30 transition-all ${manufacturer.slug === 'gaylord' ? 'ring-1 ring-amber-500/20' : ''}`}>
+              <Link href={`/manufacturer-service/${manufacturer.slug}`} className={`group block glass-card rounded-2xl p-6 h-full hover:border-amber-500/30 transition-all`}>
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <span className="text-2xl font-bold tracking-tight">{manufacturer.name}</span>
                   {manufacturer.badge ? <ShieldCheck className="w-5 h-5 text-amber-400" /> : <ArrowRight className="w-5 h-5 text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" />}

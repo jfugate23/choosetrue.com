@@ -4,7 +4,7 @@ import type { ServiceEvidenceContent } from '@/components/ServiceEvidence';
 // distinct from confirmed repairs; do not add measured values without records.
 export const GAYLORD_EVIDENCE: ServiceEvidenceContent = {
   question: 'Who services Gaylord kitchen ventilation in NYC and New Jersey?',
-  answer: 'True Commercial Service (TCS) provides factory-authorized Gaylord field service for commercial kitchens in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and Northern and Central New Jersey. Service includes AirVantage controls, exhaust fans, makeup air, VFD troubleshooting, and startup support. Warranty coverage and manufacturer assignments are confirmed for each job.',
+  answer: 'True Commercial Service (TCS) services Gaylord kitchen ventilation for commercial kitchens in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and Northern and Central New Jersey. TCS is a Gaylord Authorized Service Agency. Service includes AirVantage controls, exhaust fans, makeup air, VFD troubleshooting, and startup support. Warranty coverage and manufacturer assignments are confirmed for each job.',
   relatedLink: { href: '/services/kitchen-ventilation-startup-commissioning', label: 'Ventilation startup and commissioning support' },
 };
 
