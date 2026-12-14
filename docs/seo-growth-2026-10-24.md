@@ -190,3 +190,25 @@ The Brooklyn draft passed the production build, all 65 sitemap checks, and servi
 - Next, consider a Queens makeup air no-heat service upgrade after checking for overlap with the existing HVAC and makeup air guidance.
 
 Validation completed November 16. The production build, sitemap audit of all 65 draft URLs, and service, borough, and search discovery checks passed. At 390px and 1440px, the Brooklyn guide led to the service page and its request form. Two simulated inquiries retained the commercial qualification, performance testing category, and originating page. The live baseline separately passed the 64-URL audit and borough and search discovery checks.
+
+
+## December 14, 2026: Brooklyn follow-up after a ventilation repair (draft)
+
+Manhattan, Brooklyn, and Queens remain the primary content markets, with New Jersey secondary. Rotate back to a substantive upgrade of the existing Brooklyn ventilation page. Current main remains through #35; preserve all newer approved form, attribution, call tracking, coverage, Cuppone project content, and photo changes.
+
+### Reader benefit and scope
+
+- Add a Brooklyn follow-up section for a repaired fan with remaining smoke capture trouble or a recurring fault. Help readers distinguish the complaint, retain the repair record, and describe operating conditions and available measurements before approving more parts or testing.
+- Link directly to the existing hood performance testing request anchor, which supplies its `performance-testing` category automatically. Retain the general Brooklyn inquiry route and existing report guide for other needs. The page keeps its ventilation title, H1 and canonical; no new city/service URL or blog article is created.
+- Preserve contextual cooking, HVAC, refrigeration/walk-in and ice-machine service routes. All repair inquiries remain welcome for individual equipment, scope and schedule review. No new job, customer, measured reading, diagnosis, repair result, warranty authorization or response promise is invented.
+- Technical context checked December 14 against [Accurex Kitchen Hoods IOM, troubleshooting pages 28–29](https://content.accurex.com/accurex-cms-prod/docs/default-source/ioms/470399_canopyhoods_iom.pdf). It distinguishes fan performance, capture, balance reports and supply conditions. The new text asks for observations and records; it does not reproduce technician adjustment procedures or invite changes to safeties or fan speeds.
+- Reviewed README, applicable instructions, this growth record, prior run reports, main and recent PRs before selection. #29 (Queens/makeup air), #32 (Manhattan HVAC proposal), #36 (field photos) and #37 (authorization wording) remain separate pending reviews. None changes this Brooklyn follow-up section; this focused page upgrade avoids competing photos, brand claims or articles.
+- The December 7 run refreshed #29 and recorded the November scorecard in that draft. It remains unmerged; do not represent it or #32 as live. This run leaves both intact. Only Brooklyn's sitemap modification date changes and the sitemap URL count remains 65.
+
+### Measurement and next work
+
+Search Console remains inactive in Windsor with `sign_in_again` on December 14, and field/options discovery fails. Fresh finalized 28-day query and landing-page comparisons, impressions, clicks, CTR and position are unavailable. Restore the property connection before evaluating fresh search trends; no private metrics are included here. Borough query/URL terms indicate content relevance rather than the searcher's location. No booked-job dataset or URL Inspection indexing confirmation was available.
+
+Next prioritize review and production verification of the outstanding drafts, then use approved field evidence for a Queens or Manhattan guide only where it adds information beyond the existing commissioning, HVAC and oven coverage. Do not accumulate interchangeable articles. Publishing, public crawlability, Google indexing and booked jobs must be reported separately.
+
+December 14 validation: production build including lint/types passed. All 65 generated pages passed sitemap, service, borough and search-discovery checks via a scratch-only file transport. Zero errors; the same two pre-existing production length warnings remain. Live production separately passed the HTTP sitemap audit and borough regression. The updated regression checks the Brooklyn follow-up section, both inquiry routes, one testing form anchor and its hidden service category. No real inquiry was sent; deployed-preview and browser verification are recorded separately in the PR.

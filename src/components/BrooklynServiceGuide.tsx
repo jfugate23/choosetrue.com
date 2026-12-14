@@ -71,6 +71,25 @@ export default function BrooklynServiceGuide() {
           <Link href="#brooklyn-service-request" className="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 mt-5">Send a Brooklyn service inquiry<ArrowRight className="w-4 h-4 shrink-0" /></Link>
         </div>
       </Section>
+      <Section id="brooklyn-after-repair" className="bg-white/[0.02] scroll-mt-28">
+        <SectionHeading title="Fan repaired, but the Brooklyn kitchen still has a problem?" description="Tell TCS what improved and what remains. A repair that restores fan operation and a test of hood capture answer different questions." />
+        <div className="max-w-4xl mx-auto space-y-6 text-base text-slate-300 leading-relaxed">
+          <div>
+            <h3 className="text-xl font-semibold text-white mb-3">Separate a returning fault from a remaining capture complaint</h3>
+            <p>If the fan stops again or the same alarm returns, identify the unit, exact message, and when it reappeared. If the fan now runs but smoke still escapes, describe the affected appliances and the conditions when it happens. Neither description alone establishes that another motor or a larger fan is the next repair.</p>
+          </div>
+          <div>
+            <h3 className="text-xl font-semibold text-white mb-3">Keep the repair and operating records together</h3>
+            <ul className="list-disc pl-5 space-y-3">
+              <li>Share the repair date, service report, parts replaced, and any documented control or speed changes. Identify which fan and hood the work involved.</li>
+              <li>Record what staff observed afterward: cooking appliances in use, exhaust and makeup air operation, and any room HVAC or door conditions noted during normal service.</li>
+              <li>Include available before-and-after airflow reports with their units, measurement locations, and operating conditions. A fan-running check is different from a measured airflow or capture check.</li>
+            </ul>
+          </div>
+          <p>Ask which follow-up can address the remaining complaint and what the visit will document. If operating conditions differ from an earlier test, ask the technician to record that limitation. Follow the equipment instructions; do not bypass safeties, change fan speed, or turn systems off as an experiment during cooking.</p>
+          <p>For a capture complaint after repair, <Link href="/services/kitchen-hood-performance-testing#project-request" className="text-amber-400 underline underline-offset-4">request hood performance testing</Link> and describe the earlier work. That form identifies performance testing automatically. TCS confirms equipment, access, testing scope, and schedule before a visit. For another fault, use the <Link href="#brooklyn-service-request" className="text-amber-400 underline underline-offset-4">Brooklyn service inquiry</Link>.</p>
+        </div>
+      </Section>
       <Section id="brooklyn-equipment-service" className="bg-white/[0.02] scroll-mt-28">
         <SectionHeading eyebrow="Other equipment needs" title="Have a separate kitchen equipment problem?" description="Use the relevant service details below. TCS reviews equipment, scope, access, and scheduling before confirming a visit in Brooklyn." />
         <div className="grid md:grid-cols-2 gap-6">{equipmentLinks.map(item => <Link key={item.href} href={item.href} className="glass-card rounded-2xl p-6 lg:p-8 block hover:border-amber-500/25">
