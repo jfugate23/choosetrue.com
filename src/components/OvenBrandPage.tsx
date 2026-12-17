@@ -6,21 +6,7 @@ import { COMPANY } from '@/lib/data';
 import { Section, ServiceForm } from '@/components/UI';
 import CupponeProjectFeature from '@/components/CupponeProjectFeature';
 
-type OvenBrand = {
-  name: string;
-  title: string;
-  description: string;
-  equipment: string;
-  symptoms: string[];
-  checks: { title: string; text: string }[];
-  note: string;
-  // True only when TCS is an authorized service agent for the brand.
-  authorized: boolean;
-  faqs?: { question: string; answer: string }[];
-  photo?: { src: string; alt: string; caption: string };
-};
-
-export const OVEN_BRANDS: Record<'cuppone' | 'lainox' | 'pizzamaster', OvenBrand> = {
+export const OVEN_BRANDS = {
   cuppone: {
     name: 'Cuppone',
     title: 'Cuppone pizza oven repair in NYC and New Jersey.',
@@ -71,10 +57,24 @@ export const OVEN_BRANDS: Record<'cuppone' | 'lainox' | 'pizzamaster', OvenBrand
       { question: 'Is my PizzaMaster repair covered by warranty?', answer: 'Warranty coverage is decided by the dealer or the U.S. distributor, not by TCS. If the oven may be under warranty, send the work order or dealer contact and TCS will confirm the assignment before the visit.' },
     ],
   },
+} satisfies Record<string, OvenBrand>;
+
+type OvenBrand = {
+  name: string;
+  title: string;
+  description: string;
+  equipment: string;
+  symptoms: string[];
+  checks: { title: string; text: string }[];
+  note: string;
+  // True only when TCS is an authorized service agent for the brand.
+  authorized: boolean;
+  faqs?: { question: string; answer: string }[];
+  photo?: { src: string; alt: string; caption: string };
 };
 
 export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRANDS }) {
-  const oven = OVEN_BRANDS[brand];
+  const oven: OvenBrand = OVEN_BRANDS[brand];
   const schema = {
     '@context': 'https://schema.org', '@type': 'Service',
     name: `${oven.name} Commercial Oven Service`,
@@ -130,13 +130,13 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
         </figure>
       )}
     </Section>
-    {brand === 'cuppone' && <CupponeProjectFeature />}
     {oven.faqs && (
       <Section className="!py-10 lg:!py-12">
         <h2 className="text-2xl lg:text-3xl font-bold mb-6">Common questions</h2>
         <div className="max-w-3xl space-y-6">{oven.faqs.map((faq) => <div key={faq.question}><h3 className="font-semibold text-amber-300 mb-2">{faq.question}</h3><p className="text-sm text-slate-400 leading-relaxed">{faq.answer}</p></div>)}</div>
       </Section>
     )}
+    {brand === 'cuppone' && <CupponeProjectFeature />}
     <Section id="request-service" className="!py-12 lg:!py-16">
       <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-8 lg:gap-12">
         <div>
