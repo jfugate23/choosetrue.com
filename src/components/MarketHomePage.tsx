@@ -118,12 +118,12 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
 
             <div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
-                Pizza oven or exhaust fan down?{' '}
-                <span className="block mt-2 lg:mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-slate-200">We repair electric pizza ovens and kitchen ventilation.</span>
+                Oven down?{' '}
+                <span className="block mt-2 lg:mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-slate-200">We repair electric pizza ovens, combi ovens, and kitchen ventilation.</span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                We repair electric pizza ovens, combi ovens, and cooking equipment, plus exhaust fans, make-up air units, and hood controls across NYC and New Jersey. {BUSINESS_HOURS.emergency}.
+                Service for deck ovens, combi ovens, and other cooking equipment, plus exhaust fans, make-up air units, and hood controls across NYC and New Jersey. {BUSINESS_HOURS.emergency}.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
