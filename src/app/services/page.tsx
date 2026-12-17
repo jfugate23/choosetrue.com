@@ -48,11 +48,12 @@ export default function ServicesPage() {
             <Link href="/services/pollution-control" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Pollution-control service details <ArrowRight className="w-4 h-4" /></Link>
           </div>
           <div className="glass-card rounded-2xl p-8">
-            <h2 className="text-xl font-semibold mb-4">Lainox and Cuppone oven repair</h2>
-            <p className="text-sm text-slate-400 leading-relaxed mb-5">Restaurant owners can request Lainox combi oven and Cuppone pizza oven service directly. Send the model, serial number, symptoms, and ZIP code so TCS can confirm the scope before dispatch.</p>
+            <h2 className="text-xl font-semibold mb-4">Commercial oven repair</h2>
+            <p className="text-sm text-slate-400 leading-relaxed mb-5">Restaurant owners can request Lainox combi oven, Cuppone pizza oven and PizzaMaster electric oven service directly. Send the model, serial number, symptoms, and ZIP code so TCS can confirm the scope before dispatch.</p>
             <div className="flex flex-col gap-3 mb-6">
               <Link href="/manufacturer-service/lainox" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Lainox combi oven repair <ArrowRight className="w-4 h-4" /></Link>
               <Link href="/manufacturer-service/cuppone" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Cuppone pizza oven repair <ArrowRight className="w-4 h-4" /></Link>
+              <Link href="/manufacturer-service/pizzamaster" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">PizzaMaster oven repair <ArrowRight className="w-4 h-4" /></Link>
             </div>
             <Link href="/services/cooking-equipment" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Cooking equipment service <ArrowRight className="w-4 h-4" /></Link>
           </div>
@@ -77,3 +78,4 @@ export default function ServicesPage() {
     </>
   );
 }
+
