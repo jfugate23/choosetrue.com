@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ClipboardCheck, Gauge, Phone, ShieldCheck, Wr
 import { COMPANY, NYC_BOROUGHS, NJ_COUNTIES } from '@/lib/data';
 import CredentialsBlock from '@/components/CredentialsBlock';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
+import FieldNotes from '@/components/FieldNotes';
 import ServiceEvidence, { type ServiceEvidenceContent } from '@/components/ServiceEvidence';
 
 export interface VentilationServiceContent {
@@ -20,6 +21,7 @@ export interface VentilationServiceContent {
   faqs: { question: string; answer: string }[];
   note?: string;
   evidence?: ServiceEvidenceContent;
+  fieldNotes?: string;
   defaultService?: string;
   showHeroPhoneNumber?: boolean;
   quickLinks?: { href: string; label: string }[];
@@ -81,6 +83,7 @@ export default function VentilationServicePage({ content }: { content: Ventilati
       </section>
 
       {content.evidence && <ServiceEvidence evidence={content.evidence} />}
+      <FieldNotes page={content.fieldNotes} />
 
       <Section className="bg-white/[0.02]">
         <SectionHeading eyebrow="Warning Signs" title="Call when you see these symptoms." />

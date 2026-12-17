@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2, Phone, Settings2, Thermometer, Wrench } from 
 import { COMPANY } from '@/lib/data';
 import { Section, ServiceForm } from '@/components/UI';
 import CupponeProjectFeature from '@/components/CupponeProjectFeature';
+import FieldNotes from '@/components/FieldNotes';
 
 export const OVEN_BRANDS = {
   cuppone: {
@@ -74,6 +75,7 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
       <p className="text-sm text-slate-400 mt-5 max-w-4xl">{oven.note}</p>
     </Section>
     {brand === 'cuppone' && <CupponeProjectFeature />}
+    <FieldNotes page={brand} />
     <Section id="request-service" className="!py-12 lg:!py-16">
       <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-8 lg:gap-12">
         <div>

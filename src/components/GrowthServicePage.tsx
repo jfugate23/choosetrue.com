@@ -1,3 +1,4 @@
+import FieldNotes from '@/components/FieldNotes';
 import { WEBSITE_ID } from '@/lib/search-metadata';
 import Link from 'next/link';
 import GarlandProjectFeature from '@/components/GarlandProjectFeature';
@@ -52,6 +53,7 @@ export default function GrowthServicePage({ content }: { content: GrowthService 
         </div>
       </Section>
       {content.slug === 'cooking-equipment' && <GarlandProjectFeature />}
+      <FieldNotes page={content.slug} />
       <Section className="bg-white/[0.02]">
         <div className="grid lg:grid-cols-2 gap-10">
           <div>

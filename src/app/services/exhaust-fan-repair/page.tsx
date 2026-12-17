@@ -13,6 +13,7 @@ const content: VentilationServiceContent = {
   eyebrow: 'Restaurant & Commercial Kitchen Exhaust Fan Repair',
   title: 'Commercial kitchen exhaust fan repair in NYC and New Jersey.',
   description: 'Fan down, noisy, or barely pulling air? TCS diagnoses the electrical, mechanical, controls, and airflow cause, then repairs the part of the system actually creating the problem.',
+  fieldNotes: 'exhaust-fan',
   serviceType: 'Commercial Kitchen Exhaust Fan Repair',
   evidence: EXHAUST_FAN_EVIDENCE,
   defaultService: 'exhaust-fan',
