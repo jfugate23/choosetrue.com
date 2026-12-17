@@ -64,14 +64,16 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { title: 'Start with the operating complaint', text: 'Tell us what changed, when it happens, and which cooking modes still work. A unit that heats in one mode but not another needs a different investigation from a unit with no power. Photos of the data plate and display help identify the equipment before a visit. Keep the original fault information rather than repeatedly resetting the oven.' },
       { title: 'Commercial convection oven fan and heating problems', text: 'A convection oven with a fan that will not start, unusual blower noise, or uneven cooking needs a model-specific assessment. Tell us whether the fan runs in each operating mode, whether the oven heats, and what happened before the problem began. A motor, blower wheel, control, or power problem can produce overlapping symptoms; diagnosis comes before choosing replacement parts. The Upper West Side Garland project above shows a completed maintenance and repair assignment involving a damaged blower wheel and motor.' },
       { title: 'Oven maintenance in Manhattan, Brooklyn, and Queens', text: 'Restaurant, bakery, nonprofit, and community-kitchen operators can request planned oven maintenance alongside repair work. Send an equipment list, operating hours, and a time when each oven can be taken out of service. TCS confirms the model-specific cleaning, inspection, operating checks, and any separately approved repairs before scheduling. A repair visit can also help identify equipment to include in a future maintenance plan.' },
-      { title: 'Brand and model matter', text: 'Lainox combi ovens and Cuppone pizza ovens have dedicated service-request pages below. Other equipment is reviewed by model and scope. Listing a brand does not establish factory authorization, warranty coverage, or access to every replacement part. For warranty work, include the dealer or manufacturer work order so the correct approval process can be followed.' },
+      { title: 'Brand and model matter', text: 'Lainox combi ovens, Cuppone pizza ovens and PizzaMaster electric pizza ovens have dedicated service-request pages below. TCS is an authorized service agent for Lainox and Cuppone. Other equipment is reviewed by model and scope, and listing a brand does not establish factory authorization, warranty coverage, or access to every replacement part. For warranty work, include the dealer or manufacturer work order so the correct approval process can be followed.' },
       { title: 'Check the equipment and its surroundings', text: 'A cooking complaint can involve the appliance, its controls, utilities, or the kitchen environment. TCS has specialized ventilation experience and can evaluate related airflow or hood complaints when they are part of the assignment. Gas piping, installation, and other regulated work are confirmed separately before anyone commits to the job.' },
       { title: 'Make the visit productive', text: 'Include the business address, model and serial number, fault code, operating symptoms, and best site contact. Tell us whether the equipment is gas or electric, whether building access requires an appointment, and whether the kitchen can release the equipment for testing. Model-specific diagnosis comes before a repair recommendation or parts order.' },
     ],
     related: [
       { href: '/services/commercial-kitchen-maintenance', label: 'Commercial kitchen preventive maintenance' },
+      { href: '/services/electric-pizza-oven-repair', label: 'Electric pizza oven repair' },
       { href: '/manufacturer-service/lainox', label: 'Lainox combi oven repair' },
       { href: '/manufacturer-service/cuppone', label: 'Cuppone pizza oven repair' },
+      { href: '/manufacturer-service/pizzamaster', label: 'PizzaMaster electric pizza oven repair' },
       { href: '/blog/commercial-oven-not-heating-evenly', label: 'Commercial oven not heating evenly: what to record' },
       { href: '/blog/cuppone-pizzaform-and-donatello-repairs-queens-brooklyn', label: 'Cuppone repairs in Queens and Brooklyn' },
       { href: '/services/kitchen-ventilation', label: 'Kitchen ventilation diagnostics' },
@@ -80,7 +82,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { question: 'Can restaurant owners request cooking-equipment service directly?', answer: 'Yes. Send the manufacturer, model, serial number, symptoms, and service ZIP code. TCS confirms the scope, schedule, and equipment fit before accepting the assignment.' },
       { question: 'Can I request Garland convection oven repair in Manhattan?', answer: 'Yes. TCS has completed Garland oven maintenance and repair on the Upper West Side. Send the model, serial number, symptoms, and address so the scope, parts support, and scheduling can be confirmed for your equipment.' },
       { question: 'Do you offer planned commercial oven maintenance?', answer: 'Yes. Send the oven inventory, operating hours, service location, and access window. The maintenance scope and frequency are agreed around the equipment requirements and operating conditions, with repair recommendations reviewed separately.' },
-      { question: 'Do you repair Lainox and Cuppone ovens?', answer: 'TCS accepts direct service requests for Lainox combi ovens and Cuppone pizza ovens. Use the brand pages to send equipment details. Parts availability and warranty authorization are confirmed for the specific job.' },
+      { question: 'Do you repair Lainox and Cuppone ovens?', answer: 'Yes. TCS is an authorized service agent for Lainox and Cuppone and accepts direct service requests for both. Use the brand pages to send equipment details. Parts availability and warranty coverage are confirmed for the specific job.' },
       { question: 'Do you cover Manhattan, Brooklyn, and New Jersey?', answer: 'TCS reviews requests across the five NYC boroughs and its North and Central Jersey service area. Coverage depends on job scope, scheduling, travel, and site access.' },
     ],
   },
@@ -167,3 +169,4 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
     ],
   },
 };
+

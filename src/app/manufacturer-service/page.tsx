@@ -13,6 +13,16 @@ export const metadata: Metadata = withPageMetadata({
   alternates: { canonical: '/manufacturer-service' },
 });
 
+// Brands TCS is an authorized service agent for. Listed once, here, as plain
+// text. Add a brand only when the authorization is in place.
+const AUTHORIZED_FOODSERVICE_BRANDS = [
+  { name: 'Lainox', equipment: 'Naboo and Naboo 5.0 combi ovens, Neo blast chiller/cookers' },
+  { name: 'Cuppone', equipment: 'Electric pizza ovens' },
+  { name: 'Brunner-Anliker', equipment: 'Food processors, including the Anliker L and GSM 5 Star' },
+  { name: 'Rheninghaus', equipment: 'Slicers, including the MO12' },
+  { name: 'Orved', equipment: 'Vacuum packaging equipment' },
+];
+
 export default function ManufacturerServiceHub() {
   const serviceSchema = {
     '@context': 'https://schema.org',
@@ -53,6 +63,24 @@ export default function ManufacturerServiceHub() {
           </div>
         </div>
       </section>
+
+      <Section id="foodservice-equipment" className="!py-10 lg:!py-12">
+        <h2 className="text-2xl lg:text-3xl font-bold mb-3">Foodservice equipment</h2>
+        <p className="text-slate-400 mb-6 max-w-3xl">TCS is an authorized service agent for the brands below. Other brands are serviced by model, and warranty coverage is confirmed before work begins.</p>
+        <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4 max-w-4xl mb-8">
+          {AUTHORIZED_FOODSERVICE_BRANDS.map((brand) => (
+            <div key={brand.name} className="border-b border-white/10 pb-3">
+              <dt className="font-semibold">{brand.name}</dt>
+              <dd className="text-sm text-slate-400 mt-1">{brand.equipment}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="grid sm:grid-cols-3 gap-4">
+          <Link href="/manufacturer-service/cuppone" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Cuppone pizza ovens</h3><p className="text-sm text-slate-400 mt-2">Power, heating, rotating-deck and controls troubleshooting.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Cuppone service <ArrowRight className="w-4 h-4" /></span></Link>
+          <Link href="/manufacturer-service/lainox" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Lainox combi ovens</h3><p className="text-sm text-slate-400 mt-2">Cooking faults, controls, steam and cleaning-cycle problems.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Lainox service <ArrowRight className="w-4 h-4" /></span></Link>
+          <Link href="/services/electric-pizza-oven-repair" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Electric pizza ovens</h3><p className="text-sm text-slate-400 mt-2">Deck ovens that will not heat, recover slowly or bake unevenly.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Electric pizza oven repair <ArrowRight className="w-4 h-4" /></span></Link>
+        </div>
+      </Section>
 
       <Section id="manufacturers" className="bg-white/[0.02] !py-14 lg:!py-20">
         <Reveal className="max-w-3xl mx-auto text-center mb-8 lg:mb-10">
@@ -100,15 +128,6 @@ export default function ManufacturerServiceHub() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/services/kitchen-ventilation-startup-commissioning" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 text-sm text-slate-300 hover:border-amber-500/30 hover:text-amber-400 transition-colors">Startup & commissioning <ArrowRight className="w-4 h-4" /></Link>
           <Link href="/services/kitchen-hood-performance-testing" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 text-sm text-slate-300 hover:border-amber-500/30 hover:text-amber-400 transition-colors">Performance testing <ArrowRight className="w-4 h-4" /></Link>
-        </div>
-      </Section>
-
-      <Section className="!py-10 lg:!py-12">
-        <h2 className="text-2xl lg:text-3xl font-bold mb-3">Commercial oven service</h2>
-        <p className="text-slate-400 mb-6">Brand-specific requests for pizza and combi ovens.</p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Link href="/manufacturer-service/cuppone" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Cuppone pizza ovens</h3><p className="text-sm text-slate-400 mt-2">Power, heating, rotating-deck and controls troubleshooting.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Cuppone service <ArrowRight className="w-4 h-4" /></span></Link>
-          <Link href="/manufacturer-service/lainox" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Lainox combi ovens</h3><p className="text-sm text-slate-400 mt-2">Cooking faults, controls, steam and cleaning-cycle problems.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Lainox service <ArrowRight className="w-4 h-4" /></span></Link>
         </div>
       </Section>
 

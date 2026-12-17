@@ -4,6 +4,7 @@ import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
 import { COMPANY, MARKET_NJ, PROFILES } from '@/lib/data';
 
 const ventilationLinks = [
+  { href: '/services/electric-pizza-oven-repair', label: 'Electric Pizza Oven Repair' },
   { href: '/services/cooking-equipment', label: 'Cooking Equipment Repair' },
   { href: '/services/hvac', label: 'Commercial HVAC Service' },
   { href: '/services/kitchen-ventilation', label: 'Kitchen Ventilation' },

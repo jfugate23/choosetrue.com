@@ -25,30 +25,36 @@ interface ServiceLink {
   description: string;
 }
 
-// Ventilation leads because it is the specialty. Each line is the symptom a
-// kitchen operator would recognize; the detail lives on the service page.
+// Cooking equipment leads, with electric pizza ovens first. Each line is the
+// symptom a kitchen operator would recognize; the detail lives on the service page.
 const ventilationServices: ServiceLink[] = [
   { href: '/services/exhaust-fan-repair', title: 'Exhaust Fan Repair', description: 'Will not run, weak airflow, noise, vibration, or tripping.' },
   { href: '/services/makeup-air-unit-repair', title: 'Makeup Air Unit Repair', description: 'Blowing cold, no heat, or freeze-protection faults.' },
   { href: '/services/kitchen-air-balancing', title: 'Hood Airflow & Air Balancing', description: 'Smoke escaping the hood, drafts, or doors that slam.' },
   { href: '/services/ventilation-controls', title: 'VFD, DCV & Controls', description: 'Fault codes, sensors, interlocks, and sequence problems.' },
+  { href: '/services/hvac', title: 'Commercial HVAC Service', description: 'Heating, cooling, and maintenance.' },
 ];
 
 const equipmentServices: ServiceLink[] = [
-  { href: '/services/cooking-equipment', title: 'Cooking Equipment Repair', description: 'Commercial ovens, ranges, and griddles.' },
-  { href: '/services/hvac', title: 'Commercial HVAC Service', description: 'Heating, cooling, and maintenance.' },
-  { href: '/manufacturer-service/lainox', title: 'Lainox combi oven repair', description: 'Error codes, heating, steam, and controls.' },
+  { href: '/services/electric-pizza-oven-repair', title: 'Electric Pizza Oven Repair', description: 'Cuppone, PizzaMaster, and other electric deck ovens.' },
   { href: '/manufacturer-service/cuppone', title: 'Cuppone pizza oven repair', description: 'Power, heating, temperature, and controls.' },
+  { href: '/manufacturer-service/lainox', title: 'Lainox combi oven repair', description: 'Error codes, heating, steam, and controls.' },
+  { href: '/services/cooking-equipment', title: 'Cooking Equipment Repair', description: 'Commercial ovens, ranges, and griddles.' },
 ];
 
 const approach = [
-  'Airflow readings checked against the actual complaint.',
-  'Fans, motors, belts, VFDs, sensors, and interlocks checked as one system.',
+  'Ovens: incoming power, heating circuits, temperature sensing, and controls checked against the fault.',
+  'Ventilation: fans, motors, belts, VFDs, sensors, and interlocks checked as one system, with airflow readings where the complaint calls for them.',
   'Written findings: measured condition, work performed, and next steps.',
 ];
 
 // Job photos, captioned with where the work was done only when that is known.
 const fieldPhotos = [
+  {
+    src: '/images/projects/cuppone-brooklyn-queens/cuppone-pizzaform-base-wiring.jpg',
+    alt: 'Cuppone Pizzaform base opened showing contactors and wiring',
+    caption: 'Cuppone Pizzaform base panel, Queens',
+  },
   {
     src: '/images/fan-speed-tachometer-reading.jpg',
     alt: 'Laser tachometer reading 1,267 RPM on a makeup air unit fan sheave during an air balance in Jersey City',
@@ -63,11 +69,6 @@ const fieldPhotos = [
     src: '/images/rooftop-exhaust-fan-city.jpg',
     alt: 'Weathered utility set exhaust fan on a Harlem rooftop with apartment buildings behind it',
     caption: 'Exhaust fan on a Harlem rooftop',
-  },
-  {
-    src: '/images/projects/cuppone-brooklyn-queens/cuppone-pizzaform-base-wiring.jpg',
-    alt: 'Cuppone Pizzaform base opened showing contactors and wiring',
-    caption: 'Cuppone Pizzaform base panel, Queens',
   },
 ];
 
@@ -103,26 +104,26 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
             <figure className="order-first lg:order-last -mx-4 lg:mx-0">
               <div className="relative h-44 sm:h-64 lg:h-auto lg:aspect-[5/6] overflow-hidden lg:rounded-xl">
                 <Image
-                  src="/images/projects/jfk-airport/gaylord-eliminator-hoods.jpg"
-                  alt="Gaylord Eliminator commercial kitchen hoods at JFK Airport in Queens"
+                  src="/images/pizzamaster-three-deck-electric-oven.jpg"
+                  alt="Three-deck PizzaMaster electric pizza oven under a kitchen exhaust hood"
                   fill
                   priority
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover object-[32%_45%]"
+                  className="object-cover object-[43%_45%]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-navy-300 lg:hidden" aria-hidden="true" />
               </div>
-              <figcaption className="px-4 lg:px-0 mt-2 lg:mt-3 text-xs lg:text-sm text-slate-400">Gaylord hood commissioning at JFK Airport</figcaption>
+              <figcaption className="px-4 lg:px-0 mt-2 lg:mt-3 text-xs lg:text-sm text-slate-400">Three-deck electric pizza oven</figcaption>
             </figure>
 
             <div>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight text-balance">
-                Kitchen exhaust fan down?{' '}
-                <span className="block mt-2 lg:mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-slate-200">We fix restaurant ventilation.</span>
+                Pizza oven or exhaust fan down?{' '}
+                <span className="block mt-2 lg:mt-3 text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-slate-200">We repair electric pizza ovens and kitchen ventilation.</span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-                We repair exhaust fans, make-up air units, hood control panels, belts, motors, and VFDs across NYC and New Jersey. {BUSINESS_HOURS.emergency}.
+                We repair electric pizza ovens, combi ovens, and cooking equipment, plus exhaust fans, make-up air units, and hood controls across NYC and New Jersey. {BUSINESS_HOURS.emergency}.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
@@ -141,18 +142,18 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
         </div>
       </section>
 
-      {/* Services: one plain list, ventilation first. */}
+      {/* Services: one plain list, cooking equipment first. */}
       <section className="border-t border-white/5 py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 lg:px-6">
           <h2 className="text-3xl lg:text-4xl font-bold leading-tight">What we fix.</h2>
-          <p className="mt-3 text-lg text-slate-300 leading-relaxed">We repair ventilation equipment. We don&apos;t clean hoods or ducts.</p>
+          <p className="mt-3 text-lg text-slate-300 leading-relaxed">We repair cooking equipment and kitchen ventilation. We don&apos;t clean hoods or ducts.</p>
           <div className="mt-10 grid lg:grid-cols-2 gap-x-16 gap-y-12">
-            <ServiceGroup label="Kitchen ventilation" items={ventilationServices} />
             <ServiceGroup
-              label="Cooking equipment and HVAC"
+              label="Cooking equipment"
               items={equipmentServices}
               note="Oven service: NYC, Hudson County, and Union County. Model, scope, scheduling, and any warranty assignment are confirmed before dispatch."
             />
+            <ServiceGroup label="Kitchen ventilation and HVAC" items={ventilationServices} />
           </div>
         </div>
       </section>
@@ -163,7 +164,7 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div>
               <h2 className="text-3xl lg:text-4xl font-bold leading-tight">Measure first. Repair the cause.</h2>
-              <p className="mt-3 text-lg text-slate-300 leading-relaxed">Kitchen ventilation problems cross mechanical, electrical, controls, and airflow. TCS looks at the complete sequence instead of swapping parts until something changes.</p>
+              <p className="mt-3 text-lg text-slate-300 leading-relaxed">Oven and ventilation problems cross mechanical, electrical, controls, and airflow. TCS looks at the complete sequence instead of swapping parts until something changes.</p>
               <ul className="mt-6 space-y-3 text-slate-300">
                 {approach.map((item) => (
                   <li key={item} className="border-l-2 border-amber-500/60 pl-4 leading-relaxed">{item}</li>
