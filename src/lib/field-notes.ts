@@ -100,6 +100,17 @@ export const FIELD_NOTES: Record<string, FieldNote[]> = {
   ],
   cuppone: [
     {
+      title: 'Cuppone Donatello, triple deck',
+      place: 'New York City',
+      text: 'A control board had heat damage. We replaced it, and the oven is back up and running.',
+      photos: [
+        { src: `${J}/cuppone-donatello-triple-deck-nyc.jpg`, alt: 'Triple-deck Cuppone Donatello electric pizza oven in a New York City kitchen', caption: 'The triple-deck Donatello.' },
+        { src: `${J}/cuppone-donatello-old-control-board.jpg`, alt: 'Heat-damaged control board removed from a Cuppone Donatello oven', caption: 'The old control board.' },
+        { src: `${J}/cuppone-donatello-new-control-board.jpg`, alt: 'New control board installed in a Cuppone Donatello oven', caption: 'The new board installed.' },
+        { src: `${J}/cuppone-donatello-controls-on.jpg`, alt: 'Cuppone Donatello control panel lit with top and bottom heat set to MAX', caption: 'Controls back on.' },
+      ],
+    },
+    {
       title: 'Cuppone Michelangelo',
       place: 'Union County, NJ',
       text: 'The power plug was damaged. We replaced it.',
