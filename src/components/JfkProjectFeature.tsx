@@ -7,7 +7,7 @@ const photos = [
   {
     src: '/images/projects/jfk-airport/gaylord-eliminator-hoods.jpg',
     alt: 'Gaylord Eliminator commercial kitchen hoods at JFK Airport in Queens',
-    caption: 'Gaylord Eliminator hood installation at JFK’s JFK Airport.',
+    caption: 'Gaylord Eliminator hood installation at JFK Airport.',
   },
   {
     src: '/images/projects/jfk-airport/gaylord-control-cabinet.jpg',
@@ -29,8 +29,8 @@ export default function JfkProjectFeature({ compact = false }: { compact?: boole
       <div className={compact ? 'grid lg:grid-cols-2 gap-8 lg:gap-12 items-center' : 'max-w-5xl mx-auto'}>
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-3">Completed project · Queens, New York</p>
-          <h2 className="text-2xl lg:text-3xl font-bold leading-tight">Gaylord Eliminator Hood Commissioning at JFK’s JFK Airport</h2>
-          <p className="mt-5 text-slate-300 leading-relaxed">True Commercial Service completed startup and commissioning of Gaylord Eliminator commercial kitchen hoods with Accurex exhaust fans at the JFK Airport at JFK Airport in Queens, New York.</p>
+          <h2 className="text-2xl lg:text-3xl font-bold leading-tight">Gaylord Eliminator Hood Commissioning at JFK Airport</h2>
+          <p className="mt-5 text-slate-300 leading-relaxed">True Commercial Service completed startup and commissioning of Gaylord Eliminator commercial kitchen hoods with Accurex exhaust fans at JFK Airport in Queens, New York.</p>
           {!compact && <>
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">The project photos show the installed hoods, control cabinet, and internal equipment during the commissioning work.</p>
             <p className="mt-4 text-sm text-slate-400 leading-relaxed">TCS provides commercial kitchen ventilation startup, commissioning, diagnostics, and repair throughout Queens, Manhattan, and Brooklyn.</p>

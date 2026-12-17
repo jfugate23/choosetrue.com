@@ -135,7 +135,7 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
                 </a>
               </div>
 
-              <p className="mt-8 text-sm text-slate-400 leading-relaxed">Veteran-owned. TAB certified. Gaylord factory authorized. Insured.</p>
+              <p className="mt-8 text-sm text-slate-400 leading-relaxed">Veteran-owned. TAB certified. Insured.</p>
             </div>
           </div>
         </div>
@@ -172,7 +172,7 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
             </div>
             <div>
               <h3 className="text-xl font-semibold">Veteran-owned</h3>
-              <p className="mt-3 text-slate-300 leading-relaxed">EPA 608 Universal, OSHA 30, TAB certified. Insured, COI on request. Gaylord factory-authorized service.</p>
+              <p className="mt-3 text-slate-300 leading-relaxed">EPA 608 Universal, OSHA 30, TAB certified. Insured, COI on request. Gaylord Authorized Service Agency.</p>
               <p className="mt-4">
                 <Link href="/about" className="text-slate-200 hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white">About TCS</Link>
               </p>
