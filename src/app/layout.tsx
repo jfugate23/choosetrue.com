@@ -12,10 +12,10 @@ import { PROFILES, MARKET_NJ, NYC_BOROUGHS, NJ_COUNTIES, BUSINESS_HOURS } from '
 export const metadata: Metadata = {
   metadataBase: new URL('https://choosetrue.com'),
   title: {
-    default: 'Kitchen Exhaust Fan & Ventilation Repair NYC & NJ | TCS',
+    default: 'Electric Pizza Oven & Kitchen Ventilation Repair NYC & NJ | TCS',
     template: '%s | TCS',
   },
-  description: 'Restaurant exhaust fans, make-up air units, hood controls, cooking equipment, and light commercial HVAC repaired across NYC and New Jersey. Emergency after-hours response.',
+  description: 'Electric pizza ovens, cooking equipment, restaurant exhaust fans, make-up air units, hood controls, and light commercial HVAC repaired across NYC and New Jersey. Emergency after-hours response.',
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'True Commercial Service | Kitchen Ventilation Repair NYC & NJ',
-    description: 'Restaurant exhaust fans, make-up air, hood controls, cooking equipment, and light commercial HVAC repaired across NYC and New Jersey.',
+    title: 'True Commercial Service | Kitchen Equipment & Ventilation Repair NYC & NJ',
+    description: 'Electric pizza ovens, cooking equipment, exhaust fans, make-up air, hood controls, and light commercial HVAC repaired across NYC and New Jersey.',
     url: 'https://choosetrue.com',
     siteName: 'True Commercial Service',
     type: 'website',
@@ -44,7 +44,7 @@ const organizationSchema = {
   '@id': ORGANIZATION_ID,
   name: 'True Commercial Service LLC',
   legalName: 'True Commercial Service LLC',
-  description: 'Veteran-owned commercial kitchen ventilation, cooking equipment, and light commercial HVAC repair company serving New York City and New Jersey.',
+  description: 'Veteran-owned commercial cooking equipment, kitchen ventilation, and light commercial HVAC repair company serving New York City and New Jersey.',
   url: 'https://choosetrue.com',
   logo: 'https://choosetrue.com/images/logo.png',
   image: 'https://choosetrue.com/images/logo.png',
@@ -55,7 +55,7 @@ const organizationSchema = {
       '@id': MARKET_NJ.schemaId,
       name: MARKET_NJ.name,
       legalName: MARKET_NJ.legal,
-      description: 'Commercial kitchen ventilation repair (exhaust fans, make-up air units, hood controls, VFDs, airflow balancing), commercial cooking equipment repair, and light commercial HVAC across NYC and New Jersey. Veteran-owned. Emergency after-hours response.',
+      description: 'Commercial cooking equipment repair, including electric pizza ovens and combi ovens; commercial kitchen ventilation repair (exhaust fans, make-up air units, hood controls, VFDs, airflow balancing); and light commercial HVAC across NYC and New Jersey. Veteran-owned. Emergency after-hours response.',
       email: MARKET_NJ.email,
       parentOrganization: { '@id': ORGANIZATION_ID },
       telephone: MARKET_NJ.phone,

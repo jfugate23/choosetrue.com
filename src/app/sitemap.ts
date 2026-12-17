@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { url: base, lastModified: updated, changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: `${base}/services`, lastModified: growthUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
+    { url: `${base}/services/electric-pizza-oven-repair`, lastModified: new Date('2026-12-16'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/kitchen-ventilation`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/kitchen-air-balancing`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/exhaust-fan-repair`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },

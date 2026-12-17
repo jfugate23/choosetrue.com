@@ -12,6 +12,7 @@ for (const path of ['/', '/services']) {
   const html = await page(path);
   for (const ovenPath of ovenPaths) assert.ok(html.includes(`href="${ovenPath}"`), `${path}: link to ${ovenPath}`);
   assert.ok(html.includes('href="/services/exhaust-fan-repair"'), `${path}: preserve exhaust service path`);
+  assert.ok(html.includes('href="/services/electric-pizza-oven-repair"'), `${path}: link to electric pizza oven repair`);
   assert.ok(!html.includes('TCS is not actively marketing for general one-off equipment calls'), `${path}: remove conflicting blanket exclusion`);
 }
 // Keep the homepage and responsive navigation free of the removed scope filler.
@@ -44,6 +45,6 @@ for (const item of faq.mainEntity) {
 for (const path of ovenPaths) {
   const html = await page(path);
   assert.match(html, /<input[^>]*name="serviceType"[^>]*value="cooking-repair"/, `${path}: oven inquiry preselection retained`);
-  assert.ok(html.includes('factory authorization'), `${path}: manufacturer authorization caveat retained`);
+  assert.ok(html.includes('authorized service agent for'), `${path}: authorization statement present`);
 }
 console.log('Service SEO regression checks passed: discovery links, exhaust path, MAU FAQs/schema and preselected forms.');

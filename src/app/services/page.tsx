@@ -11,6 +11,7 @@ export const metadata: Metadata = withPageMetadata({
 });
 
 const services = [
+  { href: '/services/electric-pizza-oven-repair', title: 'Electric Pizza Oven Repair', description: 'Deck and rotating-deck ovens that will not heat, recover slowly, bake unevenly, or trip a breaker. Cuppone, PizzaMaster, and other electric pizza ovens.', icon: <Wrench className="w-7 h-7" /> },
   { href: '/services/commercial-kitchen-maintenance', title: 'Kitchen Preventive Maintenance', description: 'Planned oven, cooking equipment, ventilation, and related maintenance for commercial kitchens in Manhattan, Brooklyn, Queens, and New Jersey.', icon: <ClipboardCheck className="w-7 h-7" /> },
   { href: '/services/cooking-equipment', title: 'Cooking Equipment Repair', description: 'Commercial ovens, ranges, fryers, griddles, and other cooking equipment. Send the model and symptoms to request service.', icon: <Wrench className="w-7 h-7" /> },
   { href: '/services/hvac', title: 'Commercial HVAC Service', description: 'Heating, cooling, and maintenance for commercial facilities, including HVAC filter changes.', icon: <Wind className="w-7 h-7" /> },
@@ -25,7 +26,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Commercial kitchen equipment, ventilation & HVAC service." description="Troubleshooting, repair, and maintenance for commercial kitchens and facilities, with specialized expertise in kitchen ventilation." />
+      <PageHero eyebrow="Services" title="Commercial kitchen equipment, ventilation & HVAC service." description="Troubleshooting, repair, and maintenance for commercial kitchens and facilities, with specialized expertise in electric pizza ovens and kitchen ventilation." />
       <Section>
         <div className="grid md:grid-cols-2 gap-6">
           {services.map((service, index) => (
