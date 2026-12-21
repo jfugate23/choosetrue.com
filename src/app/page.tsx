@@ -5,14 +5,14 @@ import { MARKET_NJ } from '@/lib/data';
 
 export const metadata: Metadata = withPageMetadata({
   title: {
-    absolute: 'Kitchen Exhaust Fan & Ventilation Repair NYC & NJ | TCS',
+    absolute: 'Electric Pizza Oven & Kitchen Ventilation Repair NYC & NJ | TCS',
   },
-  description: 'Restaurant exhaust fans, make-up air, and hood controls repaired across NYC and New Jersey. Veteran-owned. Emergency after-hours response. Call (646) 942-9394.',
+  description: 'Electric pizza ovens, cooking equipment, exhaust fans, and make-up air repaired across NYC and New Jersey. Veteran-owned. Emergency after-hours response. Call (646) 942-9394.',
   alternates: {
     canonical: 'https://choosetrue.com/',
   },
   openGraph: {
-    title: 'Kitchen Exhaust Fan & Ventilation Repair NYC & NJ | TCS',
+    title: 'Electric Pizza Oven & Kitchen Ventilation Repair NYC & NJ | TCS',
     description: 'Commercial kitchen equipment, ventilation, and HVAC service across NYC and New Jersey.',
     url: 'https://choosetrue.com/',
     siteName: 'True Commercial Service',

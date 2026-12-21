@@ -13,6 +13,7 @@ const content: VentilationServiceContent = {
   eyebrow: 'Commercial Kitchen Makeup Air Service',
   title: 'Makeup air blowing cold or not running?',
   description: 'No heat from the makeup air unit? Cold air entering the kitchen? TCS diagnoses commercial MAU heating, airflow, fan, and control faults, including how the unit works with the exhaust system.',
+  fieldNotes: 'makeup-air',
   serviceType: 'Commercial Kitchen Makeup Air Unit Repair',
   defaultService: 'makeup-air',
   requestAnchor: 'makeup-air-request',

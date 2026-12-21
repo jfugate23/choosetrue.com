@@ -7,8 +7,10 @@ import { ChevronDown, ClipboardCheck, Fan, FileCheck2, Gauge, MapPin, Menu, Phon
 import { MARKET_NJ } from '@/lib/data';
 
 const primaryServices = [
+  { href: '/services/electric-pizza-oven-repair', label: 'Electric Pizza Oven Repair', icon: <Wrench className="w-4 h-4" /> },
+  { href: '/manufacturer-service/cuppone', label: 'Cuppone Pizza Oven Repair', icon: <Wrench className="w-4 h-4" /> },
+  { href: '/manufacturer-service/lainox', label: 'Lainox Combi Oven Repair', icon: <Wrench className="w-4 h-4" /> },
   { href: '/services/cooking-equipment', label: 'Cooking Equipment Repair', icon: <Wrench className="w-4 h-4" /> },
-  { href: '/services/hvac', label: 'Commercial HVAC Service', icon: <Wind className="w-4 h-4" /> },
   { href: '/services/kitchen-ventilation', label: 'Kitchen Ventilation Overview', icon: <Wind className="w-4 h-4" /> },
   { href: '/services/kitchen-air-balancing', label: 'Hood Airflow & Balancing', icon: <Gauge className="w-4 h-4" /> },
   { href: '/services/exhaust-fan-repair', label: 'Exhaust Fan Repair', icon: <Fan className="w-4 h-4" /> },
@@ -17,8 +19,7 @@ const primaryServices = [
   { href: '/services/pollution-control', label: 'Pollution-Control Systems', icon: <Wind className="w-4 h-4" /> },
   { href: '/services/kitchen-ventilation-startup-commissioning', label: 'Startup & Commissioning', icon: <ClipboardCheck className="w-4 h-4" /> },
   { href: '/services/kitchen-hood-performance-testing', label: 'Performance Testing', icon: <FileCheck2 className="w-4 h-4" /> },
-  { href: '/manufacturer-service/lainox', label: 'Lainox Combi Oven Repair', icon: <Wrench className="w-4 h-4" /> },
-  { href: '/manufacturer-service/cuppone', label: 'Cuppone Pizza Oven Repair', icon: <Wrench className="w-4 h-4" /> },
+  { href: '/services/hvac', label: 'Commercial HVAC Service', icon: <Wind className="w-4 h-4" /> },
 ];
 
 export default function Header() {

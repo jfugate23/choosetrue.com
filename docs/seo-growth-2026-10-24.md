@@ -192,6 +192,43 @@ The Brooklyn draft passed the production build, all 65 sitemap checks, and servi
 Validation completed November 16. The production build, sitemap audit of all 65 draft URLs, and service, borough, and search discovery checks passed. At 390px and 1440px, the Brooklyn guide led to the service page and its request form. Two simulated inquiries retained the commercial qualification, performance testing category, and originating page. The live baseline separately passed the 64-URL audit and borough and search discovery checks.
 
 
+## November 30, 2026: Manhattan HVAC maintenance proposal guide (draft)
+
+Manhattan, Brooklyn, and Queens remain the primary content markets, with New Jersey secondary. Rotate from the pending Queens service-page upgrade to a Manhattan guide for restaurant operators and facilities teams comparing recurring HVAC proposals.
+
+- Reviewed current main, README, existing guides and service hubs, recent PRs, and prior run documentation. Main now includes attribution and metadata changes (#27/#28), Google website call tracking (#30), and centered icons (#31). Preserve those changes. The current live sitemap has 64 URLs after the legitimate Union County redirect and sitemap removal in #28.
+- PR #29 remains an unmerged Queens draft. Its cold-air service guidance is separate from this proposal-comparison article; do not replace it or create a competing Queens change. That branch's November 23 run notes remain available in the PR. Neither draft is approved for automatic merge.
+- Add `/blog/manhattan-commercial-hvac-maintenance-proposal`, explaining how to compare equipment responsibility, tasks versus visit counts, building access, consumables, diagnosis/repair exclusions, and visit reporting. This is procurement and service-planning guidance, distinct from the existing hot-room diagnostic guide and kitchen-maintenance hub. No customer story, measured result, blanket service interval, guaranteed response, or savings claim is invented.
+- Link from the existing Manhattan ventilation section and commercial HVAC hub. Route article inquiries to the existing HVAC form, retaining HVAC category preselection, qualified commercial intake, and current attribution. Preserve all three borough canonicals, ventilation intent, project photos, and contextual routes to cooking, HVAC, refrigeration, and ice machines. Repair inquiries for the latter services remain welcome for individual review.
+- Technical context checked November 30 against ASHRAE's public [Standard 180 overview](https://www.ashrae.org/technical-resources/bookstore/standards-180-and-211) and [maintenance-management chapter](https://handbook.ashrae.org/Handbooks/A15/IP/A15_CH39/a15_ch39_ip.aspx). Link the overview for context without claiming standard compliance or reproducing a technical maintenance procedure.
+- One article adds one sitemap URL; the draft has 65. Update the modification dates for Manhattan, the HVAC hub, and blog index where links change.
+
+### Measurement and next steps
+
+Windsor lists `sc-domain:choosetrue.com` as inactive with `sign_in_again`; field and option discovery fail. Fresh finalized 28-day query/page comparisons, clicks, impressions, CTR, and position are unavailable. Do not present older figures as current or infer booked jobs from search activity. Reconnect and select the property before the next measurement review. Borough query/URL words identify content relevance, not searcher location. Google indexing and booked-job quality were not verified.
+
+After review and approval, verify production and indexing separately. Next prioritize a Brooklyn existing-page improvement using verified service inquiries or permission-appropriate field findings. Avoid another generic location guide. Review both outstanding drafts before accumulating more unapproved work.
+
+Validation completed November 30: production build including lint/type checks passed. The 65 generated draft pages passed sitemap audit (zero errors/warnings), service, borough, and discovery checks through a scratch-only file transport. Service regression now verifies article discovery from Manhattan/HVAC/blog, the HVAC inquiry route and preselected category, commercial qualification, and visible/schema FAQ agreement. Live production separately passed the 64-URL HTTP audit and borough/discovery checks. Browser and deployed-preview checks are recorded separately when available; no real inquiry was sent.
+
+
+## December 21, 2026: HVAC maintenance scope and Manhattan draft refresh
+
+Manhattan, Brooklyn, and Queens remain the primary organic content markets, with New Jersey secondary. Reuse pending PR #32 and bring it onto current main through #43. The recently approved oven-first homepage, electric pizza oven and PizzaMaster pages, revised manufacturer wording, Cuppone jobs, field photos, shorter form and tracking are retained.
+
+- Upgrade the existing commercial HVAC page with two practical scope sections: equipment and maintenance tasks before visit frequency; building access, documented findings and separate repair approval. Help restaurant and facilities readers describe a recurring maintenance request without assuming that a visit count includes every task or repair.
+- Keep the pending Manhattan proposal-comparison guide and its links from Manhattan/HVAC/blog. Route requests to the existing HVAC form with its hidden `hvac-repair` category. Update draft regression checks to match the approved short form's required business name and commercial-only notice rather than reintroducing the removed selector/checkbox.
+- Resolve the guide registry merge by retaining both the new Cuppone job post from main and the pending Manhattan guide. Existing borough titles/canonicals, project features, and the cooking/HVAC/refrigeration/ice-machine hub links remain intact. Repair inquiries for refrigeration, walk-ins and ice machines remain welcome subject to individual review.
+- Current live baseline is 67 sitemap URLs after the December oven releases; this draft still adds the one previously proposed guide for 68 URLs. No additional location/service route is created. The pending #29 and #38 content is not imported or represented as live.
+- Rechecked the public [ASHRAE commercial HVAC maintenance overview](https://www.ashrae.org/technical-resources/bookstore/standards-180-and-211) December 21 for context. The new sections are service-planning questions and scope clarification, not a technical maintenance procedure, standard-compliance claim or invented customer case. Manufacturer tasks and frequency require installed-equipment review.
+
+Windsor still marks `sc-domain:choosetrue.com` inactive with `sign_in_again`; field/options discovery fails. Fresh finalized 28-day query/page impressions, clicks, CTR and average-position comparisons are unavailable. No stale data is presented as a current trend and no private analytics figures enter the repository. Borough words in queries or URLs indicate content relevance, not the searcher's location. No confirmed Google indexing or booked-job quality dataset was available.
+
+Next: review outstanding drafts before adding another article, then verify any approved release in production and through Search Console. For the next Queens improvement, use approved startup/maintenance field evidence only if it adds information beyond the existing commissioning handoff and pending cold-air guidance. Keep publication, live verification, confirmed indexing and booked work distinct.
+
+December 21 validation: production build including lint/types passed. All 68 generated draft pages passed sitemap, service, borough and search-discovery checks through a scratch-only file transport, with zero errors. Three existing length warnings match production (home and locations descriptions, Cuppone guide title). The live baseline independently passed its 67-URL HTTP audit and borough regression. Updated guide/HVAC integration checks cover discovery links, FAQ agreement, the request anchor, hidden HVAC category and current commercial qualification. Deployed preview/browser checks are recorded separately in PR #32; no real inquiry was submitted. No publication or Google indexing is claimed.
+
+
 ## November 23, 2026: Queens makeup air service preparation (draft)
 
 Manhattan, Brooklyn, and Queens remain the primary content markets; existing New Jersey coverage remains secondary. This run rotates from the Manhattan and Brooklyn work to a substantive upgrade of the existing Queens ventilation page.
@@ -249,3 +286,10 @@ Manhattan, Brooklyn, and Queens remain the primary content markets; New Jersey r
 Review the refreshed #29 and pending #32 before adding more unapproved articles. After approval, verify the deployed routes separately and check Google indexing with restored account access. Next borough content priority is Brooklyn; coordinate with pending #36 so any useful field evidence is reviewed once and no customer details or unapproved outcomes are copied into new content.
 
 December 7 validation: production build including lint/types passed. All 65 generated pages passed sitemap, service, borough and search-discovery checks using a scratch-only file transport. Zero errors; two pre-existing length warnings match production (locations description and Cuppone article title). Live production independently passed its 65-URL HTTP audit and main-branch service/borough checks. The regression covers the Queens-to-makeup-air inquiry route, one matching form anchor, preparation before intake, and existing hidden service categorization. Browser/deployed-preview checks are recorded in the PR separately; no real inquiry was sent. This remains a draft, not a production release or confirmed Google indexing.
+
+
+## December 21, 2026: Approved three-borough release
+
+Joe explicitly approved merging and publishing PRs #29, #32 and #38 in the December 21 conversation. This approval applies to these three changes; future scheduled runs continue to prepare drafts for review. PR #32 was merged first. Refresh #29 against current main, retaining the Manhattan guide, oven-first pages, PizzaMaster/Cuppone content, photos, shorter forms and tracking. Preserve both run-log histories when resolving the append conflict, and use the release date for the Queens and makeup-air page changes.
+
+All three changes were combined locally before release. Build including lint/types and all four SEO scripts passed over 68 generated pages via scratch-only file transport with zero errors and three existing metadata length warnings. Live deployment verification is separate and will be recorded in the PR after release. Mobile viewport and lead-email delivery remain unverified; no real inquiry was submitted. Search Console remains unavailable pending sign-in, so no indexing or performance improvement is claimed.
