@@ -22,6 +22,8 @@ const SLUG_NAMES: Record<string, string> = {
   'pollution-control': 'Pollution Control',
   'energy-calculator': 'Energy Calculator',
   'cooking-equipment': 'Cooking Equipment',
+  'electric-pizza-oven-repair': 'Electric Pizza Oven Repair',
+  'pizzamaster': 'PizzaMaster',
   'refrigeration': 'Refrigeration',
   'hvac': 'HVAC',
   'beverage-equipment': 'Beverage Equipment',

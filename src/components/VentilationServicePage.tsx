@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import ServiceContactActions from '@/components/ServiceContactActions';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -5,6 +6,7 @@ import { ArrowRight, CheckCircle2, ClipboardCheck, Gauge, Phone, ShieldCheck, Wr
 import { COMPANY, NYC_BOROUGHS, NJ_COUNTIES } from '@/lib/data';
 import CredentialsBlock from '@/components/CredentialsBlock';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
+import FieldNotes from '@/components/FieldNotes';
 import ServiceEvidence, { type ServiceEvidenceContent } from '@/components/ServiceEvidence';
 
 export interface VentilationServiceContent {
@@ -20,7 +22,9 @@ export interface VentilationServiceContent {
   faqs: { question: string; answer: string }[];
   note?: string;
   evidence?: ServiceEvidenceContent;
+  fieldNotes?: string;
   defaultService?: string;
+  requestAnchor?: string;
   showHeroPhoneNumber?: boolean;
   quickLinks?: { href: string; label: string }[];
 }
@@ -32,7 +36,7 @@ const relatedServices = [
   { href: '/services/ventilation-controls', label: 'VFD, DCV & Controls' },
 ];
 
-export default function VentilationServicePage({ content }: { content: VentilationServiceContent }) {
+export default function VentilationServicePage({ content, preparation }: { content: VentilationServiceContent; preparation?: ReactNode }) {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -81,6 +85,7 @@ export default function VentilationServicePage({ content }: { content: Ventilati
       </section>
 
       {content.evidence && <ServiceEvidence evidence={content.evidence} />}
+      <FieldNotes page={content.fieldNotes} />
 
       <Section className="bg-white/[0.02]">
         <SectionHeading eyebrow="Warning Signs" title="Call when you see these symptoms." />
@@ -153,7 +158,9 @@ export default function VentilationServicePage({ content }: { content: Ventilati
         </div>
       </Section>
 
-      <Section>
+      {preparation}
+
+      <Section id={content.requestAnchor} className="scroll-mt-28">
         <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-12 lg:gap-16 max-w-6xl mx-auto">
           <div>
             <SectionHeading eyebrow="Request Service" title="Describe the symptom, not the solution." description="Send the brand, model, ZIP code, fault code, and rooftop-access information if available. TCS will review it directly." center={false} />

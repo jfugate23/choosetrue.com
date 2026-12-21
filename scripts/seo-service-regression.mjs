@@ -12,6 +12,7 @@ for (const path of ['/', '/services']) {
   const html = await page(path);
   for (const ovenPath of ovenPaths) assert.ok(html.includes(`href="${ovenPath}"`), `${path}: link to ${ovenPath}`);
   assert.ok(html.includes('href="/services/exhaust-fan-repair"'), `${path}: preserve exhaust service path`);
+  assert.ok(html.includes('href="/services/electric-pizza-oven-repair"'), `${path}: link to electric pizza oven repair`);
   assert.ok(!html.includes('TCS is not actively marketing for general one-off equipment calls'), `${path}: remove conflicting blanket exclusion`);
 }
 // Keep the homepage and responsive navigation free of the removed scope filler.
@@ -31,7 +32,26 @@ const ventilation = await page('/services/kitchen-ventilation');
 assert.match(ventilation, /Choose your ventilation problem/);
 assert.ok(ventilation.indexOf('Exhaust fan not working? Fan repair') < ventilation.indexOf('Warning Signs'), 'Fan repair shortcut is in the hero, before symptoms');
 const mau = await page('/services/makeup-air-unit-repair');
+const maintenanceGuidePath = '/blog/manhattan-commercial-hvac-maintenance-proposal';
+const maintenanceGuide = await page(maintenanceGuidePath);
+for (const entryPath of ['/services/hvac', '/services/kitchen-ventilation/manhattan-ny', '/blog']) {
+  assert.ok((await page(entryPath)).includes(`href="${maintenanceGuidePath}"`), `${entryPath}: discovers HVAC proposal guide`);
+}
+assert.ok(maintenanceGuide.includes('href="/services/hvac#availability"'), 'Proposal guide routes inquiries to the HVAC form');
+const hvac = await page('/services/hvac');
+assert.match(hvac, /id="availability"/);
+assert.ok(/<input[^>]*name="serviceType"[^>]*value="hvac-repair"/.test(hvac), 'HVAC hidden inquiry category retained');
+assert.ok(/<input(?=[^>]*name="business")(?=[^>]*required)[^>]*>/.test(hvac), 'HVAC business qualification retained');
+assert.ok(hvac.includes('Commercial kitchens and facilities only.'), 'HVAC commercial scope notice retained');
+const guideSchemas = [...maintenanceGuide.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+const guideFaq = guideSchemas.find(s => s['@type'] === 'FAQPage');
+assert.ok(guideFaq?.mainEntity.length === 2, 'Proposal guide FAQ markup present');
+for (const faq of guideFaq.mainEntity) {
+  assert.ok(maintenanceGuide.includes(faq.name) && maintenanceGuide.includes(faq.acceptedAnswer.text), 'Proposal guide visible FAQs agree with markup');
+}
 assert.match(mau, /Makeup air blowing cold or not running\?/);
+assert.equal((mau.match(/id="makeup-air-request"/g) || []).length, 1, 'One makeup air inquiry target');
+assert.ok(mau.indexOf('id="makeup-air-service-preparation"') < mau.indexOf('id="makeup-air-request"'), 'Preparation precedes the request form');
 assert.match(mau, /<input[^>]*name="serviceType"[^>]*value="makeup-air"/);
 const structuredData = [...mau.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => JSON.parse(match[1]));
 const faq = structuredData.find((data) => data['@type'] === 'FAQPage');
@@ -44,6 +64,6 @@ for (const item of faq.mainEntity) {
 for (const path of ovenPaths) {
   const html = await page(path);
   assert.match(html, /<input[^>]*name="serviceType"[^>]*value="cooking-repair"/, `${path}: oven inquiry preselection retained`);
-  assert.ok(html.includes('factory authorization'), `${path}: manufacturer authorization caveat retained`);
+  assert.ok(html.includes('authorized service agent for'), `${path}: authorization statement present`);
 }
 console.log('Service SEO regression checks passed: discovery links, exhaust path, MAU FAQs/schema and preselected forms.');

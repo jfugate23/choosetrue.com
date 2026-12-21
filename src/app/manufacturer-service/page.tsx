@@ -2,16 +2,26 @@ import { withPageMetadata } from '@/lib/search-metadata';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, CheckCircle2, ClipboardCheck, Gauge, Phone, Settings2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ClipboardCheck, Gauge, Phone, Settings2, ShieldCheck } from 'lucide-react';
 import { COMPANY } from '@/lib/data';
 import { MANUFACTURERS } from '@/lib/manufacturer-data';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Manufacturer Ventilation Service',
-  description: 'Gaylord factory-authorized service plus CaptiveAire, Accurex, Halton, and Greenheck commercial kitchen ventilation support across NYC and New Jersey.',
+  description: 'Gaylord, CaptiveAire, Accurex, Halton, and Greenheck commercial kitchen ventilation service across NYC and New Jersey.',
   alternates: { canonical: '/manufacturer-service' },
 });
+
+// Brands TCS is an authorized service agent for. Listed once, here, as plain
+// text. Add a brand only when the authorization is in place.
+const AUTHORIZED_FOODSERVICE_BRANDS = [
+  { name: 'Lainox', equipment: 'Naboo and Naboo 5.0 combi ovens, Neo blast chiller/cookers' },
+  { name: 'Cuppone', equipment: 'Electric pizza ovens' },
+  { name: 'Brunner-Anliker', equipment: 'Food processors, including the Anliker L and GSM 5 Star' },
+  { name: 'Rheninghaus', equipment: 'Slicers, including the MO12' },
+  { name: 'Orved', equipment: 'Vacuum packaging equipment' },
+];
 
 export default function ManufacturerServiceHub() {
   const serviceSchema = {
@@ -34,7 +44,6 @@ export default function ManufacturerServiceHub() {
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-5">
                 <p className="text-amber-400 text-sm font-semibold uppercase tracking-wider">Manufacturer Ventilation Service</p>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-200"><BadgeCheck className="w-3.5 h-3.5" />Gaylord factory authorized</span>
               </div>
               <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight text-balance">Brand-specific kitchen ventilation service, without the guesswork.</h1>
               <p className="mt-6 text-lg lg:text-xl text-slate-300 max-w-3xl leading-relaxed">TCS services the hood, exhaust, makeup air, controls, and pollution-control equipment as one connected commercial kitchen system.</p>
@@ -55,6 +64,24 @@ export default function ManufacturerServiceHub() {
         </div>
       </section>
 
+      <Section id="foodservice-equipment" className="!py-10 lg:!py-12">
+        <h2 className="text-2xl lg:text-3xl font-bold mb-3">Foodservice equipment</h2>
+        <p className="text-slate-400 mb-6 max-w-3xl">TCS is an authorized service agent for the brands below. Other brands are serviced by model, and warranty coverage is confirmed before work begins.</p>
+        <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-4 max-w-4xl mb-8">
+          {AUTHORIZED_FOODSERVICE_BRANDS.map((brand) => (
+            <div key={brand.name} className="border-b border-white/10 pb-3">
+              <dt className="font-semibold">{brand.name}</dt>
+              <dd className="text-sm text-slate-400 mt-1">{brand.equipment}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="grid sm:grid-cols-3 gap-4">
+          <Link href="/manufacturer-service/cuppone" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Cuppone pizza ovens</h3><p className="text-sm text-slate-400 mt-2">Power, heating, rotating-deck and controls troubleshooting.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Cuppone service <ArrowRight className="w-4 h-4" /></span></Link>
+          <Link href="/manufacturer-service/lainox" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Lainox combi ovens</h3><p className="text-sm text-slate-400 mt-2">Cooking faults, controls, steam and cleaning-cycle problems.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Lainox service <ArrowRight className="w-4 h-4" /></span></Link>
+          <Link href="/services/electric-pizza-oven-repair" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Electric pizza ovens</h3><p className="text-sm text-slate-400 mt-2">Deck ovens that will not heat, recover slowly or bake unevenly.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Electric pizza oven repair <ArrowRight className="w-4 h-4" /></span></Link>
+        </div>
+      </Section>
+
       <Section id="manufacturers" className="bg-white/[0.02] !py-14 lg:!py-20">
         <Reveal className="max-w-3xl mx-auto text-center mb-8 lg:mb-10">
           <p className="text-amber-400 text-sm font-semibold uppercase tracking-wider mb-3">Brands We Service</p>
@@ -64,7 +91,7 @@ export default function ManufacturerServiceHub() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {MANUFACTURERS.map((manufacturer, index) => (
             <Reveal key={manufacturer.slug} delay={index * 55}>
-              <Link href={`/manufacturer-service/${manufacturer.slug}`} className={`group block glass-card rounded-2xl p-6 h-full hover:border-amber-500/30 transition-all ${manufacturer.slug === 'gaylord' ? 'ring-1 ring-amber-500/20' : ''}`}>
+              <Link href={`/manufacturer-service/${manufacturer.slug}`} className={`group block glass-card rounded-2xl p-6 h-full hover:border-amber-500/30 transition-all`}>
                 <div className="flex items-start justify-between gap-4 mb-5">
                   <span className="text-2xl font-bold tracking-tight">{manufacturer.name}</span>
                   {manufacturer.badge ? <ShieldCheck className="w-5 h-5 text-amber-400" /> : <ArrowRight className="w-5 h-5 text-slate-600 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" />}
@@ -101,15 +128,6 @@ export default function ManufacturerServiceHub() {
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/services/kitchen-ventilation-startup-commissioning" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 text-sm text-slate-300 hover:border-amber-500/30 hover:text-amber-400 transition-colors">Startup & commissioning <ArrowRight className="w-4 h-4" /></Link>
           <Link href="/services/kitchen-hood-performance-testing" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3 text-sm text-slate-300 hover:border-amber-500/30 hover:text-amber-400 transition-colors">Performance testing <ArrowRight className="w-4 h-4" /></Link>
-        </div>
-      </Section>
-
-      <Section className="!py-10 lg:!py-12">
-        <h2 className="text-2xl lg:text-3xl font-bold mb-3">Commercial oven service</h2>
-        <p className="text-slate-400 mb-6">Brand-specific requests for pizza and combi ovens.</p>
-        <div className="grid sm:grid-cols-2 gap-4">
-          <Link href="/manufacturer-service/cuppone" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Cuppone pizza ovens</h3><p className="text-sm text-slate-400 mt-2">Power, heating, rotating-deck and controls troubleshooting.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Cuppone service <ArrowRight className="w-4 h-4" /></span></Link>
-          <Link href="/manufacturer-service/lainox" className="glass-card rounded-xl p-6 hover:border-amber-500/30"><h3 className="font-semibold text-xl">Lainox combi ovens</h3><p className="text-sm text-slate-400 mt-2">Cooking faults, controls, steam and cleaning-cycle problems.</p><span className="text-amber-400 text-sm inline-flex gap-2 items-center mt-4">Request Lainox service <ArrowRight className="w-4 h-4" /></span></Link>
         </div>
       </Section>
 

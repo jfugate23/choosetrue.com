@@ -5,7 +5,9 @@ import { ArrowRight, CheckCircle2, ClipboardCheck, FileCheck2, Gauge, Phone, Set
 import { COMPANY } from '@/lib/data';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
 
+import FieldNotes from '@/components/FieldNotes';
 export interface ProjectServiceContent {
+  fieldNotes?: string;
   eyebrow: string;
   title: string;
   description: string;
@@ -75,6 +77,7 @@ export default function ProjectServicePage({ content, projectFeature }: { conten
       </section>
 
       {projectFeature}
+      <FieldNotes page={content.fieldNotes} />
 
       <Section className="bg-white/[0.02]">
         <SectionHeading eyebrow="Service Scope" title="A concise field check with useful closeout." />

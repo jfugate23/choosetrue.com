@@ -13,6 +13,7 @@ const content: ProjectServiceContent = {
   eyebrow: 'Kitchen Ventilation Startup & Commissioning',
   title: 'Get the hood, fans, makeup air, and controls operating together.',
   description: 'TCS supports new installations, renovations, equipment replacements, and difficult punch lists with measured startup and operational verification.',
+  fieldNotes: 'startup',
   serviceType: 'Commercial Kitchen Ventilation Startup and Commissioning',
   image: '/images/full-kitchen-ventilation-install.jpg',
   imageAlt: 'New commercial kitchen ventilation installation ready for startup and commissioning',

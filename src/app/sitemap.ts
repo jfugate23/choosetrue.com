@@ -15,10 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     { url: base, lastModified: updated, changeFrequency: 'weekly' as const, priority: 1.0 },
     { url: `${base}/services`, lastModified: growthUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
+    { url: `${base}/services/electric-pizza-oven-repair`, lastModified: new Date('2026-12-16'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/kitchen-ventilation`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/kitchen-air-balancing`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/exhaust-fan-repair`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
-    { url: `${base}/services/makeup-air-unit-repair`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.95 },
+    { url: `${base}/services/makeup-air-unit-repair`, lastModified: new Date('2026-12-21'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/ventilation-controls`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/services/pollution-control`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/services/kitchen-ventilation-startup-commissioning`, lastModified: jfkProjectUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
@@ -26,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/manufacturer-service`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/manufacturer-service/cuppone`, lastModified: new Date('2026-10-02'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/manufacturer-service/lainox`, lastModified: new Date('2026-10-02'), changeFrequency: 'monthly' as const, priority: 0.85 },
+    { url: `${base}/manufacturer-service/pizzamaster`, lastModified: new Date('2026-12-16'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/resources/commercial-kitchen-ventilation-startup-checklist`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${base}/locations`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${base}/who-we-serve`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.6 },
@@ -34,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/schedule-service`, lastModified: growthUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/tools/energy-calculator`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.65 },
     { url: `${base}/resources`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.5 },
-    { url: `${base}/blog`, lastModified: growthUpdated, changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${base}/blog`, lastModified: new Date('2026-12-21'), changeFrequency: 'weekly' as const, priority: 0.7 },
   ];
 
   const ventilationCitySlugs = new Set(VENTILATION_CITIES.map((city) => city.slug));
@@ -67,9 +69,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const ventilationCityUpdates: Record<string, Date> = {
-    'manhattan-ny': new Date('2026-11-09'),
-    'brooklyn-ny': new Date('2026-12-14'),
-    'queens-ny': new Date('2026-11-02'),
+    'manhattan-ny': new Date('2026-12-21'),
+    'brooklyn-ny': new Date('2026-12-21'),
+    'queens-ny': new Date('2026-12-21'),
   };
 
   const ventilationCityPages = VENTILATION_CITIES.map((c) => ({
@@ -81,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const growthPages = Object.values(GROWTH_SERVICES).map(service => ({
     url: `${base}/services/${service.slug}`,
-    lastModified: growthUpdated,
+    lastModified: service.slug === 'hvac' ? new Date('2026-12-21') : growthUpdated,
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
