@@ -70,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const ventilationCityUpdates: Record<string, Date> = {
     'manhattan-ny': new Date('2026-12-21'),
-    'brooklyn-ny': hoodReportUpdated,
+    'brooklyn-ny': new Date('2026-12-21'),
     'queens-ny': new Date('2026-12-21'),
   };
 

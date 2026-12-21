@@ -39,6 +39,10 @@ for (const borough of boroughs) {
     const guide = html.match(/<section[^>]+id="brooklyn-service-guide"[\s\S]*?<\/section>/)?.[0];
     const routing = html.match(/<section[^>]+id="brooklyn-equipment-service"[\s\S]*?<\/section>/)?.[0];
     assert.ok(guide && routing, 'Brooklyn: server-rendered guide and contextual service routing');
+    const followup = html.match(/<section[^>]+id="brooklyn-after-repair"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(followup, 'Brooklyn: follow-up planning is server rendered');
+    assert.ok(followup.includes('href="/services/kitchen-hood-performance-testing#project-request"'), 'Brooklyn: categorized testing inquiry route');
+    assert.ok(followup.includes('href="#brooklyn-service-request"'), 'Brooklyn: retains general inquiry route');
     assert.ok(guide.includes('href="#brooklyn-service-request"'), 'Brooklyn: inquiry anchor');
     assert.equal((html.match(/id="brooklyn-service-request"/g) || []).length, 1, 'Brooklyn: one inquiry target');
     for (const hub of hubs) assert.ok(routing.includes(`href="/services/${hub}"`), `Brooklyn: contextual ${hub} link`);
@@ -57,6 +61,9 @@ for (const borough of boroughs) {
     assert.ok(html.includes(`id="${projectId}"`), `${borough}: retains existing project`);
   }
 }
+const testing = await (await fetch(new URL('/services/kitchen-hood-performance-testing', base))).text();
+assert.equal((testing.match(/id="project-request"/g) || []).length, 1, 'One testing inquiry target');
+assert.ok(/<input[^>]*name="serviceType"[^>]*value="performance-testing"/.test(testing), 'Testing inquiry category retained');
 for (const hub of [...hubs, 'commercial-kitchen-maintenance']) {
   const r = await fetch(new URL(`/services/${hub}`, base));
   assert.equal(r.status, 200, `${hub}: destination is reachable`);
