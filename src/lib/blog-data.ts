@@ -306,7 +306,7 @@ The goal: kitchen at -0.02 to -0.05 inches of water column relative to the dinin
 | Ductwork inspection | Annually |
 | Fire suppression inspection | Semi-annually |
 
-**True Commercial Service specializes in commercial kitchen ventilation, including hood airflow, makeup air, exhaust fans, VFDs, and controls across NYC and North Jersey. Manufacturer names identify equipment experience and do not imply current warranty authorization.**
+**True Commercial Service specializes in commercial kitchen ventilation, including hood airflow, makeup air, exhaust fans, VFDs, and controls across NYC and New Jersey. Manufacturer names identify equipment experience and do not imply current warranty authorization.**
 
 ## Related Articles
 
@@ -657,7 +657,7 @@ An air balance test uses a digital manometer and anemometer to measure:
 
 This takes 1-2 hours and should be done semi-annually or whenever cooking equipment is added or changed.
 
-**True Commercial Service diagnoses commercial kitchen hood, exhaust fan, makeup-air, airflow, VFD, and controls problems across NYC and North Jersey. Manufacturer names identify equipment experience and do not imply current warranty authorization.**
+**True Commercial Service diagnoses commercial kitchen hood, exhaust fan, makeup-air, airflow, VFD, and controls problems across NYC and New Jersey. Manufacturer names identify equipment experience and do not imply current warranty authorization.**
 
 ## Related Articles
 
@@ -912,7 +912,7 @@ The MAU repair is a fraction of the annual energy waste. The math is clear: [con
 4. **Interlock**: many MAUs are interlocked with the exhaust fan. If the exhaust fan is off, the MAU won\'t run.
 5. **Thermostat**: check the setting. It may have been changed or malfunctioned.
 
-**True Commercial Service diagnoses commercial kitchen makeup-air, exhaust, airflow, and controls problems across NYC and North Jersey. Send the equipment brand, symptoms, ZIP code, and any fault code so TCS can confirm scope and availability.**
+**True Commercial Service diagnoses commercial kitchen makeup-air, exhaust, airflow, and controls problems across NYC and New Jersey. Send the equipment brand, symptoms, ZIP code, and any fault code so TCS can confirm scope and availability.**
 
 ## Related Articles
 
@@ -976,7 +976,7 @@ A qualified technician measures your exhaust CFM, supply CFM, face velocity at t
 
 Once balanced, the hood captures the heat, the kitchen temperature drops, and the AC can actually keep up because it\'s not fighting thousands of CFM of misrouted hot air.
 
-**True Commercial Service provides measured kitchen airflow diagnosis across NYC and North Jersey. The goal is to identify the actual exhaust, makeup-air, controls, or pressure condition and document practical next steps.**
+**True Commercial Service provides measured kitchen airflow diagnosis across NYC and New Jersey. The goal is to identify the actual exhaust, makeup-air, controls, or pressure condition and document practical next steps.**
 
 ## Related Articles
 
@@ -1048,7 +1048,7 @@ Repair usually makes sense when the fan or unit structure is sound and the faile
 
 TCS documents the cause found, the proposed repair, and the checks needed after the work. Additional work proceeds only after the scope is reviewed and approved.
 
-**True Commercial Service provides commercial kitchen ventilation diagnostics and repair across NYC and North Jersey. TCS does not provide hood or grease-duct cleaning, fire-suppression service, or residential range-hood work.**
+**True Commercial Service provides commercial kitchen ventilation diagnostics and repair across NYC and New Jersey. TCS does not provide hood or grease-duct cleaning, fire-suppression service, or residential range-hood work.**
 
 ## Related Articles
 
@@ -1119,7 +1119,7 @@ Looking for service? Visit our [Kitchen Ventilation Service](/services/kitchen-v
 
 Every noise is a warning. The repair cost goes up the longer you wait: a simple belt replacement today prevents a full motor replacement next month. The fan on your roof is running in the harshest conditions: heat, grease, rain, snow, UV exposure. It needs attention. [Contact us for a quote](/schedule-service).
 
-**True Commercial Service diagnoses commercial kitchen exhaust-fan, VFD, controls, and airflow problems across NYC and North Jersey. Send the fan information, symptoms, ZIP code, and rooftop-access details so TCS can confirm fit and availability.**
+**True Commercial Service diagnoses commercial kitchen exhaust-fan, VFD, controls, and airflow problems across NYC and New Jersey. Send the fan information, symptoms, ZIP code, and rooftop-access details so TCS can confirm fit and availability.**
 
 ## Related Articles
 
@@ -1183,7 +1183,7 @@ This isn\'t just a comfort issue:
 
 One air balance visit fixes the root cause permanently. [Contact us for a quote](/schedule-service).
 
-**True Commercial Service diagnoses kitchen-to-dining-room odor and pressure complaints by evaluating hood capture, exhaust, makeup air, controls, and airflow across NYC and North Jersey.**
+**True Commercial Service diagnoses kitchen-to-dining-room odor and pressure complaints by evaluating hood capture, exhaust, makeup air, controls, and airflow across NYC and New Jersey.**
 
 ## Related Articles
 
@@ -1254,7 +1254,7 @@ Most smoke capture problems are solved with fan service and/or an air balance vi
 
 Most smoke capture problems are cause #1 or #2: and both are fixed with a single air balance visit.
 
-**True Commercial Service diagnoses hood-capture problems across NYC and North Jersey with airflow readings, operating checks, and capture testing. The findings determine whether the next step is adjustment, repair, cleaning by the appropriate contractor, or a design correction.**
+**True Commercial Service diagnoses hood-capture problems across NYC and New Jersey with airflow readings, operating checks, and capture testing. The findings determine whether the next step is adjustment, repair, cleaning by the appropriate contractor, or a design correction.**
 
 ## Related Articles
 

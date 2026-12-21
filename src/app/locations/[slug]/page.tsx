@@ -46,8 +46,8 @@ export default function LocationPage({ params }: Props) {
 
       <Section className="bg-white/[0.02]">
         <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
-          <div className="glass-card rounded-xl p-6 text-center"><Phone className="w-5 h-5 text-amber-400 mx-auto mb-3" /><p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Talk directly with TCS</p><a href={location.phoneHref} className="text-xl font-semibold hover:text-amber-400">{location.phone}</a></div>
-          <div className="glass-card rounded-xl p-6 text-center"><MapPin className="w-5 h-5 text-amber-400 mx-auto mb-3" /><p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Local coverage</p><p className="text-base font-semibold">{location.city} &amp; nearby areas</p></div>
+          <div className="glass-card rounded-xl p-6 text-center"><Phone className="w-5 h-5 text-amber-400 mx-auto mb-3" /><p className="text-xs text-slate-400 uppercase tracking-wide mb-1">Talk directly with TCS</p><a href={location.phoneHref} className="text-xl font-semibold hover:text-amber-400">{location.phone}</a></div>
+          <div className="glass-card rounded-xl p-6 text-center"><MapPin className="w-5 h-5 text-amber-400 mx-auto mb-3" /><p className="text-xs text-slate-400 uppercase tracking-wide mb-1">Local coverage</p><p className="text-base font-semibold">{location.city} &amp; nearby areas</p></div>
         </div>
       </Section>
 
@@ -71,7 +71,7 @@ export default function LocationPage({ params }: Props) {
         <div className="flex flex-wrap justify-center gap-3 max-w-5xl mx-auto">
           {location.serviceArea.map((area, index) => <Reveal key={area} delay={index * 35}><span className="flex items-center gap-2 glass-card rounded-lg px-4 py-2.5 text-sm"><MapPin className="w-3.5 h-3.5 text-amber-400" />{area}</span></Reveal>)}
         </div>
-        <p className="text-center text-xs text-slate-500 mt-7">Coverage depends on job scope, schedule, rooftop access, and travel conditions.</p>
+        <p className="text-center text-xs text-slate-400 mt-7">Coverage depends on job scope, schedule, rooftop access, and travel conditions.</p>
       </Section>
 
       <Section>

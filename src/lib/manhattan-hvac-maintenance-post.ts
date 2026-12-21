@@ -5,6 +5,7 @@ export const MANHATTAN_HVAC_MAINTENANCE_POST: BlogPost = {
   title: 'Commercial HVAC Maintenance in Manhattan: Compare the Scope Before the Price',
   description: 'Compare Manhattan restaurant HVAC maintenance proposals by equipment, tasks, access, reporting, and repair exclusions before agreeing to recurring visits.',
   date: '2026-11-30',
+  updated: '2026-12-21',
   category: 'Commercial HVAC',
   readTime: '5 min',
   content: `Two HVAC maintenance proposals can list the same number of visits and still cover different work. For a Manhattan restaurant or commercial facility, ask each contractor to identify the equipment, tasks, access arrangements, and reporting included. A comparable written scope makes it easier to decide what the recurring price actually buys.

@@ -1,6 +1,6 @@
 # choosetrue.com — True Commercial Service LLC
 
-Marketing website for True Commercial Service, an owner-operated commercial kitchen ventilation service company serving NYC and North Jersey.
+Marketing website for True Commercial Service, a commercial kitchen ventilation service company serving NYC and North Jersey.
 
 ## Tech Stack
 

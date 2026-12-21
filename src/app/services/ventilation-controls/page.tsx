@@ -4,7 +4,7 @@ import VentilationServicePage, { VentilationServiceContent } from '@/components/
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Hood Control Panel & VFD Repair NYC & NJ',
-  description: 'CaptiveAire, Gaylord, Halton, and Melink hood panels, VFDs, DCV sensors, and exhaust/make-up air interlocks repaired in NYC and North Jersey.',
+  description: 'CaptiveAire, Gaylord, Halton, and Melink hood panels, VFDs, DCV sensors, and exhaust/make-up air interlocks repaired in NYC and New Jersey.',
   alternates: { canonical: '/services/ventilation-controls' },
 });
 

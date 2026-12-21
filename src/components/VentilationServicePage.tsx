@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, ClipboardCheck, Gauge, Phone, ShieldCheck, Wr
 import { COMPANY, NYC_BOROUGHS, NJ_COUNTIES } from '@/lib/data';
 import CredentialsBlock from '@/components/CredentialsBlock';
 import { Reveal, Section, SectionHeading, ServiceForm } from '@/components/UI';
+import FieldNotes from '@/components/FieldNotes';
 import ServiceEvidence, { type ServiceEvidenceContent } from '@/components/ServiceEvidence';
 
 export interface VentilationServiceContent {
@@ -20,6 +21,7 @@ export interface VentilationServiceContent {
   faqs: { question: string; answer: string }[];
   note?: string;
   evidence?: ServiceEvidenceContent;
+  fieldNotes?: string;
   defaultService?: string;
   showHeroPhoneNumber?: boolean;
   quickLinks?: { href: string; label: string }[];
@@ -71,7 +73,7 @@ export default function VentilationServicePage({ content }: { content: Ventilati
               {content.quickLinks && <div className="mt-5 flex flex-wrap gap-3" aria-label="Choose your ventilation problem">
                 {content.quickLinks.map((link) => <Link key={link.href} href={link.href} className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2 text-sm text-amber-400 hover:border-amber-500/40">{link.label}<ArrowRight className="w-4 h-4" /></Link>)}
               </div>}
-              <p className="mt-5 text-xs text-slate-500">Commercial kitchen ventilation repair across NYC and North Jersey • Emergency after-hours response</p>
+              <p className="mt-5 text-xs text-slate-400">Commercial kitchen ventilation repair across NYC and New Jersey • Emergency after-hours response</p>
             </div>
             <div className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-white/10">
               <Image src={content.image} alt={content.imageAlt} fill priority className="object-cover" />
@@ -81,6 +83,7 @@ export default function VentilationServicePage({ content }: { content: Ventilati
       </section>
 
       {content.evidence && <ServiceEvidence evidence={content.evidence} />}
+      <FieldNotes page={content.fieldNotes} />
 
       <Section className="bg-white/[0.02]">
         <SectionHeading eyebrow="Warning Signs" title="Call when you see these symptoms." />

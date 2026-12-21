@@ -7,8 +7,10 @@ import { ChevronDown, ClipboardCheck, Fan, FileCheck2, Gauge, MapPin, Menu, Phon
 import { MARKET_NJ } from '@/lib/data';
 
 const primaryServices = [
+  { href: '/services/electric-pizza-oven-repair', label: 'Electric Pizza Oven Repair', icon: <Wrench className="w-4 h-4" /> },
+  { href: '/manufacturer-service/cuppone', label: 'Cuppone Pizza Oven Repair', icon: <Wrench className="w-4 h-4" /> },
+  { href: '/manufacturer-service/lainox', label: 'Lainox Combi Oven Repair', icon: <Wrench className="w-4 h-4" /> },
   { href: '/services/cooking-equipment', label: 'Cooking Equipment Repair', icon: <Wrench className="w-4 h-4" /> },
-  { href: '/services/hvac', label: 'Commercial HVAC Service', icon: <Wind className="w-4 h-4" /> },
   { href: '/services/kitchen-ventilation', label: 'Kitchen Ventilation Overview', icon: <Wind className="w-4 h-4" /> },
   { href: '/services/kitchen-air-balancing', label: 'Hood Airflow & Balancing', icon: <Gauge className="w-4 h-4" /> },
   { href: '/services/exhaust-fan-repair', label: 'Exhaust Fan Repair', icon: <Fan className="w-4 h-4" /> },
@@ -17,8 +19,7 @@ const primaryServices = [
   { href: '/services/pollution-control', label: 'Pollution-Control Systems', icon: <Wind className="w-4 h-4" /> },
   { href: '/services/kitchen-ventilation-startup-commissioning', label: 'Startup & Commissioning', icon: <ClipboardCheck className="w-4 h-4" /> },
   { href: '/services/kitchen-hood-performance-testing', label: 'Performance Testing', icon: <FileCheck2 className="w-4 h-4" /> },
-  { href: '/manufacturer-service/lainox', label: 'Lainox Combi Oven Repair', icon: <Wrench className="w-4 h-4" /> },
-  { href: '/manufacturer-service/cuppone', label: 'Cuppone Pizza Oven Repair', icon: <Wrench className="w-4 h-4" /> },
+  { href: '/services/hvac', label: 'Commercial HVAC Service', icon: <Wind className="w-4 h-4" /> },
 ];
 
 export default function Header() {
@@ -39,8 +40,8 @@ export default function Header() {
 
         <nav className="max-w-7xl mx-auto px-4 xl:px-6" aria-label="Primary navigation">
           <div className="flex items-center justify-between h-20">
-            <Link href="/" className="relative block h-14 w-[160px] sm:h-16 sm:w-[220px] overflow-hidden flex-shrink-0" aria-label="True Commercial Service home">
-              <Image src="/images/logo.png" alt="True Commercial Service" fill sizes="220px" className="object-cover object-center mix-blend-lighten" priority />
+            <Link href="/" className="block flex-shrink-0" aria-label="True Commercial Service home">
+              <Image src="/images/logo-mark.png" alt="True Commercial Service" width={406} height={161} className="h-12 sm:h-14 w-auto" priority />
             </Link>
 
             <div className="hidden xl:flex items-center gap-0.5">
@@ -68,7 +69,7 @@ export default function Header() {
             </div>
 
             <div className="hidden xl:flex items-center gap-3">
-              <a href={MARKET_NJ.phoneHref} data-call-placement="desktop-header" aria-label="Call Now — True Commercial Service" className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-navy-300 font-bold text-sm px-4 py-3 rounded-lg transition-colors"><Phone className="w-4 h-4" aria-hidden="true" /><span>Call Now</span></a>
+              <a href={MARKET_NJ.phoneHref} data-call-placement="desktop-header" aria-label="Call Now — True Commercial Service" className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-navy-300 font-bold text-base px-4 py-2.5 rounded-lg transition-colors"><Phone className="w-4 h-4" aria-hidden="true" /><span>{MARKET_NJ.phone}</span></a>
               <Link href="/schedule-service" className="text-slate-300 hover:text-white text-sm">Request Service</Link>
             </div>
 

@@ -25,7 +25,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const growth = GROWTH_SERVICES[params.slug];
   return withPageMetadata({
     title: growth?.seoTitle || service.title,
-    description: growth?.description || `${service.title} capability information for manufacturer-assigned, dealer-referred, and established-customer work in NYC and North Jersey.`,
+    description: growth?.description || `${service.title} capability information for manufacturer-assigned, dealer-referred, and established-customer work in NYC and New Jersey.`,
     alternates: { canonical: `/services/${service.slug}` },
     robots: { index: Boolean(growth), follow: true },
   });

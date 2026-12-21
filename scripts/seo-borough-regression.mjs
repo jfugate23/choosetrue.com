@@ -32,10 +32,10 @@ for (const borough of boroughs) {
       assert.ok(html.includes(item.name), 'Brooklyn: visible FAQ question agrees with schema');
       assert.ok(html.includes(item.acceptedAnswer.text), 'Brooklyn: visible FAQ answer agrees with schema');
     }
-    for (const id of ['garland-upper-west-side', 'jfk-terminal-1']) assert.ok(!html.includes(`id="${id}"`), 'Brooklyn: does not acquire another borough’s job');
+    for (const id of ['garland-upper-west-side', 'jfk-airport']) assert.ok(!html.includes(`id="${id}"`), 'Brooklyn: does not acquire another borough’s job');
   } else {
     assert.ok(!html.includes('id="brooklyn-service-guide"'), `${borough}: no Brooklyn guide`);
-    const projectId = borough === 'manhattan' ? 'garland-upper-west-side' : 'jfk-terminal-1';
+    const projectId = borough === 'manhattan' ? 'garland-upper-west-side' : 'jfk-airport';
     assert.ok(html.includes(`id="${projectId}"`), `${borough}: retains existing project`);
   }
 }

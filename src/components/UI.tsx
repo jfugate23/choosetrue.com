@@ -2,12 +2,11 @@
 
 import { useEffect, useRef, useState, FormEvent, ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Phone } from 'lucide-react';
 import { track } from '@vercel/analytics';
 import { COMPANY } from '@/lib/data';
 import { getDiscoverySource } from '@/lib/discovery-source';
 import { getAttribution, sourceLabel } from '@/lib/attribution';
-import { SERVICE_LABELS } from '@/lib/service-requests';
 import ServiceContactActions from '@/components/ServiceContactActions';
 
 // Scroll reveal wrapper
@@ -146,10 +145,21 @@ export function PageHero({ eyebrow, title, description, showCTA = true, callFirs
 }
 
 // Service request form
+// Five required fields: who, where, and what is happening. The page supplies
+// the service category and manufacturer as hidden context so a visitor is not
+// asked to classify their own problem.
+const URGENCY_OPTIONS = [
+  { value: 'down', label: 'Down now' },
+  { value: 'operating', label: 'Still running' },
+  { value: 'planning', label: 'Planning' },
+] as const;
+
 export function ServiceForm({ compact = false, defaultService = '', equipment = 'ventilation', defaultManufacturer = '' }: { compact?: boolean; defaultService?: string; equipment?: 'ventilation' | 'oven' | 'general'; defaultManufacturer?: string }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
-  const fieldClass = 'w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/20 transition-colors';
+  // 16px text keeps iOS from zooming the page when a field takes focus.
+  const fieldClass = 'mt-1.5 w-full min-h-12 bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-base text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/30 transition-colors';
+  const labelClass = 'block text-sm font-medium text-slate-200';
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -171,15 +181,13 @@ export function ServiceForm({ compact = false, defaultService = '', equipment = 
           name: data.get('name'),
           business: data.get('business'),
           phone: data.get('phone'),
-          email: data.get('email'),
           website: data.get('website'),
           meta: {
             zip: data.get('zip'),
-            serviceType: data.get('serviceType'),
-            urgency: data.get('urgency'),
-            manufacturer: data.get('manufacturer'),
+            serviceType: data.get('serviceType') || '',
+            urgency: data.get('urgency') || '',
+            manufacturer: data.get('manufacturer') || '',
             details: data.get('details'),
-            commercial: data.get('commercial') === 'on',
             discoverySource,
             attribution,
           },
@@ -192,6 +200,7 @@ export function ServiceForm({ compact = false, defaultService = '', equipment = 
       track('Lead Submitted', {
         page: window.location.pathname,
         service: String(data.get('serviceType') || 'not-selected'),
+        urgency: String(data.get('urgency') || 'not-selected'),
         discovery_source: discoverySource,
         lead_source: leadSource,
       });
@@ -214,78 +223,76 @@ export function ServiceForm({ compact = false, defaultService = '', equipment = 
 
       form.reset();
       setStatus('success');
-      setMessage('Thanks. Your request was sent to TCS. We will follow up directly.');
     } catch (error) {
       setStatus('error');
       setMessage(error instanceof Error ? error.message : 'The form could not be sent. Please call (646) 942-9394.');
     }
   }
 
+  if (status === 'success') {
+    return (
+      <div role="status" aria-live="polite" className="rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-6">
+        <p className="flex items-center gap-2 text-lg font-semibold text-emerald-200">
+          <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+          Request sent
+        </p>
+        <p className="mt-2 text-sm text-slate-200 leading-relaxed">TCS has your request and will call the number you gave. If the equipment is down right now, calling is faster.</p>
+        <div className="mt-5 flex flex-col sm:flex-row gap-3">
+          <a href={COMPANY.phoneHref} data-call-placement="form-success" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 font-bold text-navy-300 hover:bg-amber-400 transition-colors">
+            <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>{COMPANY.phone}</span>
+          </a>
+          <button type="button" onClick={() => setStatus('idle')} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/20 px-5 py-3 text-sm font-medium text-slate-200 hover:border-white/40 transition-colors">Send another request</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <form className="space-y-4" onSubmit={handleSubmit}>
+    <form className="space-y-4" onSubmit={handleSubmit} onInput={() => { if (status === 'error') setStatus('idle'); }}>
       <div className="absolute -left-[10000px]" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+      <input type="hidden" name="serviceType" defaultValue={defaultService} />
+      <input type="hidden" name="manufacturer" defaultValue={defaultManufacturer} />
+
       <div className={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-4`}>
-        <label className="text-xs font-medium text-slate-300">Your name *<input name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" className={`${fieldClass} mt-1.5`} /></label>
-        <label className="text-xs font-medium text-slate-300">Phone number *<input name="phone" type="tel" required maxLength={25} pattern="(?:\\+?1[ .-]?)?\\(?[2-9][0-9]{2}\\)?[ .-]?[2-9][0-9]{2}[ .-]?[0-9]{4}" title="Enter a valid 10-digit US phone number." autoComplete="tel" className={`${fieldClass} mt-1.5`} /></label>
-        <label className="text-xs font-medium text-slate-300">Business or property *<input name="business" type="text" required minLength={2} maxLength={150} autoComplete="organization" className={`${fieldClass} mt-1.5`} /></label>
-        <label className="text-xs font-medium text-slate-300">Service ZIP code *<input name="zip" type="text" required inputMode="numeric" minLength={5} maxLength={10} pattern="[0-9]{5}(?:-[0-9]{4})?" title="Enter a valid 5-digit ZIP code." autoComplete="postal-code" className={`${fieldClass} mt-1.5`} /></label>
-        <label className="text-xs font-medium text-slate-300">Email address<input name="email" type="email" maxLength={150} autoComplete="email" className={`${fieldClass} mt-1.5`} /></label>
-        <label className="text-xs font-medium text-slate-300">Equipment manufacturer<input name="manufacturer" type="text" maxLength={100} defaultValue={defaultManufacturer} placeholder={equipment === 'oven' ? 'Cuppone, Lainox' : equipment === 'general' ? 'Manufacturer shown on the equipment label' : 'CaptiveAire, Gaylord, Accurex…'} className={`${fieldClass} mt-1.5`} /></label>
+        <label className={labelClass}>Your name<input name="name" type="text" required minLength={2} maxLength={100} autoComplete="name" className={fieldClass} /></label>
+        <label className={labelClass}>Business name<input name="business" type="text" required minLength={2} maxLength={150} autoComplete="organization" className={fieldClass} /></label>
       </div>
-      <div className={`grid ${compact ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'} gap-4`}>
-        <label className="text-xs font-medium text-slate-300">Primary issue *
-          <select name="serviceType" required defaultValue={defaultService} className={`${fieldClass} mt-1.5 text-slate-300`}>
-            <option value="" disabled>Select the closest match</option>
-            {equipment === 'general' && <>
-              <option value="cooking-repair">{SERVICE_LABELS['cooking-repair']}</option>
-              <option value="hvac-repair">{SERVICE_LABELS['hvac-repair']}</option>
-              <option value="refrigeration-repair">{SERVICE_LABELS['refrigeration-repair']}</option>
-              <option value="ice-machine-repair">{SERVICE_LABELS['ice-machine-repair']}</option>
-            </>}
-            <option value="kitchen-maintenance">{SERVICE_LABELS['kitchen-maintenance']}</option>
-            {equipment === 'oven' && <option value="cooking-repair">Commercial oven repair</option>}
-            {equipment === 'oven' && <option value="startup">Oven startup / operational checks</option>}
-            {equipment !== 'oven' && <>
-            <option value="hood-airflow">Hood airflow / smoke capture</option>
-            <option value="exhaust-fan">Exhaust fan repair</option>
-            <option value="makeup-air">Makeup air unit issue</option>
-            <option value="controls">VFD / DCV / controls</option>
-            <option value="pollution-control">ESP / pollution-control issue</option>
-            <option value="startup">Startup / commissioning</option>
-            <option value="performance-testing">Airflow / performance testing</option>
-            </>}
-            <option value="manufacturer">Manufacturer warranty / startup</option>
-            <option value="other">Other commercial equipment service</option>
-          </select>
-        </label>
-        <label className="text-xs font-medium text-slate-300">Urgency *
-          <select name="urgency" required defaultValue="" className={`${fieldClass} mt-1.5 text-slate-300`}>
-            <option value="" disabled>Select urgency</option>
-            <option value="down">System is down now</option>
-            <option value="operating">Operating with a problem</option>
-            <option value="planning">Planning / quote</option>
-          </select>
-        </label>
+      <div className="grid grid-cols-5 gap-3 sm:gap-4">
+        <label className={`${labelClass} col-span-3`}>Phone<input name="phone" type="tel" required minLength={10} maxLength={25} autoComplete="tel" className={fieldClass} /></label>
+        <label className={`${labelClass} col-span-2`}>Service ZIP<input name="zip" type="text" required inputMode="numeric" minLength={5} maxLength={10} pattern="[0-9]{5}(?:-[0-9]{4})?" title="Enter a valid 5-digit ZIP code." autoComplete="postal-code" className={fieldClass} /></label>
       </div>
-      <label className="block text-xs font-medium text-slate-300">{equipment === 'oven' ? 'What is the oven doing? *' : 'What is the system doing? *'}
-        <textarea name="details" required minLength={10} maxLength={2000} placeholder={equipment === 'oven' ? 'Model, serial number, fault code, symptoms, and when the problem started' : 'Symptoms, fault code, equipment model, rooftop access, and when the problem started'} rows={compact ? 3 : 5} className={`${fieldClass} mt-1.5 resize-none`} />
+
+      <fieldset>
+        <legend className={labelClass}>How urgent is it? <span className="font-normal text-slate-400">Optional</span></legend>
+        <div className="mt-1.5 flex flex-wrap gap-2">
+          {URGENCY_OPTIONS.map((option) => (
+            <label key={option.value} className="flex-auto cursor-pointer">
+              <input type="radio" name="urgency" value={option.value} className="peer sr-only" />
+              <span className="flex min-h-12 items-center justify-center rounded-lg border border-white/15 bg-white/5 px-2 text-center text-sm font-medium whitespace-nowrap text-slate-200 transition-colors peer-checked:border-amber-400 peer-checked:bg-amber-500 peer-checked:text-navy-300 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber-400">{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label className={labelClass}>{equipment === 'oven' ? 'What is the oven doing?' : 'What is the system doing?'}
+        <textarea name="details" required minLength={10} maxLength={2000} placeholder={equipment === 'oven' ? 'Model, fault code, symptoms, and when it started' : 'Brand, symptoms, any fault code, and when it started'} rows={compact ? 3 : 4} className={`${fieldClass} resize-none`} />
       </label>
-      <label className="flex items-start gap-3 text-xs text-slate-400">
-        <input name="commercial" type="checkbox" required className="mt-0.5 accent-amber-500" />
-        {equipment === 'oven' ? 'This request is for commercial cooking equipment, not a residential appliance.' : 'This request is for a commercial kitchen or facility, not a residential appliance. TCS does not provide hood/duct cleaning or fire-suppression service.'}
-      </label>
-      {message && (
-        <p role="status" aria-live="polite" className={`text-sm rounded-lg px-4 py-3 ${status === 'success' ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20' : 'bg-red-500/10 text-red-300 border border-red-500/20'}`}>
-          {message}
-          {status === 'error' && <> <a href="tel:+16469429394" className="underline font-semibold">Call TCS now.</a></>}
+
+      {status === 'error' && message && (
+        <p role="alert" className="text-sm rounded-lg px-4 py-3 bg-red-500/10 text-red-200 border border-red-500/25">
+          {message} <a href="tel:+16469429394" className="underline font-semibold">Call TCS now.</a>
         </p>
       )}
-      <button type="submit" disabled={status === 'submitting'} className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-wait text-navy-300 font-bold py-3.5 rounded-lg cta-glow transition-all text-sm">
+      <button type="submit" disabled={status === 'submitting'} className="w-full min-h-12 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 disabled:cursor-wait text-navy-300 font-bold py-3.5 rounded-lg transition-colors text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-400">
         {status === 'submitting' ? 'Sending…' : equipment === 'oven' ? 'Request Oven Service' : 'Request Service'}
       </button>
+      <p className="text-xs text-slate-400 leading-relaxed">
+        {equipment === 'oven' ? 'Commercial cooking equipment only, not residential appliances.' : 'Commercial kitchens and facilities only. TCS does not provide hood or duct cleaning, fire-suppression service, or residential appliance repair.'}
+      </p>
     </form>
   );
 }

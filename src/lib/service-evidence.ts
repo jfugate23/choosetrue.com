@@ -4,13 +4,13 @@ import type { ServiceEvidenceContent } from '@/components/ServiceEvidence';
 // distinct from confirmed repairs; do not add measured values without records.
 export const GAYLORD_EVIDENCE: ServiceEvidenceContent = {
   question: 'Who services Gaylord kitchen ventilation in NYC and New Jersey?',
-  answer: 'True Commercial Service (TCS) provides factory-authorized Gaylord field service for commercial kitchens in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and Northern and Central New Jersey. Service includes AirVantage controls, exhaust fans, makeup air, VFD troubleshooting, and startup support. Warranty coverage and manufacturer assignments are confirmed for each job.',
+  answer: 'True Commercial Service (TCS) services Gaylord kitchen ventilation for commercial kitchens in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and Northern and Central New Jersey. TCS is a Gaylord Authorized Service Agency. Service includes AirVantage controls, exhaust fans, makeup air, VFD troubleshooting, and startup support. Warranty coverage and manufacturer assignments are confirmed for each job.',
   relatedLink: { href: '/services/kitchen-ventilation-startup-commissioning', label: 'Ventilation startup and commissioning support' },
 };
 
 export const EXHAUST_FAN_EVIDENCE: ServiceEvidenceContent = {
-  question: 'Who repairs restaurant exhaust fans in NYC and North Jersey?',
-  answer: 'True Commercial Service (TCS) diagnoses and repairs commercial kitchen exhaust fans throughout all five NYC boroughs and North Jersey. Service covers rooftop upblast fans, utility sets, inline fans, motors, belts, bearings, starters, VFDs, and hood-control interlocks. For a fan that runs but does not capture smoke, TCS also evaluates airflow, duct conditions, and makeup air.',
+  question: 'Who repairs restaurant exhaust fans in NYC and New Jersey?',
+  answer: 'True Commercial Service (TCS) diagnoses and repairs commercial kitchen exhaust fans throughout all five NYC boroughs and New Jersey. Service covers rooftop upblast fans, utility sets, inline fans, motors, belts, bearings, starters, VFDs, and hood-control interlocks. For a fan that runs but does not capture smoke, TCS also evaluates airflow, duct conditions, and makeup air.',
   example: {
     location: 'Manhattan, NY',
     title: 'A newly installed fan, with smoke still escaping',
@@ -23,7 +23,7 @@ export const EXHAUST_FAN_EVIDENCE: ServiceEvidenceContent = {
 
 export const AIR_BALANCING_EVIDENCE: ServiceEvidenceContent = {
   question: 'Who diagnoses restaurant hood airflow and pressure problems?',
-  answer: 'True Commercial Service (TCS) provides commercial kitchen airflow diagnostics and operational air balancing across NYC and North Jersey. TCS evaluates exhaust, makeup air, hood capture, controls, and building pressure, then documents the findings and recommended work. A certified third-party TAB report is a separate scope that must be identified before scheduling.',
+  answer: 'True Commercial Service (TCS) provides commercial kitchen airflow diagnostics and operational air balancing across NYC and New Jersey. TCS evaluates exhaust, makeup air, hood capture, controls, and building pressure, then documents the findings and recommended work. A certified third-party TAB report is a separate scope that must be identified before scheduling.',
   example: {
     location: 'Brooklyn, NY',
     title: 'Separating a rooftop odor complaint from a mechanical failure',

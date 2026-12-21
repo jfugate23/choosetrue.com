@@ -7,7 +7,7 @@ import { PageHero, Section, Reveal } from '@/components/UI';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Kitchen Ventilation for Facilities',
-  description: 'Kitchen ventilation diagnostics for restaurants, grocery foodservice, institutions, hotels, and hospitality facilities across NYC and North Jersey.',
+  description: 'Kitchen ventilation diagnostics for restaurants, grocery foodservice, institutions, hotels, and hospitality facilities across NYC and New Jersey.',
   alternates: { canonical: '/who-we-serve' },
 });
 

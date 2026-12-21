@@ -97,7 +97,7 @@ export default function ResourcesPage() {
           <Link href="/resources/commercial-kitchen-ventilation-startup-checklist" className="group grid md:grid-cols-[auto_1fr_auto] items-center gap-5 max-w-4xl mx-auto rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-6 lg:p-8 hover:border-amber-500/35 transition-colors">
             <span className="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><ClipboardCheck className="w-6 h-6" /></span>
             <span><span className="block text-xs uppercase tracking-wider font-semibold text-amber-400 mb-1">Featured field resource</span><span className="block text-xl font-semibold">Commercial kitchen ventilation startup checklist</span><span className="block mt-1 text-sm text-slate-400">Mechanical, electrical, controls, performance, and closeout readiness in one concise checklist.</span></span>
-            <ArrowRight className="w-5 h-5 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" />
+            <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-amber-400 group-hover:translate-x-1 transition-all" />
           </Link>
         </Reveal>
       </Section>

@@ -4,7 +4,7 @@ import VentilationServicePage, { VentilationServiceContent } from '@/components/
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Pollution-Control Service — NYC & NJ',
-  description: 'Commercial kitchen ESP and pollution-control diagnostics across NYC and North Jersey: power, controls, interlocks, fans, pressure, and airflow.',
+  description: 'Commercial kitchen ESP and pollution-control diagnostics across NYC and New Jersey: power, controls, interlocks, fans, pressure, and airflow.',
   alternates: { canonical: '/services/pollution-control' },
 });
 
@@ -12,6 +12,7 @@ const content: VentilationServiceContent = {
   eyebrow: 'ESP & Pollution-Control Systems',
   title: 'Pollution-control fault, shutdown, or poor performance?',
   description: 'TCS troubleshoots the electrical, controls, fan, pressure, and airflow side of commercial kitchen ESP and ecology systems. Routine hood and duct cleaning is outside the service scope.',
+  fieldNotes: 'pollution-control',
   serviceType: 'Commercial Kitchen Exhaust Pollution-Control System Diagnostics',
   image: '/images/commercial-kitchen-full-view.jpg',
   imageAlt: 'Commercial kitchen ventilation and pollution-control system',

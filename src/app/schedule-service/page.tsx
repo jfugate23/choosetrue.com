@@ -6,7 +6,7 @@ import { Phone, Clock, CheckCircle2, ShieldCheck } from 'lucide-react';
 
 export const metadata: Metadata = withPageMetadata({
   title: 'Request Commercial Service | NYC & NJ',
-  description: 'Request commercial cooking equipment, HVAC, exhaust fan, makeup air, or kitchen ventilation service in NYC and North Jersey. Send equipment details to TCS.',
+  description: 'Request commercial cooking equipment, HVAC, exhaust fan, makeup air, or kitchen ventilation service in NYC and New Jersey. Send equipment details to TCS.',
   alternates: { canonical: '/schedule-service' },
 });
 
@@ -38,11 +38,11 @@ export default function ScheduleServicePage() {
                     <Phone className="w-5 h-5 text-red-400" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500 uppercase">System down? Call directly.</p>
+                    <p className="text-xs text-slate-400 uppercase">System down? Call directly.</p>
                     <a href={COMPANY.emergencyPhoneHref} className="text-lg font-bold hover:text-amber-400 transition-colors">{COMPANY.emergencyPhone}</a>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500">Leave the system condition, address, and best callback number if the call is not answered.</p>
+                <p className="text-xs text-slate-400">Leave the system condition, address, and best callback number if the call is not answered.</p>
               </div>
             </Reveal>
 
@@ -50,7 +50,7 @@ export default function ScheduleServicePage() {
               <div className="glass-card rounded-xl p-6">
                 <div className="flex items-center gap-3 mb-1">
                   <Phone className="w-4 h-4 text-amber-400" />
-                  <p className="text-xs text-slate-500 uppercase">Main Line</p>
+                  <p className="text-xs text-slate-400 uppercase">Main Line</p>
                 </div>
                 <a href={COMPANY.phoneHref} className="text-lg font-semibold hover:text-amber-400 transition-colors ml-7">{COMPANY.phone}</a>
               </div>
@@ -58,9 +58,9 @@ export default function ScheduleServicePage() {
 
             <Reveal delay={200}>
               <div className="space-y-3">
-                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wide">What to expect</h3>
+                <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wide">What to expect</h3>
                 {[
-                  { icon: <Clock className="w-4 h-4" />, text: 'Owner reviews scope and service area' },
+                  { icon: <Clock className="w-4 h-4" />, text: 'A technician reviews scope and service area' },
                   { icon: <CheckCircle2 className="w-4 h-4" />, text: 'Brand, symptoms, and access confirmed before dispatch' },
                   { icon: <ShieldCheck className="w-4 h-4" />, text: 'Commercial kitchens and facilities' },
                 ].map((item, i) => (

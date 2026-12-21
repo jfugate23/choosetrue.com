@@ -1,8 +1,11 @@
 import ServiceContactActions from '@/components/ServiceContactActions';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight, CheckCircle2, Phone, Settings2, Thermometer, Wrench } from 'lucide-react';
 import { COMPANY } from '@/lib/data';
 import { Section, ServiceForm } from '@/components/UI';
+import CupponeProjectFeature from '@/components/CupponeProjectFeature';
+import FieldNotes from '@/components/FieldNotes';
 
 export const OVEN_BRANDS = {
   cuppone: {
@@ -17,12 +20,13 @@ export const OVEN_BRANDS = {
       { title: 'Rotation & controls', text: 'On rotating-deck models, motor, drive, direction and speed-control operation checked against the complaint.' },
     ],
     note: 'Model matters. Alpha uses a rotating cooking deck. Include a photo of the data plate so we can identify your oven correctly.',
+    authorized: true,
   },
   lainox: {
     name: 'Lainox',
     title: 'Lainox combi oven repair in NYC and New Jersey.',
     description: 'Service requests for Lainox commercial combi ovens, including cooking faults, controls and operating problems. TCS confirms the model and scope before dispatch.',
-    equipment: 'Commercial combi ovens, including Naboo models',
+    equipment: 'Naboo and Naboo 5.0 combi ovens and Neo blast chiller/cookers',
     symptoms: ['Oven stops with an error code', 'Poor heating or uneven cooking', 'Steam cycle is not working', 'Cleaning cycle will not finish'],
     checks: [
       { title: 'Heating & cooking faults', text: 'Temperature sensing, fan operation and heating commands checked against the reported cooking problem.' },
@@ -30,11 +34,48 @@ export const OVEN_BRANDS = {
       { title: 'Controls & startup', text: 'Fault codes, control operation and operational checks reviewed with the equipment model and assignment details.' },
     ],
     note: 'Send the exact model, serial number and displayed error code. For startup or warranty requests, include the dealer or manufacturer work order.',
+    authorized: true,
   },
-} as const;
+  // No training, authorization or warranty-agent claim until it is in place
+  // and the manufacturer's own wording is confirmed.
+  pizzamaster: {
+    name: 'PizzaMaster',
+    title: 'PizzaMaster oven repair in NYC and New Jersey.',
+    description: 'Troubleshooting and repair for PizzaMaster electric deck ovens. Send the model and symptoms so TCS can confirm the service scope before dispatch.',
+    equipment: 'Countertop and multi-deck electric deck ovens',
+    symptoms: ['Oven or one deck will not start', 'Slow to heat or recover between pizzas', 'Top, bottom or front bakes too dark or too light', 'Red Service light is on'],
+    checks: [
+      { title: 'Power & electrical faults', text: 'Incoming power, breakers, contactors, wiring and control boards checked against the fault before parts are ordered.' },
+      { title: 'Heat & temperature', text: 'Top, bottom and front heat settings, vent position, supply power and contactors checked when a deck is slow to recover or bakes unevenly.' },
+      { title: 'Controls & display', text: 'Timer mode, control settings and the Service light reviewed with the oven model and deck configuration.' },
+    ],
+    note: 'Include a photo of the data plate so the model, voltage and deck configuration are confirmed before the visit.',
+    authorized: false,
+    photo: { src: '/images/pizzamaster-three-deck-electric-oven.jpg', alt: 'Three-deck PizzaMaster electric deck oven with its control panels on the right', caption: 'Three-deck PizzaMaster electric deck oven' },
+    faqs: [
+      { question: 'Who repairs PizzaMaster ovens in NYC?', answer: 'True Commercial Service (TCS) repairs PizzaMaster electric deck ovens in Manhattan, Brooklyn, Queens, the Bronx and Staten Island, and in Hudson and Union counties in New Jersey. Call (646) 942-9394 with the model, serial number and symptoms.' },
+      { question: 'Why is my PizzaMaster oven slow to heat or recover between pizzas?', answer: 'Check the settings first. Top heat set too low, or the wrong vent position, will slow recovery on its own. If the settings are right, the usual electrical causes are partial loss of supply power or a burned contactor. The supply and each heating circuit are measured before parts are ordered.' },
+      { question: 'Is my PizzaMaster repair covered by warranty?', answer: 'Warranty coverage is decided by the dealer or the U.S. distributor, not by TCS. If the oven may be under warranty, send the work order or dealer contact and TCS will confirm the assignment before the visit.' },
+    ],
+  },
+} satisfies Record<string, OvenBrand>;
+
+type OvenBrand = {
+  name: string;
+  title: string;
+  description: string;
+  equipment: string;
+  symptoms: string[];
+  checks: { title: string; text: string }[];
+  note: string;
+  // True only when TCS is an authorized service agent for the brand.
+  authorized: boolean;
+  faqs?: { question: string; answer: string }[];
+  photo?: { src: string; alt: string; caption: string };
+};
 
 export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRANDS }) {
-  const oven = OVEN_BRANDS[brand];
+  const oven: OvenBrand = OVEN_BRANDS[brand];
   const schema = {
     '@context': 'https://schema.org', '@type': 'Service',
     name: `${oven.name} Commercial Oven Service`,
@@ -43,8 +84,18 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
     areaServed: ['New York City', 'Hudson County, New Jersey', 'Union County, New Jersey'],
     serviceType: `${oven.name} commercial oven repair`,
   };
+  const faqSchema = oven.faqs && {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: oven.faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
     <section className="relative overflow-hidden pt-10 pb-12 lg:py-16">
       <div className="absolute inset-0 grid-bg" />
       <div className="relative max-w-7xl mx-auto px-4 lg:px-6 grid lg:grid-cols-[1.2fr_.8fr] gap-8 lg:gap-12 items-center">
@@ -71,7 +122,23 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
         return <div key={check.title} className="glass-card rounded-xl p-6"><Icon className="text-amber-400 w-6 h-6 mb-4" /><h3 className="font-semibold mb-2">{check.title}</h3><p className="text-sm text-slate-400 leading-relaxed">{check.text}</p></div>;
       })}</div>
       <p className="text-sm text-slate-400 mt-5 max-w-4xl">{oven.note}</p>
+      {oven.photo && (
+        <figure className="mt-8 max-w-2xl">
+          <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-navy-50">
+            <Image src={oven.photo.src} alt={oven.photo.alt} fill sizes="(min-width: 1024px) 42rem, 100vw" className="object-cover" />
+          </div>
+          <figcaption className="mt-2 text-sm text-slate-400">{oven.photo.caption}</figcaption>
+        </figure>
+      )}
     </Section>
+    {oven.faqs && (
+      <Section className="!py-10 lg:!py-12">
+        <h2 className="text-2xl lg:text-3xl font-bold mb-6">Common questions</h2>
+        <div className="max-w-3xl space-y-6">{oven.faqs.map((faq) => <div key={faq.question}><h3 className="font-semibold text-amber-300 mb-2">{faq.question}</h3><p className="text-sm text-slate-400 leading-relaxed">{faq.answer}</p></div>)}</div>
+      </Section>
+    )}
+    {brand === 'cuppone' && <CupponeProjectFeature />}
+    <FieldNotes page={brand} />
     <Section id="request-service" className="!py-12 lg:!py-16">
       <div className="grid lg:grid-cols-[.8fr_1.2fr] gap-8 lg:gap-12">
         <div>
@@ -79,8 +146,10 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
           <h2 className="text-3xl font-bold leading-tight">Send the model and the problem.</h2>
           <p className="text-slate-400 mt-4 leading-relaxed">Include the serial number, error code and service ZIP code. TCS reviews the request, confirms the scope and discusses scheduling with you.</p>
           <a href={COMPANY.phoneHref} className="inline-flex items-center gap-2 text-amber-400 font-semibold mt-6"><Phone className="w-4 h-4" />{COMPANY.phone}</a>
-          <p className="text-xs text-slate-500 leading-relaxed mt-6">Manufacturer names identify equipment serviced. This page does not claim {oven.name} factory authorization. Warranty coverage and assignments must be confirmed before work begins.</p>
-          <Link href={`/manufacturer-service/${brand === 'cuppone' ? 'lainox' : 'cuppone'}`} className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">{brand === 'cuppone' ? 'Lainox combi oven service' : 'Cuppone pizza oven service'} <ArrowRight className="w-4 h-4" /></Link>
+          <p className="text-xs text-slate-400 leading-relaxed mt-6">{oven.authorized ? `TCS is an authorized service agent for ${oven.name}. Warranty coverage and assignments are confirmed before work begins.` : 'Warranty coverage is decided by the dealer or U.S. distributor and is confirmed before work begins.'}</p>
+          {brand === 'pizzamaster'
+            ? <Link href="/services/electric-pizza-oven-repair" className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">Electric pizza oven repair <ArrowRight className="w-4 h-4" /></Link>
+            : <Link href={`/manufacturer-service/${brand === 'cuppone' ? 'lainox' : 'cuppone'}`} className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">{brand === 'cuppone' ? 'Lainox combi oven service' : 'Cuppone pizza oven service'} <ArrowRight className="w-4 h-4" /></Link>}
         </div>
         <div className="glass-card rounded-2xl p-5 lg:p-8"><ServiceForm equipment="oven" defaultManufacturer={oven.name} defaultService="cooking-repair" /></div>
       </div>

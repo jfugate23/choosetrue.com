@@ -22,6 +22,8 @@ const SLUG_NAMES: Record<string, string> = {
   'pollution-control': 'Pollution Control',
   'energy-calculator': 'Energy Calculator',
   'cooking-equipment': 'Cooking Equipment',
+  'electric-pizza-oven-repair': 'Electric Pizza Oven Repair',
+  'pizzamaster': 'PizzaMaster',
   'refrigeration': 'Refrigeration',
   'hvac': 'HVAC',
   'beverage-equipment': 'Beverage Equipment',
@@ -82,7 +84,7 @@ export default function Breadcrumbs() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 lg:px-6 py-4">
-        <ol className="flex items-center gap-1.5 text-xs text-slate-500 flex-wrap">
+        <ol className="flex items-center gap-1.5 text-xs text-slate-400 flex-wrap">
           {crumbs.map((crumb, i) => (
             <li key={crumb.href} className="flex items-center gap-1.5">
               {i > 0 && <span className="text-slate-600">/</span>}

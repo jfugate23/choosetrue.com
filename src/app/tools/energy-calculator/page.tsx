@@ -119,7 +119,7 @@ export default function EnergyCalculatorPage() {
       <div className="max-w-4xl mx-auto px-4 lg:px-6">
         {/* Header */}
         <div className="mb-12">
-          <Link href="/services/kitchen-ventilation" className="text-slate-500 text-sm hover:text-amber-400 transition-colors">&larr; Kitchen Ventilation Service</Link>
+          <Link href="/services/kitchen-ventilation" className="text-slate-400 text-sm hover:text-amber-400 transition-colors">&larr; Kitchen Ventilation Service</Link>
           <p className="text-amber-400 text-sm font-semibold uppercase tracking-wider mt-6 mb-3">Free Tool</p>
           <h1 className="text-3xl lg:text-4xl font-bold leading-tight">Kitchen Ventilation Energy Waste Calculator</h1>
           <p className="mt-4 text-lg text-slate-400 max-w-2xl">
@@ -169,7 +169,7 @@ export default function EnergyCalculatorPage() {
                 </div>
               </div>
 
-              <button onClick={() => setShowAdvanced(!showAdvanced)} className="text-xs text-slate-500 hover:text-slate-300 transition-colors">
+              <button onClick={() => setShowAdvanced(!showAdvanced)} className="text-xs text-slate-400 hover:text-slate-300 transition-colors">
                 {showAdvanced ? 'Hide' : 'Show'} advanced settings
               </button>
 
@@ -220,7 +220,7 @@ export default function EnergyCalculatorPage() {
             <div className="glass-card rounded-2xl p-6">
               <div className="flex items-center justify-between mb-2">
                 <h3 className="text-sm font-semibold text-amber-400">Your {exhaustCfm.toLocaleString()} CFM Exhaust Hood</h3>
-                <span className="text-xs text-slate-500">{operatingHours} hrs/day, 365 days/yr</span>
+                <span className="text-xs text-slate-400">{operatingHours} hrs/day, 365 days/yr</span>
               </div>
               <p className="text-xs text-slate-400 mb-1">
                 MAU design: {results[0]?.designMAUCfm.toLocaleString()} CFM (80% of exhaust for proper capture). Baseline infiltration: {results[0]?.baselineInfiltration.toLocaleString()} CFM by design.
@@ -234,7 +234,7 @@ export default function EnergyCalculatorPage() {
                   <div key={i} className={`rounded-xl p-5 border ${i === 0 ? 'bg-red-500/5 border-red-500/20' : i === 1 ? 'bg-amber-500/5 border-amber-500/20' : 'bg-white/[0.02] border-white/10'}`}>
                     <div className="flex items-center justify-between mb-3">
                       <h4 className="text-sm font-semibold">{r.label}</h4>
-                      <span className="text-xs text-slate-500">
+                      <span className="text-xs text-slate-400">
                         MAU output: {r.actualMAUCfm.toLocaleString()} of {r.designMAUCfm.toLocaleString()} CFM
                       </span>
                     </div>
@@ -245,26 +245,26 @@ export default function EnergyCalculatorPage() {
 
                     <div className="grid grid-cols-3 gap-3 mb-3">
                       <div className="bg-navy-300/50 rounded-lg p-3 text-center">
-                        <p className="text-[10px] text-slate-500">Heating Waste</p>
+                        <p className="text-[10px] text-slate-400">Heating Waste</p>
                         <p className="text-base font-bold text-white">${r.heatCost.toLocaleString()}</p>
-                        <p className="text-[10px] text-slate-500">/year</p>
+                        <p className="text-[10px] text-slate-400">/year</p>
                       </div>
                       <div className="bg-navy-300/50 rounded-lg p-3 text-center">
-                        <p className="text-[10px] text-slate-500">Cooling Waste</p>
+                        <p className="text-[10px] text-slate-400">Cooling Waste</p>
                         <p className="text-base font-bold text-white">${r.coolCost.toLocaleString()}</p>
-                        <p className="text-[10px] text-slate-500">/year</p>
+                        <p className="text-[10px] text-slate-400">/year</p>
                       </div>
                       <div className={`rounded-lg p-3 text-center ${r.totalWaste > 2000 ? 'bg-red-500/10' : r.totalWaste > 500 ? 'bg-amber-500/10' : 'bg-white/5'}`}>
-                        <p className="text-[10px] text-slate-500">Total Waste</p>
+                        <p className="text-[10px] text-slate-400">Total Waste</p>
                         <p className={`text-base font-bold ${r.totalWaste > 2000 ? 'text-red-400' : r.totalWaste > 500 ? 'text-amber-400' : 'text-white'}`}>
                           ${r.totalWaste.toLocaleString()}
                         </p>
-                        <p className="text-[10px] text-slate-500">/year</p>
+                        <p className="text-[10px] text-slate-400">/year</p>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500">Payback on an air balance service visit:</span>
+                      <span className="text-slate-400">Payback on an air balance service visit:</span>
                       <span className={`font-semibold ${r.paybackMonths <= 6 ? 'text-green-400' : r.paybackMonths <= 12 ? 'text-amber-400' : 'text-slate-300'}`}>
                         {r.paybackMonths < 1 ? '< 1 month' : `${r.paybackMonths} months`}
                       </span>
@@ -283,16 +283,16 @@ export default function EnergyCalculatorPage() {
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-white/[0.03] rounded-lg p-4 text-center">
-                    <p className="text-[10px] text-slate-500">Current Fan Energy Cost</p>
+                    <p className="text-[10px] text-slate-400">Current Fan Energy Cost</p>
                     <p className="text-lg font-bold">${results[0].fanCostYear.toLocaleString()}/yr</p>
-                    <p className="text-[10px] text-slate-500">{fanHp} HP × {operatingHours} hrs/day</p>
+                    <p className="text-[10px] text-slate-400">{fanHp} HP × {operatingHours} hrs/day</p>
                   </div>
                   <div className="bg-green-500/5 border border-green-500/20 rounded-lg p-4 text-center">
-                    <p className="text-[10px] text-slate-500">DCV Savings Potential</p>
+                    <p className="text-[10px] text-slate-400">DCV Savings Potential</p>
                     <p className="text-lg font-bold text-green-400">
                       ${Math.round(results[0].fanCostYear * 0.30).toLocaleString()}-${Math.round(results[0].fanCostYear * 0.60).toLocaleString()}/yr
                     </p>
-                    <p className="text-[10px] text-slate-500">30-60% reduction</p>
+                    <p className="text-[10px] text-slate-400">30-60% reduction</p>
                   </div>
                 </div>
               </div>
@@ -383,7 +383,7 @@ function LeadCaptureForm({ exhaustCfm, worstCaseWaste, operatingHours }: { exhau
         >
           {sending ? 'Sending...' : 'Get My Free Assessment'} <ArrowRight className="w-4 h-4" />
         </button>
-        <p className="text-[10px] text-slate-600 text-center">No obligation. No spam. We&apos;ll contact you within 1 business day.</p>
+        <p className="text-xs text-slate-400 text-center">No obligation. No spam. We&apos;ll contact you within 1 business day.</p>
       </form>
     </div>
   );

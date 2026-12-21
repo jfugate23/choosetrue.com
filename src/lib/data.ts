@@ -10,14 +10,14 @@ export const COMPANY = {
   emergencyPhoneHref: 'tel:+16469429394',
   email: 'service@choosetrue.com',
   tagline: 'Commercial Kitchen Ventilation. Diagnosed Right.',
-  description: 'True Commercial Service provides specialized commercial kitchen ventilation diagnostics and repair across Northern New Jersey and New York City.',
+  description: 'True Commercial Service provides specialized commercial kitchen ventilation diagnostics and repair across New Jersey and New York City.',
 };
 
 // ─── SERVICE AREA, HOURS, CREDENTIALS ──────────────────────────
 // One source for every page, schema node, and footer. Keep it identical to
 // the Google Business Profile service area and hours.
 export const NYC_BOROUGHS = ['Manhattan', 'Brooklyn', 'Queens', 'The Bronx', 'Staten Island'] as const;
-export const NJ_COUNTIES = ['Union County', 'Essex County', 'Hudson County', 'Passaic County', 'Morris County', 'Middlesex County'] as const;
+export const NJ_COUNTIES = ['Union County', 'Essex County', 'Hudson County', 'Passaic County', 'Morris County', 'Middlesex County', 'Monmouth County', 'Ocean County'] as const;
 
 export const BUSINESS_HOURS = {
   label: 'Monday to Friday, 8 a.m. to 5 p.m.',
@@ -53,8 +53,8 @@ export const MARKET_NJ = {
   emergencyPhoneHref: 'tel:+16469429394',
   email: 'service@choosetrue.com',
   tagline: 'Commercial Kitchen Ventilation. Diagnosed Right.',
-  heroLabel: 'COMMERCIAL KITCHEN VENTILATION REPAIR • NYC + NORTH JERSEY',
-  description: 'True Commercial Service provides specialized commercial kitchen ventilation diagnostics and repair across Northern New Jersey and New York City.',
+  heroLabel: 'COMMERCIAL KITCHEN VENTILATION REPAIR • NYC + NEW JERSEY',
+  description: 'True Commercial Service provides specialized commercial kitchen ventilation diagnostics and repair across New Jersey and New York City.',
   address: {
     street: '638 Marshall St',
     city: 'Elizabeth',
@@ -459,7 +459,7 @@ export const VENTILATION_CITIES = [
 
 export const STATS = [
   { value: 'Owner', label: 'Led Diagnostics' },
-  { value: 'NYC', label: '& North Jersey' },
+  { value: 'NYC', label: '& New Jersey' },
   { value: 'Measured', label: 'Airflow Readings' },
   { value: 'Commercial', label: 'Kitchens Only' },
 ];
