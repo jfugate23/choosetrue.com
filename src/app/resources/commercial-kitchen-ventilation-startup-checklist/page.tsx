@@ -112,6 +112,7 @@ export default function StartupChecklistPage() {
             <Link href="/schedule-service" className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-navy-300 font-bold px-6 py-3 rounded-xl transition-all">Request Project Support <ArrowRight className="w-4 h-4" /></Link>
             <Link href="/services/kitchen-hood-performance-testing" className="inline-flex items-center justify-center gap-2 border border-white/15 hover:border-amber-500/30 px-6 py-3 rounded-xl text-sm font-medium transition-all">Performance testing</Link>
           </div>
+          <p className="mt-5 text-sm text-slate-300">Already operating? If the fan stopped after a period of normal service, request <Link className="text-amber-400 underline" href="/services/exhaust-fan-repair">exhaust fan repair</Link>. Include the fan ID from your startup report and any fault shown on the hood panel.</p>
           <p className="mt-5 text-xs leading-relaxed text-slate-400">This checklist supports project readiness. It is not an official FDNY inspection, fire-suppression certification, engineering design, or guarantee of approval.</p>
         </div>
       </Section>

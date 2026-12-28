@@ -11,17 +11,23 @@ export function withPageMetadata(metadata: Metadata): Metadata {
   if (!canonical) return metadata;
   const url = typeof canonical === 'object' && !(canonical instanceof URL)
     ? canonical.url : canonical;
+  // Fail the build if a shared page accidentally declares another site's URL.
+  const resolved = new URL(String(url), SITE_URL);
+  if (resolved.origin !== SITE_URL || resolved.username || resolved.password) {
+    throw new Error('Expected a canonical URL on choosetrue.com');
+  }
   const title = typeof metadata.title === 'string' ? metadata.title
     : metadata.title && 'absolute' in metadata.title ? metadata.title.absolute
     : undefined;
   return {
     ...metadata,
+    alternates: { ...metadata.alternates, canonical: resolved.href },
     openGraph: {
       type: 'website',
       siteName: 'True Commercial Service',
       images: [{ url: SITE_URL + '/images/logo.png' }],
       ...metadata.openGraph,
-      url: new URL(String(url), SITE_URL).href,
+      url: resolved.href,
       ...(title ? { title } : {}),
       ...(metadata.description ? { description: metadata.description } : {}),
     },

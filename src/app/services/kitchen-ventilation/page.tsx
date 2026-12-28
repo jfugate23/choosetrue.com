@@ -15,6 +15,7 @@ const content: VentilationServiceContent = {
   serviceType: 'Commercial Kitchen Ventilation Diagnostics and Repair',
   showHeroPhoneNumber: true,
   quickLinks: [
+    { href: '/resources/commercial-kitchen-ventilation-startup-checklist', label: 'Opening a kitchen? Startup checklist' },
     { href: '/services/exhaust-fan-repair', label: 'Exhaust fan not working? Fan repair' },
     { href: '/services/makeup-air-unit-repair', label: 'Makeup air blowing cold? No-heat service' },
   ],
