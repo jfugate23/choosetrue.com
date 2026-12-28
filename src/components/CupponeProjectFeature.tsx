@@ -12,6 +12,7 @@ const jobs = [
     id: 'cuppone-pizzaform-queens',
     label: 'Completed repair · Queens, NY',
     title: 'Cuppone Pizzaform control board replacement',
+    link: { href: '/services/cuppone-pizzaform-repair', label: 'Cuppone Pizzaform press repair' },
     text: 'TCS replaced the control board on a Cuppone Pizzaform pizza press at a Queens pizzeria and returned the press to service.',
     photos: [
       { src: `${DIR}/cuppone-pizzaform-pizza-press-queens.jpg`, alt: 'Cuppone Pizzaform pizza press with control panel at a Queens pizzeria', caption: 'The Pizzaform press on site in Queens.' },

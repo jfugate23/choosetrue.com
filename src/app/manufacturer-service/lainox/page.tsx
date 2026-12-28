@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import OvenBrandPage from '@/components/OvenBrandPage';
 
 export const metadata: Metadata = withPageMetadata({
-  title: 'Lainox Combi Oven Repair | NYC & NJ',
-  description: 'Lainox commercial combi oven service in NYC, Hudson County and Union County. Cooking faults, controls, steam and cleaning-cycle problems. Contact TCS.',
+  title: 'Lainox Naboo Combi Oven Repair & Startup | NYC & NJ',
+  description: 'Lainox Naboo and Naboo 5.0 combi oven service in NYC and nearby NJ. Request startup or repair for steam, preheat and wash cycle faults. See a Queens repair.',
   alternates: { canonical: '/manufacturer-service/lainox' },
 });
 export default function LainoxPage() { return <OvenBrandPage brand="lainox" />; }

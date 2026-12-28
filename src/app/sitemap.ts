@@ -13,8 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const growthUpdated = new Date('2026-10-24');
   
   const staticPages = [
+    { url: `${base}/services/cuppone-pizzaform-repair`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: base, lastModified: updated, changeFrequency: 'weekly' as const, priority: 1.0 },
-    { url: `${base}/services`, lastModified: growthUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
+    { url: `${base}/services`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/services/electric-pizza-oven-repair`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/electric-pizza-oven-repair/brooklyn-ny`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/services/kitchen-ventilation`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.95 },
@@ -26,8 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/services/kitchen-ventilation-startup-commissioning`, lastModified: jfkProjectUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/services/kitchen-hood-performance-testing`, lastModified: hoodReportUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/manufacturer-service`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.85 },
-    { url: `${base}/manufacturer-service/cuppone`, lastModified: new Date('2026-10-02'), changeFrequency: 'monthly' as const, priority: 0.85 },
-    { url: `${base}/manufacturer-service/lainox`, lastModified: new Date('2026-10-02'), changeFrequency: 'monthly' as const, priority: 0.85 },
+    { url: `${base}/manufacturer-service/cuppone`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.85 },
+    { url: `${base}/manufacturer-service/lainox`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/manufacturer-service/pizzamaster`, lastModified: new Date('2026-12-16'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/resources/commercial-kitchen-ventilation-startup-checklist`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${base}/locations`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.8 },
@@ -84,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const growthPages = Object.values(GROWTH_SERVICES).map(service => ({
     url: `${base}/services/${service.slug}`,
-    lastModified: service.slug === 'hvac' ? new Date('2026-12-21') : growthUpdated,
+    lastModified: service.slug === 'cooking-equipment' ? new Date('2026-12-28') : service.slug === 'hvac' ? new Date('2026-12-21') : growthUpdated,
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
