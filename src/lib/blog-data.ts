@@ -566,110 +566,63 @@ Looking for service? Visit our [Cooking Equipment Repair](/services/cooking-equi
 
   {
     slug: 'captiveaire-hood-maintenance-repair-guide',
-    title: 'CaptiveAire Hood Systems: Complete Maintenance and Repair Guide',
-    description: 'Everything you need to know about maintaining and repairing CaptiveAire commercial kitchen ventilation systems. Filters, fans, makeup air, and fire suppression.',
+    title: 'CaptiveAire Hood Maintenance and Repair for Restaurant Kitchens',
+    description: 'Fan running but smoke escapes? Learn what to record, how to find your CaptiveAire job number and when to call for hood repair in NYC or New Jersey.',
     date: '2026-03-03',
+    updated: '2026-12-28',
     category: 'Ventilation',
-    readTime: '5 min',
-    content: `CaptiveAire is the largest manufacturer of commercial kitchen ventilation systems in the US. If you have a commercial kitchen built or renovated in the last 20 years, there's a good chance your hood system is CaptiveAire.
+    readTime: '3 min',
+    content: `A hood that stays clear during prep but spills smoke over the grill at dinner gives a technician a useful clue. The fan can be running while the hood still fails to capture the plume from one appliance. Tell the technician which appliance was in use, where the smoke escaped and what changed between prep and dinner.
 
-## CaptiveAire System Components
+For service in NYC or New Jersey, [call True Commercial Service at (646) 942-9394](tel:+16469429394) or [request CaptiveAire hood service](/manufacturer-service/captiveaire). TCS provides independent repair and diagnostics.
 
-### Exhaust Hoods
-The stainless steel canopy over your cooking equipment. Captures heat, grease, smoke, and steam. Available in Type I (for grease-producing equipment) and Type II (for steam/heat only).
+## What changed in the kitchen?
 
-### Exhaust Fans
-The motor that pulls air through the hood and ductwork to the roof. CaptiveAire uses upblast fans (motor on the roof) for most commercial installations.
+### The exhaust fan stopped
 
-### Makeup Air Units (MAU)
-When the exhaust fan pulls air out, replacement air must come from somewhere. The MAU provides conditioned (heated or cooled) replacement air to prevent negative pressure issues.
+Did every hood go quiet at once, or did just one section lose its draw? A shared control fault and a problem with one fan call for different checks. Record the exact message on the kitchen display and the time the fan stopped. A technician can compare the fan command with the response at the drive, motor and fan wheel.
 
-### Grease Filters
-Baffle-style stainless steel filters that capture grease before it enters the ductwork. First line of defense against grease fires.
+[See what an exhaust fan repair visit covers](/services/exhaust-fan-repair)
 
-### Fire Suppression
-ANSUL or similar wet chemical fire suppression system integrated into the hood. Required by code in all Type I hood systems.
+### The fan runs but smoke escapes
 
-## Maintenance Schedule
+Note where the smoke crosses the hood edge. For example, a new convection oven beside a grill can change the pattern of hot air rising off the line. A nearby supply diffuser can also push the plume sideways. A technician can check capture at that spot and compare measured airflow with the equipment schedule.
 
-### Daily (Kitchen Staff)
-- Wipe down accessible hood surfaces
-- Check that grease filters are properly seated
-- Empty grease cups/troughs
-- Verify fire suppression system is armed (green light)
+If the problem began after a layout change, send a photo of the whole cooking line, including both ends of the hood. A close-up of the fan label alone leaves out the appliance positions.
 
-### Weekly (Kitchen Staff)
-- Remove and clean grease filters (dishwasher or soak in degreaser)
-- Wipe interior hood surfaces
-- Check grease cup levels
+[Learn about hood airflow testing and balancing](/services/kitchen-air-balancing)
 
-### Quarterly (Professional Service)
-- Exhaust fan belt inspection and replacement
-- Fan bearing lubrication
-- Motor amp draw reading
-- Airflow measurement (CFM) at hood face
-- Makeup air unit filter replacement
-- MAU heating/cooling function test
-- Ductwork access panel inspection
+### The front door pulls hard or cold air pours into the dining room
 
-### Semi-Annually (Professional Service)
-- Complete air balance test (exhaust vs makeup air)
-- Makeup air unit deep cleaning
-- Fan wheel cleaning and balance check
-- Complete hood cleaning (per NFPA 96)
-- Fire suppression system inspection (per code)
+Tell us whether the draft starts when the hood comes on. That timing helps separate a replacement-air problem from a general heating complaint. We compare exhaust and supply airflow, check how the makeup air unit responds and measure pressure between rooms.
 
-### Annually (Professional Service)
-- Full system inspection and performance report
-- Fan motor electrical connections
-- Ductwork integrity check
-- Fire suppression recharge/recertification
-- Code compliance verification
+[See makeup air unit repair options](/services/makeup-air-unit-repair)
 
-## Common Problems
+### Fan speed changes unexpectedly or an alarm comes and goes
 
-### Kitchen Too Hot
-**Likely cause:** Makeup air unit not providing enough tempered air. The exhaust fan is pulling air out but the replacement air is unconditioned: or the MAU has failed entirely.
+On a demand-controlled system, speed can change with cooking activity. The useful detail is whether the speed change matches the load. Record the displayed fault, which hood was affected and whether the line was idle or busy. A technician can compare sensor readings, control commands and drive status.
 
-### Smoke Escaping the Hood
-**Likely cause:** Exhaust fan speed has decreased (worn belt, failing motor), filters are clogged, or the hood was not properly sized for the equipment configuration.
+[Read about kitchen ventilation controls](/services/ventilation-controls)
 
-### Grease Dripping from Hood
-**Likely cause:** Filters not being cleaned frequently enough, filters installed incorrectly, or grease has accumulated in the ductwork beyond the filters.
+## Finding the CaptiveAire job number
 
-### Excessive Noise
-**Likely cause:** Fan belt slipping, bearing failure, fan wheel imbalance (usually from grease accumulation), or loose ductwork connections.
+Look for **JN** or **J#** on an accessible equipment label or check the original project paperwork. [CaptiveAire shows examples of its equipment labels](https://support.captiveaire.com/portal/en/kb/articles/where-is-my-job). If the label is on the roof or inside a cabinet, leave it for the technician. A photo of the kitchen display and the site address are enough to start a service request.
 
-### Doors Hard to Open
-**Likely cause:** Excessive negative pressure in the kitchen. The exhaust is pulling out more air than the makeup air system provides. This needs an air balance test.
+## What to keep in the maintenance log
 
-## Air Balancing
+Keep the original air balance report with the equipment schedule. At each visit, ask the technician to record which fan was checked, the operating condition, measurements, changes made and any work still open. For a variable-speed fan, include the speed during the test so the next technician can compare readings under similar conditions.
 
-Proper air balance is the most overlooked aspect of commercial kitchen ventilation. The kitchen should be slightly negative relative to the dining room: enough to contain odors, not enough to cause door problems or HVAC issues.
+Keep grease cleaning and fire suppression records separately. TCS handles mechanical and controls diagnostics. Arrange grease duct cleaning and fire suppression work with the appropriate providers. Follow the equipment-specific maintenance instructions and applicable local requirements.
 
-**Measurement target:** -0.02 to -0.05 inches water column (negative relative to dining room)
+## Example of a useful service request
 
-An air balance test uses a digital manometer and anemometer to measure:
-- Exhaust volume at each hood section
-- Makeup air supply volume
-- Pressure differential between zones
-- Supply air temperature
+**Brooklyn restaurant, rear hood over the grill.** The fan was audible, but smoke escaped at the left corner during dinner. The front hood worked normally. We moved the grill last week. The kitchen display showed no alarm. The manager has the last balance report and the building can arrange roof access.
 
-This takes 1-2 hours and should be done semi-annually or whenever cooking equipment is added or changed.
-
-**True Commercial Service diagnoses commercial kitchen hood, exhaust fan, makeup-air, airflow, VFD, and controls problems across NYC and New Jersey. Manufacturer names identify equipment experience and do not imply current warranty authorization.**
-
-## Related Articles
-
-- [Kitchen Air Balancing in the NYC metro](/blog/commercial-kitchen-ventilation-problems-signs)
-- [CaptiveAire Hood Service in the NYC metro](/blog/captiveaire-hood-maintenance-repair-guide)
-- [Kitchen Ventilation Problems: 5 Signs](/blog/commercial-kitchen-ventilation-problems-signs)
-
-Looking for service? Visit our [Kitchen Ventilation Service](/services/kitchen-ventilation) page or [schedule service](/schedule-service) today.`,
+For local service details, see [Brooklyn hood and fan repair](/services/kitchen-ventilation/brooklyn-ny), [Manhattan ventilation service](/services/kitchen-ventilation/manhattan-ny) or [Queens kitchen exhaust service](/services/kitchen-ventilation/queens-ny).`,
     faqs: [
-      { question: 'How often should CaptiveAire hood systems be serviced?', answer: 'CaptiveAire recommends quarterly professional maintenance for most commercial kitchen hood systems. Filters should be cleaned weekly. The full ductwork should be cleaned every 3-6 months. High-volume cooking operations (charbroiling, wok cooking) may need more frequent service.' },
-      { question: 'What does CaptiveAire hood maintenance include?', answer: 'Maintenance includes cleaning or replacing grease filters, inspecting and cleaning the exhaust fan, checking belt tension and motor bearings, testing the fire suppression system, verifying proper airflow and capture, and inspecting the makeup air unit for correct balance.' },
-      { question: 'Can any HVAC company work on CaptiveAire systems?', answer: 'While any licensed HVAC technician can perform basic cleaning, CaptiveAire recommends using technicians with specific training on their systems: especially for fire suppression, demand control ventilation, and makeup air balancing. Improper service can create fire hazards and code violations.' },
+      { question: 'Can I request service without a CaptiveAire job number?', answer: 'Yes. Send the restaurant address, the affected hood location and what changed. Include a photo of the kitchen display if available.' },
+      { question: 'Does a noisy fan need a new motor?', answer: 'Noise alone does not identify a motor failure. A technician can check the belt drive, wheel, bearings and motor and compare the vibration at different operating speeds.' },
+      { question: 'How often should we schedule mechanical maintenance?', answer: 'Start with the instructions for each installed model. Review operating hours, filter condition, belt wear and previous findings with your service provider when setting the next visit.' },
     ],
   },
 

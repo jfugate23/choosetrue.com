@@ -15,7 +15,7 @@ const seoTitles: Record<string, string> = {
   'walk-in-cooler-not-cooling-troubleshooting-guide': 'Walk-In Cooler Not Cooling?',
   'commercial-ice-machine-not-making-ice': 'Commercial Ice Machine Not Making Ice?',
   'commercial-kitchen-ventilation-problems-signs': 'Kitchen Ventilation Warning Signs',
-  'captiveaire-hood-maintenance-repair-guide': 'CaptiveAire Hood Maintenance Guide',
+  'captiveaire-hood-maintenance-repair-guide': 'CaptiveAire Hood Maintenance & Repair Guide',
   'makeup-air-unit-not-working-restaurant': 'Makeup Air Unit Not Working?',
   'restaurant-kitchen-too-hot-air-balance': 'Why Restaurant Kitchens Stay Hot',
   'kitchen-negative-pressure-causes-costs-fix': 'Ventilation Repair Cost — NYC & NJ',
@@ -169,6 +169,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 }
 
 function getRelatedService(slug: string): { href: string; label: string } {
+  if (slug === 'captiveaire-hood-maintenance-repair-guide') return { href: '/manufacturer-service/captiveaire', label: 'CaptiveAire Hood Service' };
   if (slug === 'brooklyn-kitchen-hood-performance-test-report') return { href: '/services/kitchen-hood-performance-testing', label: 'Hood Performance Testing' };
   if (slug === 'kitchen-ventilation-commissioning-maintenance-handoff') return { href: '/services/kitchen-ventilation-startup-commissioning', label: 'Startup and Commissioning Service' };
   const growth = getGrowthService(slug);
