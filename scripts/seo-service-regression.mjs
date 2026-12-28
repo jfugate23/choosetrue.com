@@ -67,3 +67,20 @@ for (const path of ovenPaths) {
   assert.ok(html.includes('authorized service agent for'), `${path}: authorization statement present`);
 }
 console.log('Service SEO regression checks passed: discovery links, exhaust path, MAU FAQs/schema and preselected forms.');
+
+// Follow-up guidance must reach a qualified cooking inquiry and stay discoverable.
+const repairRecordPath = '/blog/commercial-pizza-oven-repair-service-record';
+const repairRecord = await page(repairRecordPath);
+for (const entry of ['/services/kitchen-ventilation/queens-ny', '/services/cooking-equipment', '/blog']) {
+  assert.ok((await page(entry)).includes(`href="${repairRecordPath}"`), `${entry}: discovers repair record guide`);
+}
+assert.ok(repairRecord.includes('href="/services/cooking-equipment#availability"'), 'Repair record guide routes to cooking inquiry');
+const cookingInquiry = await page('/services/cooking-equipment');
+assert.equal((cookingInquiry.match(/id="availability"/g) || []).length, 1, 'One cooking inquiry target');
+assert.ok(/<input[^>]*name="serviceType"[^>]*value="cooking-repair"/.test(cookingInquiry), 'Cooking category retained');
+assert.ok(/<input(?=[^>]*name="business")(?=[^>]*required)[^>]*>/.test(cookingInquiry), 'Cooking business qualification retained');
+const recordSchemas = [...repairRecord.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
+const recordFaq = recordSchemas.find(s => s['@type'] === 'FAQPage');
+assert.equal(recordFaq?.mainEntity.length, 2, 'Repair record FAQs present');
+for (const item of recordFaq.mainEntity) assert.ok(repairRecord.includes(item.name) && repairRecord.includes(item.acceptedAnswer.text), 'Repair record visible/schema FAQ agreement');
+console.log('Pizza oven repair record discovery and qualified inquiry checks passed.');

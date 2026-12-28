@@ -1,3 +1,4 @@
+import { PIZZA_OVEN_REPAIR_RECORD_POST } from '@/lib/pizza-oven-repair-record-post';
 import { MANHATTAN_HVAC_MAINTENANCE_POST } from '@/lib/manhattan-hvac-maintenance-post';
 import { BROOKLYN_HOOD_REPORT_POST } from '@/lib/brooklyn-hood-report-post';
 import { CUPPONE_JOBS_POST } from '@/lib/cuppone-jobs-post';
@@ -5,6 +6,7 @@ import { COMMISSIONING_HANDOFF_POST } from '@/lib/commissioning-handoff-post';
 import type { BlogPost } from '@/lib/blog-data';
 
 export const GROWTH_POSTS: BlogPost[] = [
+  PIZZA_OVEN_REPAIR_RECORD_POST,
   MANHATTAN_HVAC_MAINTENANCE_POST,
   CUPPONE_JOBS_POST,
   BROOKLYN_HOOD_REPORT_POST,

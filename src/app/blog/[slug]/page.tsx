@@ -6,6 +6,7 @@ import { getPostBySlug, getAllPosts, isIndexablePost } from '@/lib/blog-data';
 import { GROWTH_SERVICES, type GrowthService } from '@/lib/growth-services';
 
 const seoTitles: Record<string, string> = {
+  'commercial-pizza-oven-repair-service-record': 'Pizza Oven Repair Service Records',
   'manhattan-commercial-hvac-maintenance-proposal': 'Manhattan Commercial HVAC Maintenance Proposals',
   'brooklyn-kitchen-hood-performance-test-report': 'Brooklyn Hood Performance Test Reports',
   'kitchen-ventilation-commissioning-maintenance-handoff': 'Kitchen Ventilation Handoff Checklist',
@@ -186,6 +187,7 @@ function getRelatedService(slug: string): { href: string; label: string } {
 
 function getGrowthService(slug: string): GrowthService | undefined {
   const categories: Record<string, string> = {
+    'commercial-pizza-oven-repair-service-record': 'cooking-equipment',
     'commercial-oven-not-heating-evenly': 'cooking-equipment',
     'cuppone-pizzaform-and-donatello-repairs-queens-brooklyn': 'cooking-equipment',
     'restaurant-hvac-or-makeup-air-problem': 'hvac',
