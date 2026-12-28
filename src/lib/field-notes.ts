@@ -127,6 +127,19 @@ export const FIELD_NOTES: Record<string, FieldNote[]> = {
   ],
   'cooking-equipment': [
     {
+      title: 'TurboChef CiBO+ oven',
+      place: 'Chelsea Market, Manhattan',
+      text: 'An authorized service tech had been out and could not fix the oven. We found a shorted door switch and a bad heater driver board. We replaced both, and the oven is back up and running.',
+      photos: [
+        { src: `${J}/turbochef-cibo-plus-oven-chelsea.jpg`, alt: 'TurboChef CiBO+ rapid cook oven at Chelsea Market in Manhattan', caption: 'The oven.' },
+        { src: `${J}/turbochef-cibo-plus-element-test-failing.jpg`, alt: 'Element test screen on a TurboChef CiBO+ oven with all three heating elements failing', caption: 'The element test failing.' },
+        { src: `${J}/turbochef-cibo-plus-top-cover-off.jpg`, alt: 'TurboChef CiBO+ oven with the top cover off, showing the fan motor, magnetron and capacitor', caption: 'Top cover off.' },
+        { src: `${J}/turbochef-cibo-plus-driver-boards-in-oven.jpg`, alt: 'Heater driver boards on the main control board inside a TurboChef CiBO+ oven', caption: 'The heater driver boards in the oven.' },
+        { src: `${J}/turbochef-cibo-plus-driver-boards-close-up.jpg`, alt: 'Close view of the three driver boards and heat sinks on a TurboChef CiBO+ control board', caption: 'The driver boards, close up.' },
+        { src: `${J}/turbochef-cibo-plus-ready-screen.jpg`, alt: 'TurboChef CiBO+ screen showing READY at 500 degrees after the repair', caption: 'Back up to temperature.' },
+      ],
+    },
+    {
       title: 'Marsal deck oven',
       place: 'Crown Heights, Brooklyn',
       text: 'The oven needed a new thermocouple.',
