@@ -18,7 +18,7 @@ export type GrowthService = {
 export const GROWTH_SERVICES: Record<string, GrowthService> = {
   'commercial-kitchen-maintenance': {
     slug: 'commercial-kitchen-maintenance',
-    seoTitle: 'Kitchen Maintenance | NYC & NJ',
+    seoTitle: 'Restaurant Kitchen Preventive Maintenance | NYC & NJ',
     description: 'Commercial kitchen preventive maintenance in Manhattan, Brooklyn, Queens, and New Jersey. Plan oven, ventilation, and equipment maintenance with TCS.',
     title: 'Commercial kitchen preventive maintenance in NYC',
     intro: 'Plan equipment service before the next busy shift. True Commercial Service reviews preventive-maintenance requests for restaurants, bakeries, nonprofit kitchens, and commercial facilities, with a focus on Manhattan, Brooklyn, and Queens.',
@@ -31,6 +31,8 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { title: 'Agree on the work before the visit', text: 'Depending on the equipment and agreed scope, a visit can include accessible condition checks, model-appropriate equipment cleaning, fan and drive-component inspection, filter service, controls observations, and operating checks. The written scope identifies what is included and the access or shutdown time required. Hood and duct cleaning and fire-suppression service are separate specialist services.' },
       { title: 'Set a schedule that fits the kitchen', text: 'Visit frequency depends on the manufacturer requirements, operating hours, equipment condition, environment, and service history. A busy restaurant and a kitchen used only a few days a week may need different plans. Share the best access window, building requirements, roof-access arrangements, and when equipment can be released for maintenance. The schedule is confirmed with the scope.' },
       { title: 'Separate maintenance findings from repair approval', text: 'A maintenance visit can reveal worn components or an existing operating problem. Findings and recommended follow-up work should be reviewed before additional parts or repairs are approved. Tell us about known faults when requesting the visit so diagnosis can be included in the agreed assignment. Preventive maintenance supports equipment care but cannot guarantee that breakdowns will never occur.' },
+      { title: 'Plan exhaust and makeup air maintenance together', text: 'List each hood, its exhaust fan and the makeup air unit that serves the line. Include any recurring belt noise, cold drafts or drive alarms. A proposed visit can cover belt condition, filters, motor readings and control response. Flag grease cleaning and fire suppression work separately for the appropriate providers.' },
+      { title: 'Compare fan readings across visits', text: 'For a variable-speed fan, ask for motor current and drive frequency recorded together under comparable kitchen loads. A reading taken during prep can differ from one at dinner. Keep the fan ID, operating condition and any follow-up recommendation with each location’s service history.' },
       { title: 'Oven maintenance backed by completed work', text: 'At a nonprofit kitchen on Manhattan’s Upper West Side, TCS performed preventive maintenance and repairs on a Garland convection oven following an internal oven fire. The work included grease cleaning and replacement of the damaged blower wheel and motor, and the oven was returned to operation. The linked project includes field photos. It illustrates an actual assignment, not a standard task list for every maintenance visit.' },
       { title: 'NYC kitchens and New Jersey facilities', text: 'Manhattan, Brooklyn, and Queens are the primary focus for new kitchen maintenance inquiries. TCS also reviews requests elsewhere in NYC and New Jersey, with travel, access, equipment, and scheduling confirmed before acceptance. Restaurants, bakeries, churches, nonprofit kitchens, and other commercial facilities can send a single-unit or multi-unit equipment list for review.' },
     ],
@@ -40,7 +42,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { href: '/services/exhaust-fan-repair', label: 'Kitchen exhaust fan repair' },
       { href: '/services/makeup-air-unit-repair', label: 'Makeup air unit service' },
       { href: '/services/hvac', label: 'Commercial HVAC and filter maintenance' },
-      { href: '/services/preventive-maintenance', label: 'Additional preventive-maintenance capability information' },
+      { href: '/blog/kitchen-ventilation-commissioning-maintenance-handoff', label: 'Ventilation records to keep after startup' },
     ],
     faqs: [
       { question: 'Can I request maintenance for one commercial oven?', answer: 'Yes. Send the oven model, serial number, service address, operating hours, and any current symptoms. TCS confirms the maintenance scope and scheduling before accepting the visit.' },

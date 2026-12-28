@@ -202,6 +202,8 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
           </div>
           <p className="mt-6 text-slate-300">
             More NYC service work{' · '}
+            <Link className="text-amber-400 hover:underline" href="/services/kitchen-ventilation/brooklyn-ny">Brooklyn commercial exhaust fan repair</Link>
+            {' · '}
             <Link className="text-amber-400 hover:underline" href="/services/electric-pizza-oven-repair/brooklyn-ny">Brooklyn pizza oven repair</Link>
             {' · '}<Link className="text-amber-400 hover:underline" href="/services/turbochef-oven-repair">Chelsea Market TurboChef repair</Link>
           </p>

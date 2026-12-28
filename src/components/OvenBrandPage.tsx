@@ -22,6 +22,7 @@ export const OVEN_BRANDS = {
     ],
     note: 'For an Alpha, tell us whether the deck stopped turning, stopped heating or both. For a stacked oven, count the decks from the top and identify which one is affected.',
     faqs: [
+      { question: 'Why does one Cuppone Donatello deck keep heating above the setpoint?', answer: 'A display reading and a hot bake alone cannot identify the failed part. TCS compares the temperature reading with an independent measurement and checks the probe, wiring, controller output and switching components. For the service request, include the affected deck, the setpoint and the highest reading already observed.' },
       { question: 'Does a Donatello heating problem mean the control board needs replacing?', answer: 'The repair depends on what failed. At one Brooklyn restaurant we replaced heat-damaged wiring. On a separate triple-deck Donatello in New York City we replaced a damaged control board. Share the displayed temperature, setpoint and affected deck if you have them.' },
       { question: 'What should I send for an intermittent Alpha rotation problem?', answer: 'Send the exact message from the display and describe when the deck stopped moving. A photo of the screen at the time of the fault is especially useful if the message has since cleared.' },
     ],
@@ -62,8 +63,9 @@ export const OVEN_BRANDS = {
     authorized: false,
     photo: { src: '/images/pizzamaster-three-deck-electric-oven.jpg', alt: 'Three-deck PizzaMaster electric deck oven with its control panels on the right', caption: 'Three-deck PizzaMaster electric deck oven' },
     faqs: [
+      { question: 'What should I report when the red PizzaMaster Service light comes on?', answer: 'Identify the deck by counting from the top. Send a photo of the whole control panel and any message beside the light. Mention whether it appeared during preheat, between loads or after a timer cycle. The model and timing help us interpret the indicator before quoting parts.' },
       { question: 'Who repairs PizzaMaster ovens in NYC?', answer: 'True Commercial Service (TCS) repairs PizzaMaster electric deck ovens in Manhattan, Brooklyn, Queens, the Bronx and Staten Island, and in Hudson and Union counties in New Jersey. Call (646) 942-9394 with the model, serial number and symptoms.' },
-      { question: 'Why is my PizzaMaster oven slow to heat or recover between pizzas?', answer: 'Check the settings first. Top heat set too low, or the wrong vent position, will slow recovery on its own. If the settings are right, the usual electrical causes are partial loss of supply power or a burned contactor. The supply and each heating circuit are measured before parts are ordered.' },
+      { question: 'Why is my PizzaMaster oven slow to heat or recover between pizzas?', answer: 'If the first pies bake normally but later ones come out pale, tell us how many loads went through before the change. Note whether it affects one deck or the whole stack and whether the top or base is pale. We compare the settings and vent position with the bake pattern, then check supply power and the heating circuits.' },
       { question: 'Is my PizzaMaster repair covered by warranty?', answer: 'Warranty coverage is decided by the dealer or the U.S. distributor, not by TCS. If the oven may be under warranty, send the work order or dealer contact and TCS will confirm the assignment before the visit.' },
     ],
   },
@@ -131,6 +133,12 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
         return <div key={check.title} className="glass-card rounded-xl p-6"><Icon className="text-amber-400 w-6 h-6 mb-4" /><h3 className="font-semibold mb-2">{check.title}</h3><p className="text-sm text-slate-400 leading-relaxed">{check.text}</p></div>;
       })}</div>
       <p className="text-sm text-slate-400 mt-5 max-w-4xl">{oven.note}</p>
+      {brand === 'pizzamaster' && (
+        <p className="mt-4 text-sm text-slate-300">
+          For a repeat issue, include the previous technician’s findings.{' '}
+          <Link className="text-amber-400 underline" href="/blog/commercial-pizza-oven-repair-service-record">See what to keep in a deck oven service record.</Link>
+        </p>
+      )}
       {oven.photo && (
         <figure className="mt-8 max-w-2xl">
           <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-navy-50">

@@ -29,8 +29,10 @@ export function generateMetadata({ params }: Props): Metadata {
   const city = VENTILATION_CITIES.find((item) => item.slug === params.city);
   if (!city) return {};
   return withPageMetadata({
-    title: `Restaurant Exhaust Fan & Hood Repair ${city.city}, ${city.state}`,
-    description: `Exhaust fan, make-up air, hood control, and airflow repair for ${city.city} restaurants and commercial kitchens in ${city.region}. Emergency after-hours response.`,
+    title: city.slug === 'brooklyn-ny' ? 'Commercial Exhaust Fan Repair in Brooklyn, NY' : `Restaurant Exhaust Fan & Hood Repair ${city.city}, ${city.state}`,
+    description: city.slug === 'brooklyn-ny'
+      ? 'Restaurant hood fan stopped, rattling or losing suction? Request Brooklyn service for exhaust fans, motors, belts, controls and makeup air.'
+      : `Exhaust fan, make-up air, hood control, and airflow repair for ${city.city} restaurants and commercial kitchens in ${city.region}. Emergency after-hours response.`,
     alternates: { canonical: `/services/kitchen-ventilation/${city.slug}` },
   });
 }

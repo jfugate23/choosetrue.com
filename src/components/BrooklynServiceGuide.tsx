@@ -33,6 +33,7 @@ const equipmentLinks = [
 
 const faqs = [
   { question: 'Can I request commercial exhaust fan repair in Brooklyn?', answer: 'Yes. Send the business address, fan or control model if available, symptoms, and site-access details. TCS confirms the equipment, repair scope, parts requirements, and schedule before accepting the visit.' },
+  { question: 'What if several restaurants share the roof?', answer: 'Ask the building manager for the fan ID on the roof plan or a previous service ticket. For example, a request for the rear cookline fan marked EF-2 gives the technician a starting point. TCS verifies which fan serves the hood before quoting a motor or belt. You can still request service without a fan ID.' },
   { question: 'What access information helps prepare a Brooklyn service visit?', answer: 'Tell TCS who can authorize access, where the fan and makeup air unit are located, whether roof access requires building approval, and when the kitchen can release equipment for testing. Include loading or parking instructions if the site has them.' },
   { question: 'Can I include an oven, cooler, or ice machine problem in the same inquiry?', answer: 'Yes. List each unit separately with its manufacturer, model, symptoms, and urgency. TCS reviews each equipment scope individually and confirms what can be included in the visit before scheduling.' },
 ];

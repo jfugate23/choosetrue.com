@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import VentilationServicePage, { VentilationServiceContent } from '@/components/VentilationServicePage';
 
 export const metadata: Metadata = withPageMetadata({
-  title: 'Make-Up Air Unit Repair NYC & NJ',
+  title: 'Restaurant Makeup Air Unit Repair | NYC & NJ',
   description: 'Make-up air blowing cold, locked out, or not starting with the exhaust fan? Burner, controls, belts, and interlocks repaired across NYC and New Jersey.',
   alternates: { canonical: '/services/makeup-air-unit-repair' },
 });
@@ -17,6 +17,10 @@ const content: VentilationServiceContent = {
   serviceType: 'Commercial Kitchen Makeup Air Unit Repair',
   defaultService: 'makeup-air',
   requestAnchor: 'makeup-air-request',
+  quickLinks: [
+    { href: '#makeup-air-request', label: 'Request makeup air repair' },
+    { href: '#makeup-air-service-preparation', label: 'What to send for a no-heat call' },
+  ],
   note: 'Do not bypass safety controls or repeatedly reset a unit that locks out. Report the fault code, whether the fan runs, and whether the problem began with colder weather. Regulated gas work requires the appropriate licensed trade.',
   image: '/images/rooftop-makeup-air-unit-install.jpg',
   imageAlt: 'Commercial kitchen rooftop makeup air unit',
@@ -50,6 +54,9 @@ export default function MakeupAirUnitRepairPage() {
       <SectionHeading title="Help prepare a cold-air or no-heat visit." description="For Queens, Manhattan, and Brooklyn commercial kitchens, describe the supply-air complaint and the available equipment records before a visit is agreed." />
       <div className="max-w-3xl mx-auto text-base text-slate-300 leading-relaxed space-y-5">
         <p>A running fan and a working heater are separate observations. Tell TCS whether air reaches the kitchen, whether it used to arrive warm, and what the normal operator display shows. Some supply units are untempered; the installed model and options determine whether heating is available.</p>
+        <h3 className="text-xl font-semibold text-white">Where does the cold air enter?</h3>
+        <p>If the draft is strongest at the entrance when the hood starts, mention whether the door also gets harder to open. That points us toward the balance between exhaust and replacement air. If the cold stream comes from a supply grille above the line, tell us whether it stays cold all shift or starts warm and turns cold. That timing helps us check how the heat operates under load.</p>
+        <p><strong>Example request</strong> — “Our Queens kitchen gets cold about 15 minutes after the hood starts. Air still comes through the grille, but it stops feeling warm. The dining room stays comfortable. The superintendent has the roof key.”</p>
         <ul className="list-disc pl-5 space-y-3">
           <li>Include the model, exact displayed fault, when it began, and whether exhaust or room HVAC changed at the same time.</li>
           <li>Share existing temperature records if available, with the time and where each reading came from. A room thermostat reading is different from a supply-air reading; do not open equipment to obtain one.</li>

@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/services/kitchen-ventilation`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/kitchen-air-balancing`, lastModified: serviceEvidenceUpdated, changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/exhaust-fan-repair`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.95 },
-    { url: `${base}/services/makeup-air-unit-repair`, lastModified: new Date('2026-12-21'), changeFrequency: 'monthly' as const, priority: 0.95 },
+    { url: `${base}/services/makeup-air-unit-repair`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.95 },
     { url: `${base}/services/ventilation-controls`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.9 },
     { url: `${base}/services/pollution-control`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/services/kitchen-ventilation-startup-commissioning`, lastModified: jfkProjectUpdated, changeFrequency: 'monthly' as const, priority: 0.9 },
@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/manufacturer-service`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/manufacturer-service/cuppone`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/manufacturer-service/lainox`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.85 },
-    { url: `${base}/manufacturer-service/pizzamaster`, lastModified: new Date('2026-12-16'), changeFrequency: 'monthly' as const, priority: 0.85 },
+    { url: `${base}/manufacturer-service/pizzamaster`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.85 },
     { url: `${base}/resources/commercial-kitchen-ventilation-startup-checklist`, lastModified: new Date('2026-12-28'), changeFrequency: 'monthly' as const, priority: 0.7 },
     { url: `${base}/locations`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.8 },
     { url: `${base}/who-we-serve`, lastModified: updated, changeFrequency: 'monthly' as const, priority: 0.6 },
@@ -73,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const ventilationCityUpdates: Record<string, Date> = {
     'manhattan-ny': new Date('2026-12-21'),
-    'brooklyn-ny': new Date('2026-12-21'),
+    'brooklyn-ny': new Date('2026-12-28'),
     'queens-ny': new Date('2026-12-28'),
   };
 
@@ -86,7 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const growthPages = Object.values(GROWTH_SERVICES).map(service => ({
     url: `${base}/services/${service.slug}`,
-    lastModified: service.slug === 'cooking-equipment' ? new Date('2026-12-28') : service.slug === 'hvac' ? new Date('2026-12-21') : growthUpdated,
+    lastModified: ['cooking-equipment', 'commercial-kitchen-maintenance'].includes(service.slug) ? new Date('2026-12-28') : service.slug === 'hvac' ? new Date('2026-12-21') : growthUpdated,
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));
