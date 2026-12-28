@@ -25,6 +25,7 @@ export default function QueensHandoffGuide() {
         <p className="text-sm text-slate-400 leading-relaxed">{item.text}</p>
         <span className="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 mt-4">Service details and inquiry<ArrowRight className="w-4 h-4 shrink-0" /></span>
       </Link>)}</div>
+      <p className="mt-6 text-base text-slate-300 leading-relaxed">Following up on a pizza oven repair? <Link href="/blog/commercial-pizza-oven-repair-service-record" className="text-amber-400 underline underline-offset-4">Keep completed repairs, operating checks and open items clear in the service record</Link> before requesting more work.</p>
       <Link href="/services/commercial-kitchen-maintenance" className="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 mt-6">Plan kitchen preventive maintenance<ArrowRight className="w-4 h-4 shrink-0" /></Link>
     </div>
   </Section>;

@@ -74,6 +74,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
       { href: '/manufacturer-service/lainox', label: 'Lainox combi oven repair' },
       { href: '/manufacturer-service/cuppone', label: 'Cuppone pizza oven repair' },
       { href: '/manufacturer-service/pizzamaster', label: 'PizzaMaster electric pizza oven repair' },
+      { href: '/blog/commercial-pizza-oven-repair-service-record', label: 'After a pizza oven repair: service records and follow-up' },
       { href: '/blog/commercial-oven-not-heating-evenly', label: 'Commercial oven not heating evenly: what to record' },
       { href: '/blog/cuppone-pizzaform-and-donatello-repairs-queens-brooklyn', label: 'Cuppone repairs in Queens and Brooklyn' },
       { href: '/services/kitchen-ventilation', label: 'Kitchen ventilation diagnostics' },
