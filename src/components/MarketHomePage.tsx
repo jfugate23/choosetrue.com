@@ -49,26 +49,30 @@ const approach = [
 ];
 
 // Job photos, captioned with where the work was done only when that is known.
-const fieldPhotos = [
+const fieldPhotos: {src: string; alt: string; caption: string; href: string}[] = [
   {
     src: '/images/projects/cuppone-brooklyn-queens/cuppone-pizzaform-base-wiring.jpg',
     alt: 'Cuppone Pizzaform base opened showing contactors and wiring',
     caption: 'Cuppone Pizzaform base panel, Queens',
+    href: '/services/cuppone-pizzaform-repair',
   },
   {
     src: '/images/fan-speed-tachometer-reading.jpg',
     alt: 'Laser tachometer reading 1,267 RPM on a makeup air unit fan sheave during an air balance in Jersey City',
     caption: 'Fan speed check during an air balance, Jersey City',
+    href: '/services/kitchen-air-balancing',
   },
   {
     src: '/images/projects/jfk-airport/gaylord-control-cabinet.jpg',
     alt: 'Open Gaylord hood control cabinet photographed during the JFK Airport commissioning visit',
     caption: 'Gaylord control cabinet, JFK Airport',
+    href: '/resources/commercial-kitchen-ventilation-startup-checklist',
   },
   {
     src: '/images/rooftop-exhaust-fan-city.jpg',
     alt: 'Weathered utility set exhaust fan on a Harlem rooftop with apartment buildings behind it',
     caption: 'Exhaust fan on a Harlem rooftop',
+    href: '/services/kitchen-ventilation/manhattan-ny',
   },
 ];
 
@@ -192,10 +196,15 @@ export default function MarketHomePage({ market }: { market: MarketHomePageMarke
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-navy-50">
                   <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
                 </div>
-                <figcaption className="mt-2 text-sm text-slate-400 leading-snug">{photo.caption}</figcaption>
+                <figcaption className="mt-2 text-sm text-slate-400 leading-snug"><Link href={photo.href} className="underline decoration-white/30 underline-offset-4 hover:text-white">{photo.caption}</Link></figcaption>
               </figure>
             ))}
           </div>
+          <p className="mt-6 text-slate-300">
+            More NYC service work{' · '}
+            <Link className="text-amber-400 hover:underline" href="/services/electric-pizza-oven-repair/brooklyn-ny">Brooklyn pizza oven repair</Link>
+            {' · '}<Link className="text-amber-400 hover:underline" href="/services/turbochef-oven-repair">Chelsea Market TurboChef repair</Link>
+          </p>
         </div>
       </section>
 

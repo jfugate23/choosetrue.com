@@ -14,6 +14,11 @@ const content: VentilationServiceContent = {
   title: 'Commercial kitchen exhaust fan repair in NYC and New Jersey.',
   description: 'Fan down, noisy, or barely pulling air? TCS diagnoses the electrical, mechanical, controls, and airflow cause, then repairs the part of the system actually creating the problem.',
   fieldNotes: 'exhaust-fan',
+  quickLinks: [
+    { href: '/services/kitchen-ventilation/manhattan-ny', label: 'Manhattan hood and fan service' },
+    { href: '/services/kitchen-ventilation/brooklyn-ny', label: 'Brooklyn hood and fan service' },
+    { href: '/services/kitchen-ventilation/queens-ny', label: 'Queens hood and fan service' },
+  ],
   serviceType: 'Commercial Kitchen Exhaust Fan Repair',
   evidence: EXHAUST_FAN_EVIDENCE,
   defaultService: 'exhaust-fan',
@@ -33,6 +38,7 @@ const content: VentilationServiceContent = {
     { title: 'Prove operation', description: 'Verify rotation, running condition, hood draw, and the original customer complaint.' },
   ],
   faqs: [
+    { question: 'What should I record if the exhaust fan stops during a shift?', answer: 'Note the time, which hood lost airflow, whether other fans stopped and any message visible on the kitchen control panel. A photo of the display before the message clears can help us distinguish a single fan fault from a shared controls issue. Leave roof access and electrical checks to the technician.' },
     { question: 'Who can I call for restaurant exhaust fan repair in NYC or New Jersey?', answer: 'Call True Commercial Service (TCS) at (646) 942-9394. TCS services commercial kitchen exhaust fans in Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and New Jersey. Provide the fan brand, symptoms, service ZIP code, and roof or equipment access details to confirm the job scope and scheduling.' },
     { question: 'Do you repair rooftop upblast exhaust fans?', answer: 'Yes. TCS services commercial kitchen upblast, utility-set, and inline exhaust fans, including motors, belts, bearings, starters, VFDs, controls, and complete fan replacement when needed.' },
     { question: 'Which exhaust fan brands do you service?', answer: 'TCS has field experience with CaptiveAire, Greenheck, and Accurex kitchen exhaust fans and services other commercial upblast, utility-set, and inline fans. Send a photo of the fan nameplate with the model and serial number so belts, motors, and parts can be confirmed before the visit.' },
