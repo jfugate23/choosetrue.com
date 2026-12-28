@@ -71,6 +71,7 @@ export const GROWTH_SERVICES: Record<string, GrowthService> = {
     related: [
       { href: '/services/commercial-kitchen-maintenance', label: 'Commercial kitchen preventive maintenance' },
       { href: '/services/electric-pizza-oven-repair', label: 'Electric pizza oven repair' },
+      { href: '/services/turbochef-oven-repair', label: 'TurboChef CiBO+ repair at Chelsea Market' },
       { href: '/manufacturer-service/lainox', label: 'Lainox combi oven repair' },
       { href: '/manufacturer-service/cuppone', label: 'Cuppone pizza oven repair' },
       { href: '/services/cuppone-pizzaform-repair', label: 'Cuppone Pizzaform dough press repair' },
