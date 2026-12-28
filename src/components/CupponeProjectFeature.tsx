@@ -24,6 +24,7 @@ const jobs = [
     label: 'Completed repair · Brooklyn, NY',
     title: 'Cuppone Donatello oven wire replacement',
     text: 'TCS replaced heat-damaged wiring on a Cuppone Donatello pizza oven at a Brooklyn restaurant.',
+    link: { href: '/services/electric-pizza-oven-repair/brooklyn-ny', label: 'Electric pizza oven repair in Brooklyn' },
     photos: [
       { src: `${DIR}/cuppone-donatello-pizza-oven-brooklyn.jpg`, alt: 'Cuppone Donatello pizza oven badge at a Brooklyn restaurant', caption: 'Cuppone Donatello oven in Brooklyn.' },
       { src: `${DIR}/cuppone-donatello-heat-damaged-wire.jpg`, alt: 'Heat-damaged wire insulation found inside a Cuppone Donatello pizza oven', caption: 'Heat-damaged wire found during service.' },
@@ -42,6 +43,7 @@ export default function CupponeProjectFeature({ showBlogLink = true }: { showBlo
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">{job.label}</p>
             <h3 className="text-xl font-semibold">{job.title}</h3>
             <p className="mt-3 text-slate-300 leading-relaxed max-w-3xl">{job.text}</p>
+            {'link' in job && job.link && <Link href={job.link.href} className="inline-flex items-center gap-2 mt-3 text-sm font-semibold text-amber-400 hover:text-amber-300">{job.link.label} <ArrowRight className="w-4 h-4" /></Link>}
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mt-6">
               {job.photos.map(photo => (
                 <figure key={photo.src}>

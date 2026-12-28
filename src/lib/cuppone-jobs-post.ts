@@ -19,7 +19,7 @@ On this visit TCS replaced the control board and returned the press to service. 
 
 ## Brooklyn: Cuppone Donatello oven wiring
 
-The Donatello is a Cuppone electric pizza oven. On this visit TCS found heat-damaged wiring inside the oven and replaced the damaged wires.
+The Donatello is a Cuppone electric pizza oven. On this visit TCS found heat-damaged wiring inside the oven and replaced the damaged wires. More on [electric pizza oven repair in Brooklyn](/services/electric-pizza-oven-repair/brooklyn-ny).
 
 Wiring near heating elements runs hot for its whole life. Over years of service, insulation can harden, crack, or wear through. Damaged insulation should be replaced with wire rated for the location, not taped over.
 
