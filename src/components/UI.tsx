@@ -237,6 +237,7 @@ export function ServiceForm({ compact = false, defaultService = '', equipment = 
           Request sent
         </p>
         <p className="mt-2 text-sm text-slate-200 leading-relaxed">TCS has your request and will call the number you gave. If the equipment is down right now, calling is faster.</p>
+        {equipment === 'oven' && <p className="mt-2 text-sm text-slate-200 leading-relaxed">Have a photo of the data plate? Email it to <a href={`mailto:${COMPANY.email}`} className="underline font-semibold">{COMPANY.email}</a> with your business name and ZIP code.</p>}
         <div className="mt-5 flex flex-col sm:flex-row gap-3">
           <a href={COMPANY.phoneHref} data-call-placement="form-success" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 font-bold text-navy-300 hover:bg-amber-400 transition-colors">
             <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />

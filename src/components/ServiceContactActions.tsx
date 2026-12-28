@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Phone } from 'lucide-react';
 import { COMPANY } from '@/lib/data';
 
-export default function ServiceContactActions({ requestHref = '/schedule-service', showPhoneNumber = false }: { requestHref?: string; showPhoneNumber?: boolean }) {
+export default function ServiceContactActions({ requestHref = '/schedule-service', showPhoneNumber = false, requestLabel = 'Request Service' }: { requestHref?: string; showPhoneNumber?: boolean; requestLabel?: string }) {
   const callLabel = showPhoneNumber ? `Call for Service · ${COMPANY.phone}` : 'Call Now';
 
   return (
@@ -13,7 +13,7 @@ export default function ServiceContactActions({ requestHref = '/schedule-service
           <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span>{callLabel}</span>
         </a>
-        <Link href={requestHref} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-6 py-3 text-sm font-medium text-slate-300 hover:border-white/40 hover:text-white transition-colors">Request Service</Link>
+        <Link href={requestHref} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-6 py-3 text-sm font-medium text-slate-300 hover:border-white/40 hover:text-white transition-colors">{requestLabel}</Link>
       </div>
     </div>
   );

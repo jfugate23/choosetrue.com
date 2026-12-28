@@ -6,12 +6,13 @@ import { COMPANY } from '@/lib/data';
 import { Section, ServiceForm } from '@/components/UI';
 import CupponeProjectFeature from '@/components/CupponeProjectFeature';
 import FieldNotes from '@/components/FieldNotes';
+import OvenPhotoNote from '@/components/OvenPhotoNote';
 
 export const OVEN_BRANDS = {
   cuppone: {
     name: 'Cuppone',
     title: 'Cuppone pizza oven repair in NYC and New Jersey.',
-    description: 'Troubleshooting and repair for commercial Cuppone pizza ovens. Send the model and symptoms so TCS can confirm the service scope before dispatch.',
+    description: 'TCS repairs Cuppone Donatello and Michelangelo electric deck ovens and Alpha rotating ovens. Tell us which deck is down and whether the problem affects heat, rotation or the display.',
     equipment: 'Electric deck ovens and Alpha rotating-deck ovens',
     symptoms: ['Oven will not power on', 'Oven is not heating properly', 'Intermittent lights or controls', 'Rotating deck is not turning'],
     checks: [
@@ -19,13 +20,17 @@ export const OVEN_BRANDS = {
       { title: 'Heat & temperature', text: 'Heating elements, temperature sensing and control operation checked when the oven will not reach or hold temperature.' },
       { title: 'Rotation & controls', text: 'On rotating-deck models, motor, drive, direction and speed-control operation checked against the complaint.' },
     ],
-    note: 'Model matters. Alpha uses a rotating cooking deck. Include a photo of the data plate so we can identify your oven correctly.',
+    note: 'For an Alpha, tell us whether the deck stopped turning, stopped heating or both. For a stacked oven, count the decks from the top and identify which one is affected.',
+    faqs: [
+      { question: 'Does a Donatello heating problem mean the control board needs replacing?', answer: 'The repair depends on what failed. At one Brooklyn restaurant we replaced heat-damaged wiring. On a separate triple-deck Donatello in New York City we replaced a damaged control board. Share the displayed temperature, setpoint and affected deck if you have them.' },
+      { question: 'What should I send for an intermittent Alpha rotation problem?', answer: 'Send the exact message from the display and describe when the deck stopped moving. A photo of the screen at the time of the fault is especially useful if the message has since cleared.' },
+    ],
     authorized: true,
   },
   lainox: {
     name: 'Lainox',
     title: 'Lainox combi oven repair in NYC and New Jersey.',
-    description: 'Service requests for Lainox commercial combi ovens, including cooking faults, controls and operating problems. TCS confirms the model and scope before dispatch.',
+    description: 'TCS services Lainox Naboo and Naboo 5.0 combi ovens. Tell us whether the oven stopped during preheat, steam cooking, convection or a wash cycle, and include the displayed alarm.',
     equipment: 'Naboo and Naboo 5.0 combi ovens and Neo blast chiller/cookers',
     symptoms: ['Oven stops with an error code', 'Poor heating or uneven cooking', 'Steam cycle is not working', 'Cleaning cycle will not finish'],
     checks: [
@@ -33,7 +38,11 @@ export const OVEN_BRANDS = {
       { title: 'Steam & cleaning cycles', text: 'Water supply, cycle operation and reported alarms reviewed to identify the next service step.' },
       { title: 'Controls & startup', text: 'Fault codes, control operation and operational checks reviewed with the equipment model and assignment details.' },
     ],
-    note: 'Send the exact model, serial number and displayed error code. For startup or warranty requests, include the dealer or manufacturer work order.',
+    note: 'For a repair, send the exact model, serial number and displayed error code. For startup or warranty requests, include the dealer or manufacturer work order.',
+    faqs: [
+      { question: 'Can I request startup for a newly installed Lainox Naboo?', answer: 'Yes. Include the installation address, model, site contact and dealer assignment if available. TCS reviews the startup scope and scheduling with you. The photos below show a Naboo 5.0 startup in a test kitchen.' },
+      { question: 'What if the combi oven works in convection but stops in steam mode?', answer: 'Identify the working mode as well as the one that failed. Include the program, the stage where it stopped and the alarm as displayed. For a cleaning fault, tell us whether the cycle started and where it stopped.' },
+    ],
     authorized: true,
   },
   // No training, authorization or warranty-agent claim until it is in place
@@ -131,6 +140,12 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
         </figure>
       )}
     </Section>
+    {brand === 'cuppone' && (
+      <Section className="!py-6">
+        <Link className="text-amber-400 underline font-semibold" href="/services/cuppone-pizzaform-repair">Need service for a Pizzaform dough press?</Link>
+        <p className="mt-2 text-slate-300">For an oven in Brooklyn, see our <Link className="text-amber-400 underline" href="/services/electric-pizza-oven-repair/brooklyn-ny">Brooklyn electric deck oven repair page</Link>.</p>
+      </Section>
+    )}
     {oven.faqs && (
       <Section className="!py-10 lg:!py-12">
         <h2 className="text-2xl lg:text-3xl font-bold mb-6">Common questions</h2>
@@ -151,7 +166,7 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
             ? <Link href="/services/electric-pizza-oven-repair" className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">Electric pizza oven repair <ArrowRight className="w-4 h-4" /></Link>
             : <Link href={`/manufacturer-service/${brand === 'cuppone' ? 'lainox' : 'cuppone'}`} className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">{brand === 'cuppone' ? 'Lainox combi oven service' : 'Cuppone pizza oven service'} <ArrowRight className="w-4 h-4" /></Link>}
         </div>
-        <div className="glass-card rounded-2xl p-5 lg:p-8"><ServiceForm equipment="oven" defaultManufacturer={oven.name} defaultService="cooking-repair" /></div>
+        <div className="glass-card rounded-2xl p-5 lg:p-8"><OvenPhotoNote className="mb-6" /><ServiceForm equipment="oven" defaultManufacturer={oven.name} defaultService="cooking-repair" /></div>
       </div>
     </Section>
   </>;

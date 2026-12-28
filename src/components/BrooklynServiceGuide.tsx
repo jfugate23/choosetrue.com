@@ -24,6 +24,7 @@ const complaints = [
 ];
 
 const equipmentLinks = [
+  { href: '/services/electric-pizza-oven-repair/brooklyn-ny', title: 'Electric pizza oven repair in Brooklyn', text: 'For a deck oven that will not heat, recovers slowly or bakes unevenly, see Brooklyn oven service and send the oven model and symptoms.' },
   { href: '/services/cooking-equipment', title: 'Commercial oven and cooking equipment repair', text: 'For an oven that will not heat, a stopped conveyor or fan, or another cooking-equipment fault, send the appliance model and symptoms.' },
   { href: '/services/hvac', title: 'Commercial HVAC service', text: 'For dining-room heating, cooling, or supply-air complaints, describe the affected space and whether conditions change when the kitchen hood runs.' },
   { href: '/services/refrigeration', title: 'Refrigeration and walk-in repair', text: 'Repair inquiries are welcome for walk-ins, reach-ins, and prep tables. Include the equipment labels, symptoms, and service address for individual review.' },

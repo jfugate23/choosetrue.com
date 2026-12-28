@@ -6,8 +6,8 @@ import { LOCATIONS, VENTILATION_CITIES } from '@/lib/data';
 import { PageHero, Reveal, Section, SectionHeading } from '@/components/UI';
 
 export const metadata: Metadata = withPageMetadata({
-  title: 'Kitchen Ventilation Areas — NYC & NJ',
-  description: 'Commercial kitchen ventilation service in all five NYC boroughs and across Union, Essex, Hudson, Passaic, Morris, Middlesex, Monmouth, and Ocean counties in New Jersey.',
+  title: 'Service Areas: Kitchen Equipment & Ventilation, NYC & NJ',
+  description: 'Where TCS works: electric pizza oven repair in NYC, Hudson and Union counties, and kitchen ventilation service in all five boroughs and across North and Central New Jersey.',
   alternates: { canonical: '/locations' },
 });
 
@@ -24,6 +24,18 @@ export default function LocationsPage() {
         title="All five NYC boroughs and key New Jersey markets."
         description="TCS serves commercial kitchens across New York City and from Union County through Essex, Hudson, Passaic, Morris, Middlesex, Monmouth, and Ocean counties. Coverage depends on job scope, access, scheduling, and travel conditions."
       />
+
+      <Section id="electric-pizza-ovens" className="!py-10 lg:!py-12 scroll-mt-28">
+        <div className="max-w-6xl mx-auto glass-card rounded-2xl p-7 lg:p-8">
+          <p className="text-amber-400 text-sm font-semibold uppercase tracking-wider mb-3">Electric pizza ovens</p>
+          <h2 className="text-2xl font-bold mb-2">Electric pizza oven repair</h2>
+          <p className="text-sm text-slate-400 leading-relaxed max-w-3xl">Oven service covers Manhattan, Brooklyn, Queens, the Bronx and Staten Island, plus Hudson and Union counties in New Jersey. That is a smaller area than ventilation and HVAC coverage below.</p>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-x-8 gap-y-3 mt-5">
+            <Link href="/services/electric-pizza-oven-repair/brooklyn-ny" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Pizza oven repair in Brooklyn <ArrowRight className="w-4 h-4" /></Link>
+            <Link href="/services/electric-pizza-oven-repair" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Pizza oven repair across NYC and nearby New Jersey <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+        </div>
+      </Section>
 
       <Section className="bg-white/[0.02]">
         <div className="grid lg:grid-cols-2 gap-6 max-w-6xl mx-auto">

@@ -54,6 +54,7 @@ export default function ServicesPage() {
             <div className="flex flex-col gap-3 mb-6">
               <Link href="/manufacturer-service/lainox" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Lainox combi oven repair <ArrowRight className="w-4 h-4" /></Link>
               <Link href="/manufacturer-service/cuppone" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Cuppone pizza oven repair <ArrowRight className="w-4 h-4" /></Link>
+              <Link href="/services/cuppone-pizzaform-repair" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Cuppone Pizzaform press repair <ArrowRight className="w-4 h-4" /></Link>
               <Link href="/manufacturer-service/pizzamaster" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">PizzaMaster oven repair <ArrowRight className="w-4 h-4" /></Link>
             </div>
             <Link href="/services/cooking-equipment" className="inline-flex items-center gap-2 text-amber-400 font-semibold hover:text-amber-300">Cooking equipment service <ArrowRight className="w-4 h-4" /></Link>
