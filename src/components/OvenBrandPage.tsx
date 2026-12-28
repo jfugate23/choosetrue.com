@@ -6,6 +6,7 @@ import { COMPANY } from '@/lib/data';
 import { Section, ServiceForm } from '@/components/UI';
 import CupponeProjectFeature from '@/components/CupponeProjectFeature';
 import FieldNotes from '@/components/FieldNotes';
+import OvenPhotoNote from '@/components/OvenPhotoNote';
 
 export const OVEN_BRANDS = {
   cuppone: {
@@ -151,7 +152,7 @@ export default function OvenBrandPage({ brand }: { brand: keyof typeof OVEN_BRAN
             ? <Link href="/services/electric-pizza-oven-repair" className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">Electric pizza oven repair <ArrowRight className="w-4 h-4" /></Link>
             : <Link href={`/manufacturer-service/${brand === 'cuppone' ? 'lainox' : 'cuppone'}`} className="inline-flex gap-2 items-center text-sm text-slate-400 hover:text-amber-400 mt-5">{brand === 'cuppone' ? 'Lainox combi oven service' : 'Cuppone pizza oven service'} <ArrowRight className="w-4 h-4" /></Link>}
         </div>
-        <div className="glass-card rounded-2xl p-5 lg:p-8"><ServiceForm equipment="oven" defaultManufacturer={oven.name} defaultService="cooking-repair" /></div>
+        <div className="glass-card rounded-2xl p-5 lg:p-8"><OvenPhotoNote className="mb-6" /><ServiceForm equipment="oven" defaultManufacturer={oven.name} defaultService="cooking-repair" /></div>
       </div>
     </Section>
   </>;

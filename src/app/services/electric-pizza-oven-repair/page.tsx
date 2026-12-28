@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Section, ServiceForm } from '@/components/UI';
 import ServiceContactActions from '@/components/ServiceContactActions';
+import OvenPhotoNote from '@/components/OvenPhotoNote';
 import { withPageMetadata } from '@/lib/search-metadata';
 
 const description = 'Electric pizza oven repair in NYC and nearby New Jersey. Service for deck ovens that will not heat, recover slowly, bake unevenly or trip breakers.';
@@ -97,6 +98,9 @@ export default function ElectricPizzaOvenRepairPage() {
           <div className="mt-5">
             <Link href="/blog/cuppone-pizzaform-and-donatello-repairs-queens-brooklyn" className={linkClass}>Cuppone repairs in Queens and Brooklyn <ArrowRight className="w-4 h-4" /></Link>
           </div>
+          <div className="mt-3">
+            <Link href="/services/electric-pizza-oven-repair/brooklyn-ny" className={linkClass}>Electric pizza oven repair in Brooklyn <ArrowRight className="w-4 h-4" /></Link>
+          </div>
         </div>
         <div>
           <h2 className="text-2xl font-semibold">Before the visit</h2>
@@ -120,7 +124,8 @@ export default function ElectricPizzaOvenRepairPage() {
     <Section id="request-service" className="!py-10 lg:!py-14">
       <div className="max-w-3xl">
         <h2 className="text-2xl font-semibold">Request electric pizza oven service</h2>
-        <p className="text-slate-400 leading-relaxed mt-3 mb-6">Describe the problem and include the oven brand and model if you have them. TCS will call you to discuss service.</p>
+        <p className="text-slate-400 leading-relaxed mt-3 mb-5">Describe the problem and include the oven brand and model if you have them. TCS will call you to discuss service.</p>
+        <OvenPhotoNote className="mb-6" />
         <ServiceForm equipment="oven" defaultService="cooking-repair" />
         <Link href="/services/cooking-equipment" className="inline-block text-sm text-amber-400 hover:text-amber-300 mt-6">Commercial cooking equipment service</Link>
       </div>
