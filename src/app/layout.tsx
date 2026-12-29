@@ -38,6 +38,7 @@ export const metadata: Metadata = {
 };
 
 // Stable business and website identities shared by all service pages.
+const profileUrls = Object.values(PROFILES).filter(Boolean);
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -48,7 +49,7 @@ const organizationSchema = {
   url: 'https://choosetrue.com',
   logo: 'https://choosetrue.com/images/logo.png',
   image: 'https://choosetrue.com/images/logo.png',
-  sameAs: Object.values(PROFILES).filter(Boolean),
+  sameAs: profileUrls,
   location: [
     {
       '@type': 'HVACBusiness',
@@ -60,6 +61,7 @@ const organizationSchema = {
       parentOrganization: { '@id': ORGANIZATION_ID },
       telephone: MARKET_NJ.phone,
       url: MARKET_NJ.homeUrl,
+      sameAs: profileUrls,
       address: {
         '@type': 'PostalAddress',
         addressLocality: MARKET_NJ.address.city,

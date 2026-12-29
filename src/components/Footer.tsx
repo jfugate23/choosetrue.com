@@ -68,16 +68,16 @@ export default function Footer() {
               <Link href="/schedule-service" className="block text-sm text-slate-400 hover:text-white transition-colors">Request Service</Link>
             </div>
             {Object.values(PROFILES).some(Boolean) && (
-              <div className="flex flex-wrap gap-2 mt-6">
+              <nav aria-label="Business profiles" className="flex flex-wrap gap-2 mt-6">
                 {Object.entries(PROFILES).filter(([, url]) => Boolean(url)).map(([name, url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-slate-400 hover:text-white bg-white/5 rounded-md px-2.5 py-1.5 transition-colors capitalize">{name}</a>)}
-              </div>
+              </nav>
             )}
           </div>
         </div>
 
         <div className="mt-16 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-slate-400">&copy; {new Date().getFullYear()} {COMPANY.legal}. All rights reserved.</p>
-          <p className="text-xs text-slate-400">Commercial service • NYC and New Jersey</p>
+          <p className="text-xs text-slate-400">Based in {MARKET_NJ.address.city}, {MARKET_NJ.address.region} • Serving NYC and New Jersey</p>
         </div>
       </div>
     </footer>

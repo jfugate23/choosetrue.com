@@ -321,7 +321,9 @@ export const VERTICALS = [
 // Directory & social profile URLs: update each as you register
 // These feed into schema.org sameAs and the footer
 export const PROFILES = {
-  // Add real URLs as you create each listing
+  // Use only public TCS profiles matched to the current business.
+  Manta: 'https://www.manta.com/c/m1hflps/true-commercial-service',
+  ProvenExpert: 'https://www.provenexpert.com/en-us/true-commercial-service/',
   google: '', // Google Business Profile URL
   yelp: '', // Yelp business page URL
   facebook: '', // Facebook business page URL
