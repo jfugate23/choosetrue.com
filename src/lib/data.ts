@@ -324,6 +324,11 @@ export const PROFILES = {
   // Use only public TCS profiles matched to the current business.
   Manta: 'https://www.manta.com/c/m1hflps/true-commercial-service',
   ProvenExpert: 'https://www.provenexpert.com/en-us/true-commercial-service/',
+  BubbleLife: 'https://sites.bubblelife.com/community/true_commercial_service',
+  Hotfrog: 'https://www.hotfrog.com/company/AJN95kLjfK23RaljHuE4FA/true-commercial-service/elizabeth/heating-air',
+  Storeboard: 'https://www.storeboard.com/truecommercialservice',
+  Brownbook: 'https://www.brownbook.net/business/55457377/true-commercial-service',
+  EZlocal: 'https://ezlocal.com/nj/elizabeth/hvac-contractor/0919826139',
   google: '', // Google Business Profile URL
   yelp: '', // Yelp business page URL
   facebook: '', // Facebook business page URL
