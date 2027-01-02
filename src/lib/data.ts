@@ -56,7 +56,6 @@ export const MARKET_NJ = {
   heroLabel: 'COMMERCIAL KITCHEN VENTILATION REPAIR • NYC + NEW JERSEY',
   description: 'True Commercial Service provides specialized commercial kitchen ventilation diagnostics and repair across New Jersey and New York City.',
   address: {
-    street: '638 Marshall St',
     city: 'Elizabeth',
     region: 'NJ',
     postalCode: '07206',

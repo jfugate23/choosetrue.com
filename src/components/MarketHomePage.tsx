@@ -12,7 +12,6 @@ export interface MarketHomePageMarket {
   emergencyPhoneHref: string;
   heroLabel: string;
   address: {
-    street: string;
     city: string;
     region: string;
     postalCode: string;
